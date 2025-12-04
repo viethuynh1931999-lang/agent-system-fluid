@@ -1,0 +1,2 @@
+* * * * * bash /data/data/com.termux/files/home/main.sh >> /data/data/com.termux/files/home/.cron_log/cron_daemon.log 2>&1
+* * * * * /data/data/com.termux/files/home/main.sh >> /data/data/com.termux/files/home/cron.log 2>&1
