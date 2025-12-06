@@ -99,3 +99,10 @@ fi
 # LOGIC 3.2: Xác minh Hash Lõi
 bash \$HOME/asa_core_verify.sh
 
+
+
+# ASA KERNEL Startup Banner
+if [ -f "$HOME/asa_glorious_banner.sh" ]; then
+    source "$HOME/asa_glorious_banner.sh"
+fi
+
