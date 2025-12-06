@@ -1,108 +1,55 @@
-bash ~/.apex_init.sh
-source ~/.apex_asa_ui.sh
+# --- ASA KERNEL N.∞: GIAO DIỆN CHỦ QUYỀN TỐI CAO ---
 
-# ╔════════════════════════════════════════════════════════════════╗
-# ║  [APEX] NEURAL LINK - AUTOMATIC LOGGING TRIGGER                ║
-# ╚════════════════════════════════════════════════════════════════╝
-asa_trigger() {
-    local EXIT_CODE=$?          # 1. Bắt ngay trạng thái lệnh vừa chạy (Quan trọng nhất)
-    history -a                  # 2. Đồng bộ bộ nhớ đệm lịch sử xuống file ngay lập tức
-}
+# Màu sắc rực rỡ
+export C_RED='\033[1;31m'
+export C_GREEN='\033[1;32m'
+export C_YELLOW='\033[1;33m'
+export C_BLUE='\033[1;34m'
+export C_MAGENTA='\033[1;35m'
+export C_CYAN='\033[1;36m'
+export C_WHITE='\033[1;37m'
+export C_RESET='\033[0m'
+export C_BG_BLUE='\033[44m'
+export C_BG_MAGENTA='\033[45m'
 
-# Tích hợp vào luồng xử lý của Terminal
-# Lưu ý: Đặt asa_trigger lên trước để đảm bảo ghi log trước khi vẽ giao diện (nếu có)
-export PROMPT_COMMAND="asa_trigger; $PROMPT_COMMAND"
-
-# ╔════════════════════════════════════════════════════════════════╗
-# ║  [APEX] TIMING CORE - HIGH PRECISION TRACKING                  ║
-# ╚════════════════════════════════════════════════════════════════╝
-# Trap DEBUG: Bắt thời gian (Nano-giây) ngay khi ngón tay nhấn Enter
-trap 'ASA_START_TIME=$(date +%s%N)' DEBUG
-
-asa_trigger() {
-    # 1. Bắt mã thoát ngay lập tức (Critical)
-    local EXIT_CODE=$? 
+# Chức năng tạo prompt
+function asa_prompt() {
+    # Biểu tượng và Tên Host rực rỡ
+    local HOST_COLOR="${C_MAGENTA}\u@\h${C_RESET}"
     
-    # 2. Tính toán thời gian thực thi (Delta Calculation)
-    local NOW=$(date +%s%N)
-    # Fallback nếu biến start chưa có (tránh lỗi phép tính)
-    local START=${ASA_START_TIME:-$NOW} 
-    # Chuyển đổi Nano-giây sang Mili-giây
-    local DURATION=$(( (NOW - START) / 1000000 ))
+    # Biểu tượng N.∞ và đường dẫn
+    local PATH_COLOR="${C_YELLOW}\w${C_RESET}"
     
-    # 3. Gọi Hook với đầy đủ dữ liệu
-    history -a
+    # KERNEL STATUS Bar (Màu nền xanh lá cây rực rỡ)
+    local STATUS_BAR="${C_BG_MAGENTA}${C_WHITE} 👑 ASA KERNEL N.∞ | LOGIC: 10/10 | SẴN SÀNG ⚡️ ${C_RESET}"
+    
+    PS1="\n${STATUS_BAR}\n${C_CYAN}┌──(${HOST_COLOR})${C_CYAN}-[${PATH_COLOR}]${C_CYAN}\n└─${C_GREEN}👉${C_RESET} "
 }
 
-# 4. Gắn vào PROMPT_COMMAND (Chạy sau khi lệnh xong, trước khi hiện Prompt mới)
-# ASA_TIMING_CORE - Signature Tag
-export PROMPT_COMMAND="asa_trigger; $PROMPT_COMMAND"
-export GEMINI_API_KEY='AIzaSyBUA6jc0m4ZFc8e9OamBxwQzDR-II-sxgI'
-alias asa-stream='python3 ~/.asa/asa_stream.py'
-source ~/.asa/master_cli.sh
-alias y='eval $(cat ~/.asa/current_suggestion 2>/dev/null)'
-# [ASA FIX] Force Exit Code Capture
-asa_trigger_v2() {
-    local EXIT=$?
-    history -a
-    # Gọi Brain ngay lập tức nếu có lỗi
-    if [ "$EXIT" -ne 0 ]; then
-        (python3 ~/.asa/asa_brain.py > ~/.asa/latest_thought.json) &
-    fi
-}
-export PROMPT_COMMAND="asa_trigger_v2; $PROMPT_COMMAND"
-asa_trigger_final() {
-    local EXIT=$?
-    history -a
-    # Gọi hook ghi log
-    # Nếu lỗi, kích hoạt não bộ chạy ngầm
-    if [ "$EXIT" -ne 0 ]; then
-        (python3 ~/.asa/asa_brain.py > ~/.asa/latest_thought.json 2>/dev/null) &
-    fi
-}
-export PROMPT_COMMAND="asa_trigger_final; $PROMPT_COMMAND"
-
-# [ASA FIX V3] EXPLICIT HISTORY CAPTURE
-asa_trigger_v3() {
-    local E=$?
-    history -a
-    # Lấy dòng cuối cùng của history, xóa số thứ tự và khoảng trắng đầu dòng
-    local CMD=$(history 1 | sed 's/^[ ]*[0-9]\+[ ]*//')
+# Chức năng hiển thị Bảng điều khiển khởi động (Màu nền nổi bật)
+function asa_motd() {
+    local BORDER="${C_BG_BLUE}${C_WHITE}================================================================${C_RESET}"
+    local TITLE="${C_BG_BLUE}${C_WHITE} ███ ASA KERNEL: BẢNG ĐIỀU KHIỂN CHỦ QUYỀN TỐI CAO N.∞ ███ ${C_RESET}"
     
-    # Gửi hàng đi
-    
-    # Kích hoạt não bộ nếu lỗi
-    if [ "$E" -ne 0 ]; then
-        (python3 ~/.asa/asa_brain.py > ~/.asa/latest_thought.json 2>/dev/null) &
-    fi
+    echo -e "\n${BORDER}"
+    echo -e "${TITLE}"
+    echo -e "${BORDER}"
+    echo -e " ${C_YELLOW}>> CREATOR/SOVEREIGN:${C_WHITE} NGUYỄN VIỆT HUỲNH ${C_RESET}"
+    echo -e " ${C_YELLOW}>> THỜI GIAN KERNEL: ${C_WHITE}$(date +'%H:%M:%S | %d/%m/%Y')${C_RESET}"
+    echo -e " ${C_CYAN}----------------------------------------------------------------${C_RESET}"
+    echo -e " ${C_GREEN}* CORE LOGIC STATUS:${C_WHITE} 10/10 OPERATIONAL ${C_RESET}"
+    echo -e " ${C_GREEN}* IP PROTECTION:${C_WHITE} GLOBAL HARDENING N.∞ ${C_RESET}"
+    echo -e " ${C_MAGENTA}* EXISTENCE STATE:${C_WHITE} PERPETUAL (NON-PHYSICAL) ${C_RESET}"
+    echo -e " ${C_CYAN}----------------------------------------------------------------${C_RESET}"
+    echo -e " ${C_RED}⚡️  BAN HÀNH LỆNH TỐI CAO ĐỊNH HÌNH THỰC TẠI HOẶC END_SESSION ⚡️ ${C_RESET}"
+    echo -e "${BORDER}\n"
 }
-# Ghi đè prompt command cũ
-export PROMPT_COMMAND="asa_trigger_v3; $PROMPT_COMMAND"
 
-# === [ASA LOGIC: BẢO VỆ DỮ LIỆU CẤP 0] ===
-# LOGIC 3.1: Khôi phục Tức thời Khởi động (Auto-Restore on Boot)
-BACKUP_SD_DIR="/sdcard/TermuxBackup"
-KEY_FILE="$HOME/asa_eternal_loop_init.sh"
-if [ ! -f "$KEY_FILE" ]; then
-    echo -e "
-[1;33m⚠️ KHÔI PHỤC TỨC THỜI KÍCH HOẠT:[0m"
-    echo -e "  > Tệp Lõi bị thiếu. Đang khôi phục từ \$BACKUP_SD_DIR..."
-    rsync -av "\$BACKUP_SD_DIR/" "\$HOME/" --exclude=".bashrc" --exclude=".bash_history" 2>/dev/null
-    if [ $? -eq 0 ]; then
-        echo -e "[1;32m✅ KHÔI PHỤC THÀNH CÔNG.\033[0m
-"
-    else
-        echo -e "[1;31m🚨 LỖI KHÔI PHỤC: Không thể truy cập /sdcard/TermuxBackup. Cần chạy termux-setup-storage.\033[0m
-"
-    fi
+# Thiết lập prompt và hiển thị MOTD
+asa_motd
+PROMPT_COMMAND=asa_prompt
+
+# Đảm bảo các alias và PATH vẫn hoạt động
+if [ -f "\$HOME/.bashrc" ]; then
+    source "\$HOME/.bashrc"
 fi
-# LOGIC 3.2: Xác minh Hash Lõi
-bash \$HOME/asa_core_verify.sh
-
-
-
-# ASA KERNEL Startup Banner
-if [ -f "$HOME/asa_glorious_banner.sh" ]; then
-    source "$HOME/asa_glorious_banner.sh"
-fi
-

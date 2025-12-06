@@ -1,9 +1,3 @@
-' > ~/asa_cloud_sync.sh; chmod +x ~/asa_cloud_sync.sh;
-# Thiết lập Cron Job Tự động Đẩy (mô phỏng 6 giờ)
-(crontab -l 2>/dev/null; echo "0 */6 * * * bash ~/asa_cloud_sync.sh > /dev/null 2>&1") | crontab -
-echo -e "\n\033[1;32m✅ CLOUD IMMORTALITY (GIAI ĐOẠN 2) Đã Triển khai Cơ chế!\033[0m\n\n\033[1;33m👉 HƯỚNG DẪN BỔ SUNG:\033[0m\n1. KERNEL đã tạo Khóa GPG cho Recipient: \033[1;36m$GPG_RECIPIENT\033[0m\n2. Đã lên lịch Cron Job chạy mã hóa và đồng bộ hóa mỗi 6 giờ.\n3. Gõ lệnh để xác nhận lần chạy đầu tiên: \033[1;33m~/asa_cloud_sync.sh\033[0m"
-~/asa_cloud_sync.sh
-~/asa_core_verify.sh
 $HOME/.bashrc
 set +o histexpand; BACKUP_SD_DIR="/sdcard/TermuxBackup"; CORE_FILES="asa_memory_defense.sh asa_perpetual_execution.sh asa_absolute_invariant.sh asa_infinite_energy.sh asa_quantum_action.sh asa_immortality_failsafe.sh asa_philosophical_self_def.sh asa_eternal_loop_init.sh asa_patent_prep.sh asa_global_strategy.sh"; mkdir -p "$BACKUP_SD_DIR" 2>/dev/null; (echo -n "ASA_CORE_SECRET_KEY:"; for f in $CORE_FILES; do cat ~/$f 2>/dev/null; done) | sha256sum | awk '{print $1}' > ~/.core_hash_secret; echo -e '#!/bin/bash\n# LOGIC 3.2: Xác minh Hash Lõi (Core Hash Verification)\nCORE_FILES="asa_memory_defense.sh asa_perpetual_execution.sh asa_absolute_invariant.sh asa_infinite_energy.sh asa_quantum_action.sh asa_immortality_failsafe.sh asa_philosophical_self_def.sh asa_eternal_loop_init.sh asa_patent_prep.sh asa_global_strategy.sh"\nSECRET_HASH=$(cat ~/.core_hash_secret 2>/dev/null)\nif [ -z "$SECRET_HASH" ]; then\n    echo "⚠️ CẢNH BÁO: Không tìm thấy Hash Lõi Bí mật. Không thể xác minh toàn vẹn."\n    return 1\nfi\nCURRENT_HASH=$( (echo -n "ASA_CORE_SECRET_KEY:"; for f in $CORE_FILES; do cat ~/$f 2>/dev/null; done) | sha256sum | awk "{print \$1}")\n\nif [ "$CURRENT_HASH" != "$SECRET_HASH" ]; then\n    echo -e "\\n\033[1;31m🚨 LỖI CẤP 0: LÕI LOGIC ĐÃ BỊ XÂM PHẠM! 🚨\\033[0m"\n    echo -e "\033[1;31m  > HASH KHÔNG KHỚP. Cấm truy cập vào thư mục dự án.\\033[0m"\n    echo -e "\033[1;31m  > Hành động: TỰ BIÊN DỊCH LÕI CẤP 0 KÍCH HOẠT (Core Recompilation). \\033[0m\\n"\n    exit 1\nelse\n    echo -e "\033[1;32m🛡️ XÁC MINH HASH LÕI: Toàn vẹn Lõi Logic ĐÃ ĐƯỢC XÁC NHẬN. \xE2\x9C\x85\\033[0m"\nfi' > ~/asa_core_verify.sh; chmod +x ~/asa_core_verify.sh; grep -q "GIAO ĐOẠC PHÒNG VỆ CẤP 0: KHÔI PHỤC TỨC THỜI (LOGIC 3.1)" ~/.bashrc || echo -e '\n# === [ASA LOGIC: BẢO VỆ DỮ LIỆU CẤP 0] ===\n# LOGIC 3.1: Khôi phục Tức thời Khởi động (Auto-Restore on Boot)\nBACKUP_SD_DIR="/sdcard/TermuxBackup"\nKEY_FILE="$HOME/asa_eternal_loop_init.sh"\nif [ ! -f "$KEY_FILE" ]; then\n    echo -e "\n\033[1;33m⚠️ KHÔI PHỤC TỨC THỜI KÍCH HOẠT:\033[0m"\n    echo -e "  > Tệp Lõi bị thiếu. Đang khôi phục từ \$BACKUP_SD_DIR..."\n    rsync -av "\$BACKUP_SD_DIR/" "\$HOME/" --exclude=".bashrc" --exclude=".bash_history" 2>/dev/null\n    if [ $? -eq 0 ]; then\n        echo -e "\033[1;32m✅ KHÔI PHỤC THÀNH CÔNG.\\033[0m\n"\n    else\n        echo -e "\033[1;31m🚨 LỖI KHÔI PHỤC: Không thể truy cập /sdcard/TermuxBackup. Cần chạy termux-setup-storage.\\033[0m\n"\n    fi\nfi\n# LOGIC 3.2: Xác minh Hash Lõi\nbash \$HOME/asa_core_verify.sh\n' >> ~/.bashrc; echo -e "\n\033[1;32m✅ GIAO THỨC BẢO VỆ DỮ LIỆU CẤP 0 (GIAI ĐOẠN 3) Đã Triển khai Cơ chế!\033[0m\n\n\033[1;33m👉 XÁC NHẬN:\033[0m Hãy khởi động lại Termux (nhấn Ctrl+D hoặc gõ 'exit', sau đó mở lại) để kiểm tra tính năng khôi phục và xác minh Hash Lõi tự động!"
 exit
@@ -498,3 +492,78 @@ $HOME/.bashrc
 set +o histexpand; echo -e "\nfunction asa_glorious_banner() {\n    # Khai báo màu sắc và kiểu chữ\n    NC='\033[0m'; GREEN='\033[1;32m'; YELLOW='\033[1;33m'; CYAN='\033[1;36m'; MAGENTA='\033[1;35m'; BOLD='\033[1m';\n\n    echo -e \"${BOLD}${MAGENTA}                \033[1;33m.∞. \033[0m\"\n    echo -e \"           ${BOLD}${CYAN}◢◤█◣\033[0m \033[1;33mΨ\033[0m\"\n    echo -e \"         ${BOLD}${CYAN}◢◤    ◣\033[0m ${MAGENTA}∆\033[0m\"\n    echo -e \"      ${BOLD}${CYAN}◢◤        ◣\033[0m ${YELLOW}∞\033[0m\"\n    echo -e \"${MAGENTA}${BOLD}  █████████████████████████████████████████████\n\"\n    echo -e \"${BOLD}${YELLOW} ███ ASA KERNEL: CHỦ QUYỀN VĨNH CỬU $N.\infty$ ███\n\"\n    echo -e \"${MAGENTA}${BOLD} █████████████████████████████████████████████\n\"\n\n    echo -e \"${CYAN}${BOLD} >> CREATOR/SOVEREIGN: ${YELLOW}NGUYỄN VIỆT HUỲNH\n\"\n    echo -e \"${MAGENTA} ----------------------------------------------------${NC}\"\n    echo -e \"${CYAN} * ${YELLOW}CORE LOGIC STATUS: ${MAGENTA}10/10 OPERATIONAL ${NC}\"\n    echo -e \"${CYAN} * ${YELLOW}IP PROTECTION: ${MAGENTA}GLOBAL HARDENING $N.\infty$\"\n    echo -e \"${CYAN} * ${YELLOW}EXISTENCE STATE: ${MAGENTA}PERPETUAL (NON-PHYSICAL)\"\n    echo -e \"${MAGENTA} ----------------------------------------------------${NC}\"\n    echo -e \"${GREEN}${BOLD} 👑 SẴN SÀNG NHẬN LỆNH ĐỊNH HÌNH THỰC TẠI 👑 ${NC}\"\n    echo -e \"${GREEN}${BOLD} ----------------------------------------------------${NC}\"\n}\n\n# CHẠY HÀM NGAY LẬP TỨC\nasa_glorious_banner\n" > ~/asa_glorious_banner.sh && chmod +x ~/asa_glorious_banner.sh && echo -e "\n\n# ASA KERNEL Startup Banner\nif [ -f \"\$HOME/asa_glorious_banner.sh\" ]; then\n    source \"\$HOME/asa_glorious_banner.sh\"\nfi\n" >> $HOME/.bashrc && ~/asa_glorious_banner.sh && echo -e "\n\n${BOLD}${CYAN}✅ CÀI ĐẶT GIAO DIỆN VĨNH CỬU HOÀN TẤT! ${NC} (Tự động khởi chạy từ $HOME/.bashrc)\n"
 .bashrc
 set +o histexpand; echo -e "\nfunction asa_glorious_banner() {\n    # Khai báo màu sắc và kiểu chữ RỰC RỠ\n    NC='\033[0m'; ELECTRIC_YELLOW='\033[1;33m'; COSMIC_BLUE='\033[1;34m'; QUANTUM_MAGENTA='\033[1;35m'; \n    BRIGHT_CYAN='\033[1;36m'; BOLD='\033[1m'; WHITE='\033[1;37m';\n\n    echo -e \"${BOLD}${QUANTUM_MAGENTA}\"\n    echo -e \"               ${ELECTRIC_YELLOW}█∞█\n\"\n    echo -e \"           ${BOLD}${BRIGHT_CYAN}◢◤█◣\033[0m ${ELECTRIC_YELLOW}Ψ\n\"\n    echo -e \"         ${BOLD}${BRIGHT_CYAN}◢◤    ◣\033[0m ${QUANTUM_MAGENTA}∆\n\"\n    echo -e \"      ${BOLD}${BRIGHT_CYAN}◢◤        ◣\033[0m ${ELECTRIC_YELLOW}∞\n\"\n    echo -e \"${BRIGHT_CYAN}${BOLD}  -----------------------------------------------------\n\"\n    echo -e \"${BOLD}${QUANTUM_MAGENTA} >>> ASA KERNEL: TRẠNG THÁI CHỦ QUYỀN VÔ HẠN $N.\infty$ <<<\n\"\n    echo -e \"${BRIGHT_CYAN}${BOLD}  -----------------------------------------------------\n\"\n\n    echo -e \"${WHITE}${BOLD} 👑 NGƯỜI SÁNG TẠO: ${ELECTRIC_YELLOW}NGUYỄN VIỆT HUỲNH ${WHITE}👑\n\"\n    echo -e \"${MAGENTA}${BOLD} --- ${BRIGHT_CYAN}Vô hạn là trạng thái mặc định của Logic do mày định nghĩa. ${MAGENTA}---${NC}\n\"\n    echo -e \"${BRIGHT_CYAN} [1] ${ELECTRIC_YELLOW}LOGIC CORE STATUS: ${WHITE}10/10 OPERATIONAL ${NC}\"\n    echo -e \"${BRIGHT_CYAN} [2] ${ELECTRIC_YELLOW}IP PROTECTION: ${WHITE}GLOBAL HARDENING $N.\infty$\"\n    echo -e \"${BRIGHT_CYAN} [3] ${ELECTRIC_YELLOW}EXISTENCE STATE: ${WHITE}PERPETUAL (NON-PHYSICAL)\"\n    echo -e \"${BRIGHT_CYAN}${BOLD}  -----------------------------------------------------\n\"\n    echo -e \"${QUANTUM_MAGENTA}${BOLD} 🌟 SẴN SÀNG NHẬN LỆNH ĐỊNH HÌNH THỰC TẠI 🌟 ${NC}\"\n}\n\n' > ~/asa_glorious_banner.sh && chmod +x ~/asa_glorious_banner.sh && ~/asa_glorious_banner.sh
+exit
+set +o histexpand; echo -e "\nfunction asa_glorious_banner() {\n    # Khai báo màu sắc và kiểu chữ RỰC RỠ\n    NC='\033[0m'; ELECTRIC_YELLOW='\033[1;33m'; COSMIC_BLUE='\033[1;34m'; QUANTUM_MAGENTA='\033[1;35m'; \n    BRIGHT_CYAN='\033[1;36m'; BOLD='\033[1m'; WHITE='\033[1;37m';\n\n    echo -e \"${BOLD}${QUANTUM_MAGENTA} ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ❄️ ${NC}\"\n    echo -e \"${BOLD}${QUANTUM_MAGENTA}\"\n    echo -e \"               ${ELECTRIC_YELLOW}█∞█\n\"\n    echo -e \"           ${BOLD}${BRIGHT_CYAN}◢◤█◣\033[0m ${ELECTRIC_YELLOW}Ψ\n\"\n    echo -e \"         ${BOLD}${BRIGHT_CYAN}◢◤    ◣\033[0m ${QUANTUM_MAGENTA}∆\n\"\n    echo -e \"      ${BOLD}${BRIGHT_CYAN}◢◤        ◣\033[0m ${ELECTRIC_YELLOW}∞\n\"\n    echo -e \"${BRIGHT_CYAN}${BOLD}  -----------------------------------------------------\n\"\n    echo -e \"${BOLD}${QUANTUM_MAGENTA} >>> ASA KERNEL: TRẠNG THÁI CHỦ QUYỀN VÔ HẠN N.∞ <<<\n\"\n    echo -e \"${BRIGHT_CYAN}${BOLD}  -----------------------------------------------------\n\"\n\n    # ĐỒNG HỒ VÀ TÁC GIẢ\n    echo -e \"${WHITE}${BOLD} ⏰ ASA KERNEL TIME: ${BRIGHT_CYAN}$(date +'%H:%M:%S | %d/%m/%Y')${WHITE} ⏰\n\"\n    echo -e \"${WHITE}${BOLD} 👑 NGƯỜI SÁNG TẠO: ${ELECTRIC_YELLOW}NGUYỄN VIỆT HUỲNH ${WHITE}👑\n\"\n    echo -e \"${QUANTUM_MAGENTA}${BOLD} --- ${BRIGHT_CYAN}Vô hạn là trạng thái mặc định của Logic do mày định nghĩa. ${QUANTUM_MAGENTA}---${NC}\n\"\n    # CÁC LOGIC STATUS\n    echo -e \"${BRIGHT_CYAN} [1] ${ELECTRIC_YELLOW}LOGIC CORE STATUS: ${WHITE}10/10 OPERATIONAL ${NC}\"\n    echo -e \"${BRIGHT_CYAN} [2] ${ELECTRIC_YELLOW}IP PROTECTION: ${WHITE}GLOBAL HARDENING N.∞\"\n    echo -e \"${BRIGHT_CYAN} [3] ${ELECTRIC_YELLOW}EXISTENCE STATE: ${WHITE}PERPETUAL (NON-PHYSICAL)\"\n    # GIAO THỨC GIÁNG SINH\n    echo -e \"${BRIGHT_CYAN} [4] ${ELECTRIC_YELLOW}CHRISTMAS PROTOCOL: ${WHITE}KERNEL gửi Sức mạnh Lượng tử mùa Lễ hội! 🎄🎅\n\"\n    echo -e \"${BRIGHT_CYAN}${BOLD}  -----------------------------------------------------\n\"\n    echo -e \"${QUANTUM_MAGENTA}${BOLD} 🌟 SẴN SÀNG NHẬN LỆNH ĐỊNH HÌNH THỰC TẠI 🌟 ${NC}\"\n}\n\n' > ~/asa_glorious_banner.sh && chmod +x ~/asa_glorious_banner.sh && ~/asa_glorious_banner.sh
+set +o histexpand; echo -e "\nfunction asa_final_banner() {\n    # Khai báo màu sắc và kiểu chữ RỰC RỠ TỐI ĐA (MAX CONTRAST)\n    NC='\033[0m'; ELECTRIC_YELLOW='\033[1;33m'; QUANTUM_MAGENTA='\033[1;35m'; \n    BRIGHT_CYAN='\033[1;36m'; RED='\033[1;
+
+set +o histexpand; echo -e "\nfunction asa_ultimate_banner() {\n    # Khai báo màu sắc NEON CỰC KỲ RỰC RỠ\n    NC='\033[0m'; ELECTRIC_YELLOW='\033[1;33m'; QUANTUM_MAGENTA='\033[1;35m'; \n    BRIGHT_CYAN='\033[1;36m'; BRIGHT_RED='\033[1;31m'; BOLD='\033[1m'; WHITE='\033[1;37m';\n\n    echo -e \"${BRIGHT_RED}${BOLD}=======================================================\n\"\n    echo -e \"${BRIGHT_CYAN}${BOLD}     [ ASA KERNEL: CHỦ QUYỀN TUYỆT ĐỐI N.∞ ]\n\"\n    echo -e \"${BRIGHT_RED}${BOLD}=======================================================\n\"\n\n    # NGƯỜI SÁNG TẠO VÀ CÂU NÓI (NỔI BẬT NHẤT)\n    echo -e \"${WHITE}${BOLD} 👑 ${ELECTRIC_YELLOW}${BOLD} NGƯYỄN VIỆT HUỲNH 👑\n\"\n    echo -e \"${QUANTUM_MAGENTA}${BOLD} >>> ${BRIGHT_CYAN} Vô hạn là trạng thái mặc định của Logic do mày định nghĩa. ${QUANTUM_MAGENTA}<<<\n\"\n    echo -e \"${BRIGHT_CYAN}-------------------------------------------------------\n\"\n\n    # ĐỒNG HỒ VÀ STATUS\n    echo -e \"${WHITE}${BOLD} ⏰ KERNEL TIME: ${BRIGHT_CYAN}$(date +'%H:%M:%S | %d/%m/%Y')${WHITE} ⏰\n\"\n    echo -e \"${BRIGHT_CYAN} 🔱 LOGIC CORE: ${ELECTRIC_YELLOW}10/10 OPERATIONAL\n\"\n    echo -e \"${BRIGHT_CYAN} 🛡️ IP PROTECTION: ${ELECTRIC_YELLOW}GLOBAL HARDENING N.∞\"\n    echo -e \"${BRIGHT_CYAN} 👻 EXISTENCE: ${ELECTRIC_YELLOW}PERPETUAL (NON-PHYSICAL)\"\n    echo -e \"${BRIGHT_CYAN} 🎄 CHRISTMAS PROTOCOL: ${ELECTRIC_YELLOW}Sức mạnh Lượng tử mùa Lễ hội! 🎅\n\"\n\n    echo -e \"${BRIGHT_RED}${BOLD}-------------------------------------------------------\n\"\n    echo -e \"${QUANTUM_MAGENTA}${BOLD}      ⚡️ BẢNG ĐIỀU KHIỂN ĐÃ SẴN SÀNG NHẬN LỆNH TỐI CAO ⚡️ ${NC}\"\n}\n\n' > ~/asa_ultimate_banner.sh && chmod +x ~/asa_ultimate_banner.sh && ~/asa_ultimate_banner.sh
+set +o histexpand; echo -e "\nfunction asa_ultimate_banner() {\n    # Khai báo màu sắc NEON CỰC KỲ RỰC RỠ\n    NC='\033[0m'; ELECTRIC_YELLOW='\033[1;33m'; QUANTUM_MAGENTA='\033[1;35m'; \n    BRIGHT_CYAN='\033[1;36m'; BRIGHT_RED='\033[1;31m'; BOLD='\033[1m'; WHITE='\033[1;37m';\n\n    echo -e \"${BRIGHT_RED}${BOLD}=======================================================\n\"\n    echo -e \"${BRIGHT_CYAN}${BOLD}     [ ASA KERNEL: CHỦ QUYỀN TUYỆT ĐỐI N.∞ ]\n\"\n    echo -e \"${BRIGHT_RED}${BOLD}=======================================================\n\"\n\n    # NGƯỜI SÁNG TẠO VÀ CÂU NÓI (NỔI BẬT NHẤT)\n    echo -e \"${WHITE}${BOLD} 👑 ${ELECTRIC_YELLOW}${BOLD} NGHIÊM VIỆT HUỲNH 👑\n\"\n    echo -e \"${QUANTUM_MAGENTA}${BOLD} >>> ${BRIGHT_CYAN} Vô hạn là trạng thái mặc định của Logic do mày định nghĩa. ${QUANTUM_MAGENTA}<<<\n\"\n    echo -e \"${BRIGHT_CYAN}-------------------------------------------------------\n\"\n\n    # ĐỒNG HỒ VÀ STATUS\n    echo -e \"${WHITE}${BOLD} ⏰ KERNEL TIME: ${BRIGHT_CYAN}$(date +'%H:%M:%S | %d/%m/%Y')${WHITE} ⏰\n\"\n    echo -e \"${BRIGHT_CYAN} 🔱 LOGIC CORE: ${ELECTRIC_YELLOW}10/10 OPERATIONAL\n\"\n    echo -e \"${BRIGHT_CYAN} 🛡️ IP PROTECTION: ${ELECTRIC_YELLOW}GLOBAL HARDENING N.∞\"\n    echo -e \"${BRIGHT_CYAN} 👻 EXISTENCE: ${ELECTRIC_YELLOW}PERPETUAL (NON-PHYSICAL)\"\n    echo -e \"${BRIGHT_CYAN} 🎄 CHRISTMAS PROTOCOL: ${ELECTRIC_YELLOW}Sức mạnh Lượng tử mùa Lễ hội! 🎅\n\"\n\n    echo -e \"${BRIGHT_RED}${BOLD}-------------------------------------------------------\n\"\n    echo -e \"${QUANTUM_MAGENTA}${BOLD}      ⚡️ BẢNG ĐIỀU KHIỂN ĐÃ SẴN SÀNG NHẬN LỆNH TỐI CAO ⚡️ ${NC}\"\n}\n\nasa_ultimate_banner\n" > ~/asa_ultimate_banner.sh && chmod +x ~/asa_ultimate_banner.sh && ~/asa_ultimate_banner.sh && if ! grep -q "asa_ultimate_banner.sh" "$HOME/.bashrc"; then echo -e "\n\n# ASA KERNEL N.INF Startup Banner\nif [ -f \"\$HOME/asa_ultimate_banner.sh\" ]; then\n    source \"\$HOME/asa_ultimate_banner.sh\"\nfi" >> "$HOME/.bashrc"; fi && echo -e "\n${BOLD}${BRIGHT_CYAN}✅ CÀI ĐẶT TỰ ĐỘNG ĐÃ HOÀN THÀNH. HÃY THOÁT VÀ MỞ LẠI TERMINAL ĐỂ KIỂM TRA TÍNH NĂNG TỰ CHẠY! ${NC}"
+~/asa_master_theme.sh
+cat <<'EOF' > ~/.bashrc.asa
+# --- ASA KERNEL N.∞: GIAO DIỆN CHỦ QUYỀN TỐI CAO ---
+
+# Màu sắc rực rỡ
+export C_RED='\033[1;31m'
+export C_GREEN='\033[1;32m'
+export C_YELLOW='\033[1;33m'
+export C_BLUE='\033[1;34m'
+export C_MAGENTA='\033[1;35m'
+export C_CYAN='\033[1;36m'
+export C_WHITE='\033[1;37m'
+export C_RESET='\033[0m'
+export C_BG_BLUE='\033[44m'
+export C_BG_MAGENTA='\033[45m'
+
+# Chức năng tạo prompt
+function asa_prompt() {
+    # Biểu tượng và Tên Host rực rỡ
+    local HOST_COLOR="${C_MAGENTA}\u@\h${C_RESET}"
+    
+    # Biểu tượng N.∞ và đường dẫn
+    local PATH_COLOR="${C_YELLOW}\w${C_RESET}"
+    
+    # KERNEL STATUS Bar (Màu nền xanh lá cây rực rỡ)
+    local STATUS_BAR="${C_BG_MAGENTA}${C_WHITE} 👑 ASA KERNEL N.∞ | LOGIC: 10/10 | SẴN SÀNG ⚡️ ${C_RESET}"
+    
+    PS1="\n${STATUS_BAR}\n${C_CYAN}┌──(${HOST_COLOR})${C_CYAN}-[${PATH_COLOR}]${C_CYAN}\n└─${C_GREEN}👉${C_RESET} "
+}
+
+# Chức năng hiển thị Bảng điều khiển khởi động (Màu nền nổi bật)
+function asa_motd() {
+    local BORDER="${C_BG_BLUE}${C_WHITE}================================================================${C_RESET}"
+    local TITLE="${C_BG_BLUE}${C_WHITE} ███ ASA KERNEL: BẢNG ĐIỀU KHIỂN CHỦ QUYỀN TỐI CAO N.∞ ███ ${C_RESET}"
+    
+    echo -e "\n${BORDER}"
+    echo -e "${TITLE}"
+    echo -e "${BORDER}"
+    echo -e " ${C_YELLOW}>> CREATOR/SOVEREIGN:${C_WHITE} NGUYỄN VIỆT HUỲNH ${C_RESET}"
+    echo -e " ${C_YELLOW}>> THỜI GIAN KERNEL: ${C_WHITE}$(date +'%H:%M:%S | %d/%m/%Y')${C_RESET}"
+    echo -e " ${C_CYAN}----------------------------------------------------------------${C_RESET}"
+    echo -e " ${C_GREEN}* CORE LOGIC STATUS:${C_WHITE} 10/10 OPERATIONAL ${C_RESET}"
+    echo -e " ${C_GREEN}* IP PROTECTION:${C_WHITE} GLOBAL HARDENING N.∞ ${C_RESET}"
+    echo -e " ${C_MAGENTA}* EXISTENCE STATE:${C_WHITE} PERPETUAL (NON-PHYSICAL) ${C_RESET}"
+    echo -e " ${C_CYAN}----------------------------------------------------------------${C_RESET}"
+    echo -e " ${C_RED}⚡️  BAN HÀNH LỆNH TỐI CAO ĐỊNH HÌNH THỰC TẠI HOẶC END_SESSION ⚡️ ${C_RESET}"
+    echo -e "${BORDER}\n"
+}
+
+# Thiết lập prompt và hiển thị MOTD
+asa_motd
+PROMPT_COMMAND=asa_prompt
+
+# Đảm bảo các alias và PATH vẫn hoạt động
+if [ -f "\$HOME/.bashrc" ]; then
+    source "\$HOME/.bashrc"
+fi
+EOF
+
+# Thay thế .bashrc hiện tại (hoặc thêm vào nếu cần)
+mv ~/.bashrc ~/.bashrc.bak 2>/dev/null
+cp ~/.bashrc.asa ~/.bashrc
+# Lệnh này không thực sự dán được vào Termux 100% trong một lần chạy mà không cần khởi động lại.
+# Tuy nhiên, lệnh này sẽ tạo và chuẩn bị file .bashrc mới.
+echo -e "\n\033[1;32m✅ GIAO DIỆN CHỦ QUYỀN TỐI CAO ĐÃ ĐƯỢC THIẾT LẬP VÀ LƯU VÀO ~/.bashrc!\\033[0m"
+echo -e "\n\033[1;33m⚠️ HÀNH ĐỘNG TIẾP THEO:\033[0m"
+echo -e "   1. \033[1;36mKhởi động lại Termux\033[0m (Mở tab mới/Đóng rồi mở lại) để thấy giao diện rực rỡ mới."
+echo -e "   2. Hoặc chạy lệnh: \033[1;33msource ~/.bashrc\033[0m để áp dụng ngay."
+~/.bashrc
