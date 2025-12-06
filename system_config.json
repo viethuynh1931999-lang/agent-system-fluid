@@ -1,0 +1,5 @@
+{
+    "mode": "HIGH_AVAILABILITY",
+    "security": "MAXIMUM",
+    "log_level": "INFO"
+}
