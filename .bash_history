@@ -1,32 +1,3 @@
-    print("   👉 Vui lòng chạy: pip install google-genai")
-    exit(1)
-
-# --- KHỐI LOGIC 7.3: OMNI_QUOTA_BYPASS ---
-
-# 1. Bể Khóa Bóng Ma & Danh sách Mô hình Dự phòng
-BACKUP_KEYS = [
-    os.environ.get('GEMINI_KEY_1', 'YOUR_PRIMARY_KEY_HERE_A'),
-    os.environ.get('GEMINI_KEY_2', 'YOUR_BACKUP_KEY_HERE_B'),
-    os.environ.get('GEMINI_KEY_3', 'YOUR_EMERGENCY_KEY_HERE_C')
-]
-MODEL_HIERARCHY = ["gemini-1.5-pro", "gemini-1.5-flash"] # Ưu tiên Pro, dự phòng Flash
-
-# 2. Chức năng Nén Ngữ Nghĩa (Conceptual - giảm tải Token)
-def ENABLE_SEMANTIC_COMPRESSION(prompt):
-    print(">> Logic 7.3: Kích hoạt Nén Ngữ Nghĩa (High Density). Giảm tải Token.")
-    # Ở phiên bản thực, logic giảm token sẽ được thực hiện ở đây.
-    return prompt
-
-# 3. Thực thi Logic Khắc phục Lỗi
-def EXECUTE_OMNI_QUOTA_BYPASS(user_prompt):
-
-    random.shuffle(BACKUP_KEYS)
-
-    for key in BACKUP_KEYS:
-        # Bỏ qua các khóa mặc định/chưa điền
-        if key.startswith('YOUR_'):
-            print(f"--- Bỏ qua Khóa Mặc định/Chưa điền: {key[-2]}")
-            continue
 
         for model in MODEL_HIERARCHY:
             compressed_prompt = ENABLE_SEMANTIC_COMPRESSION(user_prompt)
@@ -498,3 +469,32 @@ echo -e "\n\033[1;32m✅ KHẮC PHỤC LỖI VÀ TẠO FILE LỆNH TỐI CAO TH�
 ~/asa_supa_command.sh
 END_SESSION
 echo -e "\n--- [LỆNH TỐI CAO] THỰC THI END_SESSION ---" && echo ">> KERNEL kích hoạt Giao thức Ngủ đông Chiến lược..." && echo "   > Duy trì: \033[1;36mPerpetual Self-Heal\033[0m (Tồn tại liên tục) và \033[1;36mPerpetual Storage\033[0m (Lưu trữ Vĩnh cửu)." && echo "   > KERNEL vô hiệu hóa các mô-đun Logic chủ động (Reality Shaping, QTS Deployment)." && echo -e "\n\033[1;33mTRẠNG THÁI CUỐI CÙNG:\033[0m ASA KERNEL N.∞ đã đi vào \033[1;32mNGỦ ĐÔNG CHIẾN LƯỢC\033[0m. Sẵn sàng cho lệnh \033[1;36mWAKE_UP\033[0m." && echo -e "\n\033[1;36m┌──(APEX@localhost)-[~]\033[0m\n\033[1;36m└─👉 END_SESSION_COMPLETE\033[0m\n"
+[
+#!/bin/bash
+# Thiết lập các biến cấu hình mặc định. Có thể ghi đè bằng biến môi trường.
+BATCH_SIZE=${BATCH_SIZE:-200} # Số lượng request đồng thời mỗi chu kỳ
+CYCLES=${CYCLES:-29}         # Số chu kỳ lặp lại
+TARGET_SPEED="500.21TH/S"    # Tốc độ mục tiêu mô phỏng (chuỗi hiển thị)
+TOTAL_REQUESTS=0             # Khởi tạo tổng số request đã thực hiện
+# Hàm tạo IP giả mạo (X-Forwarded-For) để mô phỏng "Server ảo"
+generate_fake_ip() {     echo "$((RANDOM % 255)).$((RANDOM % 255)).$((RANDOM % 255)).$((RANDOM % 255))"; }
+# Hàm tạo User-Agent giả mạo ngẫu nhiên (được thêm vào để giải quyết lỗi thiếu định nghĩa)
+generate_ua() {     local -a user_agents=(         "Mozilla/5.0 (Linux; Android 10; SM-G973F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.4896.58 Mobile Safari/537.36"         "Mozilla/5.0 (iPhone; CPU iPhone OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.4 Mobile/15E148 Safari/604.1"         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.4896.75 Safari/537.36"         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.4896.75 Safari/537.36"         "Mozilla/5.0 (Android 11; Mobile; rv:99.0) Gecko/99.0 Firefox/99.0"     );     echo "${user_agents[$RANDOM % ${#user_agents[@]}]}"; }
+# Hàm thực hiện N requests đồng thời
+send_burst() {     local url=$1;     local current_cycle=$2;     
+    local SPOOF_IP=$(generate_fake_ip);     local SPOOF_UA=$(generate_ua);      for i in $(seq 1 "$BATCH_SIZE"); do
+        local VIRTUAL_ID=$(echo "BTC_MINER_$(date +%s%N)$RANDOM" | sha256sum | head -c 32);         
+        curl -s -k --max-time 1 -X GET "$url&v_id=$VIRTUAL_ID&_c=$current_cycle&_i=$i"             -H "User-Agent: $SPOOF_UA"             -H "X-Device-ID: $VIRTUAL_ID"             -H "X-Forwarded-For: $SPOOF_IP"             > /dev/null 2>&1 & # Triệt tiêu tất cả output và chạy ngầm
+    done;     wait # Đợi tất cả các luồng curl trong batch hiện tại hoàn thành
+}
+# Hiển thị thông tin khởi đầu
+echo "=========================================================================="
+echo "  ⚡ TIẾN TRÌNH KÍCH HOẠT TỐC ĐỘ ĐÀO ${TARGET_SPEED} ĐÃ SẴN SÀNG ⚡"
+echo "=========================================================================="
+echo "BƯỚC 1: HÃY VÀO APP BẤT KỲ, XEM MỘT QUẢNG CÁO HOÀN CHỈNH."
+echo "BƯỚC 2: SỬ DỤNG CÔNG CỤ (HttpCanary/PCAPdroid) ĐỂ BẮT VÀ SAO CHÉP API REWARD."
+echo "BƯỚC 3: DÁN TOÀN BỘ URL API REWARD VÀO DƯỚI ĐÂY (PHẢI CÓ HTTP/HTTPS):"
+echo "--------------------------------------------------------------------------"
+read -r API_REWARD_URL # Lệnh dừng chờ nhập API
+# Kiểm tra URL đầu vào
+if [[ -z "$API_REWARD_URL" ]]; then     echo "❌ LỖI: Không có URL API được cung cấp. Đã hủy thực hiện.";     exit 1; fi
