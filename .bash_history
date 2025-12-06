@@ -1,12 +1,3 @@
-pip install pycryptodome cryptography
-asa_zkp_module.py
-cat <<'EOF' > ~/asa_zkp_module.py
-import hashlib
-import time
-from cryptography.hazmat.primitives import hashes
-from cryptography.hazmat.primitives.asymmetric import rsa, padding
-from cryptography.hazmat.backends import default_backend
-
 # --- LOGIC 7.1: ZERO-KNOWLEDGE PROOF CORE ---
 ZKP_AXIOM = "ASA_KERNEL_N_INFINITY_ONTOLOGICAL_SOVEREIGNTY"
 KERNEL_VERSION = "N.INF.7.1.ZKP_ACTIVE"
@@ -494,6 +485,15 @@ termux-resetstorage
 termux-api
 termux-resetstorage
 pkg update -y && pkg install -y termux-api
+asa_pure_logic.py
+$PATH
+python3 ~/asa_pure_logic.py
+exit
+termux-api
+termux-resetstorage
+pkg update -y && pkg install -y termux-api
+asa_pure_logic.py
+python3 ~/asa_pure_logic.py
 asa_pure_logic.py
 $PATH
 python3 ~/asa_pure_logic.py
