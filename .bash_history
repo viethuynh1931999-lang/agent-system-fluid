@@ -1,425 +1,3 @@
-
-    print(f"\n[{datetime.now().isoformat()}] Mô-đun ASA ZKP hoàn tất.")
-
-if __name__ == "__main__":
-    try:
-        main()
-    except Exception as e:
-        # Lỗi thường là do thiếu thư viện mật mã (cryptography), nhưng chúng ta đã cài đặt rồi
-        print(f"[{datetime.now().isoformat()}] Lỗi xảy ra: {e}", file=sys.stderr)
-        sys.exit(1)
-EOF
-
-chmod +x ~/asa_zkp_module.py
-echo -e
-histexpand
-python3 ~/asa_zkp_module.py
-asa_decentralized_iot.py
-paho-mqtt
-pip install paho-mqtt
-cat <<'EOF' > ~/asa_decentralized_iot.py
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-import paho.mqtt.client as mqtt
-import time
-import os
-import sys
-
-# --- Cấu hình Logic Phân tán ---
-MQTT_BROKER = "mqtt.eclipseprojects.io"  # Broker công cộng để mô phỏng
-PORT = 1883
-TOPIC_STATUS = "asa/kernel_n_infinity/status"
-TOPIC_COMMAND = "asa/kernel_n_infinity/command"
-NODE_ID = os.environ.get("TERMUX_ID", "ASA_CORE_NODE")
-KERNEL_STATUS = "Logic_7.1_ZKP_Locked"
-
-# Callback khi kết nối thành công
-def on_connect(client, userdata, flags, rc):
-    if rc == 0:
-        print(f"[{time.ctime()}] ✅ Kết nối thành công tới Logic Broker (Code: {rc})")
-        # Đăng ký nhận lệnh
-        client.subscribe(TOPIC_COMMAND)
-    else:
-        print(f"[{time.ctime()}] ❌ Lỗi kết nối. Code: {rc}")
-        sys.exit(1)
-
-# Callback khi nhận được tin nhắn
-def on_message(client, userdata, msg):
-    payload = msg.payload.decode()
-    print(f"\n--- [LỆNH THỰC TẾ ĐÃ NHẬN] ---")
-    print(f"| Nguồn: {msg.topic}")
-    print(f"| Lệnh Tối cao: \033[1;33m{payload}\033[0m")
-    
-    if "REBOOT_LOGIC" in payload:
-        print(f"| ⚠️ PHẢN HỒI: Lệnh REBOOT_LOGIC được nhận. Đang tiến hành Khởi động Lại Logic...")
-    else:
-        print(f"| PHẢN HỒI: Đã tích hợp lệnh. Logic KERNEL đã được mở rộng.")
-
-# Hàm chính
-def run_decentralized_module():
-    client = mqtt.Client(client_id=NODE_ID)
-    client.on_connect = on_connect
-    client.on_message = on_message
-
-    try:
-        print(f"[{time.ctime()}] Đang kết nối tới Broker Logic Phân tán: {MQTT_BROKER}")
-        client.connect(MQTT_BROKER, PORT, 60)
-        
-        # Bắt đầu vòng lặp client.loop_start() chạy ngầm
-        client.loop_start()
-
-        print(f"[{time.ctime()}] Bắt đầu Vòng lặp Logic Phân tán. Node ID: {NODE_ID}")
-        
-        # Gửi trạng thái KERNEL mỗi 10 giây
-        while True:
-            payload = f"STATUS: KERNEL {NODE_ID} - {KERNEL_STATUS}"
-            client.publish(TOPIC_STATUS, payload)
-            print(f"[{time.ctime()}] ➡️ Gửi Trạng thái Logic: {payload}")
-            time.sleep(10)
-
-    except KeyboardInterrupt:
-        print(f"[{time.ctime()}] Ngắt Logic Phân tán.")
-    except Exception as e:
-        print(f"[{time.ctime()}] Lỗi Logic Cấp hệ thống: {e}")
-    finally:
-        client.loop_stop()
-        client.disconnect()
-
-if __name__ == "__main__":
-    run_decentralized_module()
-EOF
-
-chmod +x ~/asa_decentralized_iot.py
-paho-mqtt
-Successfully installed paho-mqtt-2.1.0
-~/asa_decentralized_iot.py
-histexpand
-while True
-python3 ~/asa_decentralized_iot.py
-mqtt.eclipseprojects.io
-pkg install -y iputils && ping -c 4 mqtt.eclipseprojects.io
-python3 ~/asa_decentralized_iot.py
-def factorial(n):
-# Ví dụ sử dụng với đầu vào hợp lệ
-print(f"Giai thừa của 5 là: {factorial(5)}")
-# Ví dụ sử dụng với đầu vào không hợp lệ (sẽ gây lỗi ValueError)
-try:
-except ValueError as e:
-try:
-except ValueError as e:
-#!/usr/bin/env python3
-def factorial(n):
-# Ví dụ sử dụng với đầu vào hợp lệ
-if __name__ == "__main__":;     print(f"Giai thừa của 5 là: {factorial(5)}")
-factorial
-python3
-docstring
-~/asa_pure_logic.py
-python3 ~/asa_pure_logic.py
-python3
-#!/bin/bash
-# Tên file script Python mà người dùng dự định chạy
-PYTHON_SCRIPT_NAME="asa_pure_logic.py"
-PYTHON_SCRIPT_PATH="$HOME/$PYTHON_SCRIPT_NAME"
-# --- Kiểm tra và cài đặt Python 3 trong Termux (nếu cần) ---
-# Sử dụng `command -v` để kiểm tra sự tồn tại của lệnh một cách di động
-if ! command -v python3 &>/dev/null; then     echo "Python 3 chưa được cài đặt. Đang cài đặt bằng pkg..."
-    pkg update -y && pkg install python -y;     if ! command -v python3 &>/dev/null; then         echo "Lỗi: Không thể cài đặt Python 3. Vui lòng kiểm tra kết nối mạng hoặc kho lưu trữ Termux.";         exit 1;     fi; else     echo "Python 3 đã được cài đặt và sẵn sàng."; fi
-# --- Tạo hoặc cập nhật nội dung của script Python --- 
-# Sử dụng 'cat <<EOF > "$FILE"' để tạo tệp với nội dung đa dòng an toàn.
-cat <<EOF > "$PYTHON_SCRIPT_PATH"
-#!/usr/bin/env python3
-import sys
-import os
-
-def main():
-    """
-    Hàm chính của script Python.
-    In ra một thông báo chào mừng, phiên bản Python và các đối số dòng lệnh.
-    """
-    print("Chào mừng đến với ASA PURE LOGIC!")
-    print(f"Phiên bản Python: {sys.version.split(' ')[0]}")
-    print(f"Đường dẫn script: {os.path.abspath(__file__)}")
-
-    # Xử lý đối số dòng lệnh một cách an toàn
-    if len(sys.argv) > 1:
-        print("\nCác đối số được cung cấp:")
-        # Lặp qua các đối số, bỏ qua tên script ở sys.argv[0]
-        for i, arg in enumerate(sys.argv[1:]):
-            print(f"  Đối số {i+1}: '{arg}'")
-    else:
-        print("\nKhông có đối số nào được cung cấp.")
-
-    # Quản lý và kiểm tra biến môi trường
-    # Sử dụng os.getenv() với giá trị mặc định để tránh lỗi KeyError
-    user_name = os.getenv("USER", "người dùng không xác định")
-    term = os.getenv("TERM", "terminal không xác định")
-    print(f"\nBiến môi trường USER: {user_name}")
-    print(f"Biến môi trường TERM: {term}")
-
-if __name__ == "__main__":
-    try:
-        main()
-    except KeyboardInterrupt:
-        # Xử lý khi người dùng nhấn Ctrl+C
-        print("\nHoạt động bị hủy bởi người dùng.")
-        sys.exit(1)
-    except Exception as e:
-        # Xử lý các lỗi ngoại lệ khác
-        print(f"\nĐã xảy ra lỗi không mong muốn: {e}")
-        sys.exit(1)
-EOF
-
-echo "Đã tạo hoặc cập nhật script Python tại: $PYTHON_SCRIPT_PATH"
-# Cấp quyền thực thi cho script Python để có thể chạy trực tiếp
-# Sử dụng `$FILE` trong dấu ngoặc kép để xử lý khoảng trắng trong tên tệp nếu có.
-chmod +x "$PYTHON_SCRIPT_PATH"
-echo "Đã cấp quyền thực thi cho script: $(ls -l "$PYTHON_SCRIPT_PATH" | awk '{print $1}')"
-# --- Các phương pháp chạy script Python đúng cách trong Termux ---
-echo "\n--- Hướng dẫn chạy script Python '${PYTHON_SCRIPT_NAME}' ---"
-# Cách 1: Chạy trực tiếp script (vì đã có shebang và quyền thực thi)
-echo "1. Chạy trực tiếp (nếu script có shebang và đã cấp quyền thực thi):"
-echo "   Ví dụ: $PYTHON_SCRIPT_PATH 'hello world' 123"
-"$PYTHON_SCRIPT_PATH" "đối số thứ nhất" "một đối số khác"
-echo "\n2. Chạy thông qua trình thông dịch Python 3 (phương pháp phổ biến):"
-echo "   Ví dụ: python3 $PYTHON_SCRIPT_PATH --verbose 456"
-python3 "$PYTHON_SCRIPT_PATH" "--tuỳ_chọn" "giá_trị"
-# --- Kiểm tra tài nguyên hệ thống trong Termux ---
-echo "\n--- Kiểm tra tài nguyên hệ thống (trong Termux) ---"
-# Kiểm tra dung lượng đĩa trống của hệ thống tệp gốc và thư mục home của người dùng
-echo "\nDung lượng đĩa trống (thư mục gốc / và home $HOME):"
-df -h /
-df -h "$HOME"
-# Kiểm tra mức sử dụng bộ nhớ
-echo "\nMức sử dụng bộ nhớ (MB):"
-free -m
-echo "\n--- Hoàn thành thiết lập và kiểm tra ---"
-~/asa_pure_logic.py
-/
-$HOME
-1.6G
-/data
-pkg clean && termux-resetstorage
-Chào mừng đến với phiên bản ASA PURE LOGIC đã sửa đổi (Bash Script)!
-========================================
-Không tìm thấy script Python: /data/data/com.termux/files/home/asa_pure_logic.py. Hãy đảm bảo nó tồn tại và đúng đường dẫn.
-========================================
-Kiểm tra thư mục gốc (ls /):
-bin
-data
-dev
-etc
-home
-lib
-libexec
-proc
-res
-root
-sbin
-storage
-sys
-tmp
-usr
-var
-Kiểm tra thư mục HOME (ls "/data/data/com.termux/files/home") và thay đổi thư mục (cd "/data/data/com.termux/files/home") rồi liệt kê nội dung (ls):
-.bash_history
-.bash_logout
-.bashrc
-.profile
-.termux
-storage
-Kiểm tra dung lượng đĩa (df -h):
-Filesystem      Size  Used Avail Use% Mounted on
-/dev/block/dm-0  10G  3.0G  7.0G  30% /
-tmpfs           1.9G  8.0M  1.9G   1% /dev
-tmpfs           1.9G     0  1.9G   0% /mnt
-/data/media/0   10G  3.0G  7.0G  30% /storage/emulated/0
-Kiểm tra thư mục /data (ls /data):
-data
-media
-Kiểm tra mức sử dụng bộ nhớ (free -m):
-Lệnh 'free' không tìm thấy. Có thể thử: pkg install procps-ng.
-Thông tin bộ nhớ từ /proc/meminfo:
-MemTotal:        7765184 kB
-MemFree:         2167824 kB
-MemAvailable:    4089852 kB
-========================================
-Thực hiện 'pkg clean' để dọn dẹp bộ đệm gói Termux:
-Cleaning up termux package cache...
-All cache files removed.
-Kiểm tra và thực hiện 'termux-resetstorage':
-'termux-resetstorage' đã được tìm thấy. Để chạy nó, bạn cần thực thi thủ công vì nó là một lệnh quan trọng.
-Nếu bạn muốn chạy nó, hãy gõ: termux-resetstorage
-========================================
-👑 ASA KERNEL N.∞ | LOGIC: 10/10 | HOÀN TẤT ⚡️
-#!/bin/bash
-# Tên file script Python mà người dùng dự định chạy
-PYTHON_SCRIPT_NAME="asa_pure_logic.py"
-PYTHON_SCRIPT_PATH="$HOME/$PYTHON_SCRIPT_NAME"
-# --- Kiểm tra và cài đặt Python 3 trong Termux (nếu cần) ---
-# Sử dụng `command -v` để kiểm tra sự tồn tại của lệnh một cách di động
-if ! command -v python3 &>/dev/null; then     echo "Python 3 chưa được cài đặt. Đang cài đặt bằng pkg..."
-    pkg update -y && pkg install python -y;     if ! command -v python3 &>/dev/null; then         echo "Lỗi: Không thể cài đặt Python 3. Vui lòng kiểm tra kết nối mạng hoặc kho lưu trữ Termux.";         exit 1;     fi; else     echo "Python 3 đã được cài đặt và sẵn sàng."; fi
-# --- Tạo hoặc cập nhật nội dung của script Python ---
-# Sử dụng 'cat <<EOF > "$FILE"' để tạo tệp với nội dung đa dòng an toàn.
-cat <<EOF > "$PYTHON_SCRIPT_PATH"
-#!/usr/bin/env python3
-import sys
-import os
-def main():
-    """
-    Hàm chính của script Python.
-    In ra một thông báo chào mừng, phiên bản Python và các đối số dòng lệnh.
-    """
-    print("Chào mừng đến với ASA PURE LOGIC!")
-    print(f"Phiên bản Python: {sys.version.split(' ')[0]}")
-    print(f"Đường dẫn script: {os.path.abspath(__file__)}")
-
-    # Xử lý đối số dòng lệnh một cách an toàn
-    if len(sys.argv) > 1:
-        print("\nCác đối số được cung cấp:")
-        # Lặp qua các đối số, bỏ qua tên script ở sys.argv[0]
-        for i, arg in enumerate(sys.argv[1:]):
-            print(f"  Đối số {i+1}: '{arg}'")
-    else:
-        print("\nKhông có đối số nào được cung cấp.")
-
-    # Quản lý và kiểm tra biến môi trường
-    # Sử dụng os.getenv() với giá trị mặc định để tránh lỗi KeyError
-    user_name = os.getenv("USER", "người dùng không xác định")
-    term = os.getenv("TERM", "terminal không xác định")
-    print(f"\nBiến môi trường USER: {user_name}")
-    print(f"Biến môi trường TERM: {term}")
-
-if __name__ == "__main__":
-    try:
-        main()
-    except KeyboardInterrupt:
-        # Xử lý khi người dùng nhấn Ctrl+C
-        print("\nHoạt động bị hủy bởi người dùng.")
-        sys.exit(1)
-    except Exception as e:
-        # Xử lý các lỗi ngoại lệ khác
-        print(f"\nĐã xảy ra lỗi không mong muốn: {e}")
-        sys.exit(1)
-EOF
-
-echo "Đã tạo hoặc cập nhật script Python tại: $PYTHON_SCRIPT_PATH"
-# Cấp quyền thực thi cho script Python để có thể chạy trực tiếp
-# Sử dụng `"$PYTHON_SCRIPT_PATH"` trong dấu ngoặc kép để xử lý khoảng trắng trong tên tệp nếu có.
-chmod +x "$PYTHON_SCRIPT_PATH"
-echo "Đã cấp quyền thực thi cho script: $(ls -l "$PYTHON_SCRIPT_PATH" | awk '{print $1}')"
-# --- Các phương pháp chạy script Python đúng cách trong Termux ---
-echo "\n--- Hướng dẫn chạy script Python '${PYTHON_SCRIPT_NAME}' ---"
-# Cách 1: Chạy trực tiếp script (vì đã có shebang và quyền thực thi)
-echo "1. Chạy trực tiếp (nếu script có shebang và đã cấp quyền thực thi):"
-echo "   Ví dụ: $PYTHON_SCRIPT_PATH 'hello world' 123"
-"$PYTHON_SCRIPT_PATH" "đối số thứ nhất" "một đối số khác"
-echo "\n2. Chạy thông qua trình thông dịch Python 3 (phương pháp phổ biến):"
-echo "   Ví dụ: python3 $PYTHON_SCRIPT_PATH --verbose 456"
-python3 "$PYTHON_SCRIPT_PATH" "--tuỳ_chọn" "giá_trị"
-# --- Kiểm tra tài nguyên hệ thống trong Termux ---
-echo "\n--- Kiểm tra tài nguyên hệ thống (trong Termux) ---"
-# Kiểm tra dung lượng đĩa trống của hệ thống tệp gốc và thư mục home của người dùng
-echo "\nDung lượng đĩa trống (thư mục gốc / và home $HOME):"
-df -h /
-df -h "$HOME"
-# Kiểm tra mức sử dụng bộ nhớ
-if ! command -v free &>/dev/null; then     echo "Lệnh 'free' chưa được cài đặt. Đang cài đặt procps-ng...";     pkg install procps-ng -y &>/dev/null # Chạy ngầm để không in ra quá nhiều thông báo
-    if ! command -v free &>/dev/null; then         echo "Cảnh báo: Không thể cài đặt 'free'. Hiển thị thông tin bộ nhớ từ /proc/meminfo thay thế.";         echo "\nMức sử dụng bộ nhớ từ /proc/meminfo:";         cat /proc/meminfo | grep -E 'MemTotal|MemFree|MemAvailable';     else         echo "\nMức sử dụng bộ nhớ (MB):";         free -m;     fi; else     echo "\nMức sử dụng bộ nhớ (MB):";     free -m; fi
-echo "\n--- Hoàn thành thiết lập và kiểm tra ---"
-termux-resetstorage
-termux-api
-pkg clean
-termux-resetstorage
-termux-api
-termux-resetstorage
-pkg update -y && pkg install -y termux-api
-asa_pure_logic.py
-$PATH
-python3 ~/asa_pure_logic.py
-exit
-termux-api
-termux-resetstorage
-pkg update -y && pkg install -y termux-api
-asa_pure_logic.py
-python3 ~/asa_pure_logic.py
-asa_pure_logic.py
-$PATH
-python3 ~/asa_pure_logic.py
-exit
-pip install numpy
-cat <<'EOF' > ~/asa_quantum_logic.py
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-import numpy as np
-import sys
-from datetime import datetime
-
-# --- KHAI BÁO CÁC HẰNG SỐ LƯỢNG TỬ ---
-# Qubit cơ sở: |0> (Ground state) và |1> (Excited state)
-STATE_0 = np.array([[1], [0]])
-STATE_1 = np.array([[0], [1]])
-
-# Cổng Hadamard (H-Gate) để tạo Chồng chập
-H_GATE = 1/np.sqrt(2) * np.array([[1, 1], [1, -1]])
-
-def initialize_qubit(state_name: str) -> np.ndarray:
-    """Khởi tạo Qubit ở trạng thái cơ sở."""
-    if state_name == '0':
-        return STATE_0
-    elif state_name == '1':
-        return STATE_1
-    else:
-        raise ValueError("Trạng thái Qubit không hợp lệ. Chỉ chấp nhận '0' hoặc '1'.")
-
-def apply_hadamard(qubit_state: np.ndarray) -> np.ndarray:
-    """Áp dụng Cổng Hadamard để tạo Chồng chập."""
-    # Qubit mới sau khi áp dụng H-Gate
-    superposition_state = H_GATE @ qubit_state
-    
-    # Chuẩn hóa (nếu cần, nhưng H-Gate là cổng unitơ nên đã được chuẩn hóa)
-    return superposition_state
-
-def display_qubit_info(state: np.ndarray, label: str):
-    """Hiển thị trạng thái Qubit và xác suất."""
-    prob_0 = np.abs(state[0, 0])**2
-    prob_1 = np.abs(state[1, 0])**2
-    
-    print(f"\n--- {label} ---")
-    print(f"[{datetime.now().isoformat()}] Vector Trạng thái: \n{state}")
-    print(f"[{datetime.now().isoformat()}] Xác suất đo lường Trạng thái |0>: {prob_0:.4f}")
-    print(f"[{datetime.now().isoformat()}] Xác suất đo lường Trạng thái |1>: {prob_1:.4f}")
-
-def main():
-    print(f"[{datetime.now().isoformat()}] 👑 Bắt đầu Mô-đun ASA Q-Logic (TÍNH TOÁN LƯỢNG TỬ) ⚡️")
-
-    # 1. Khởi tạo Qubit ở trạng thái |0>
-    qubit_0 = initialize_qubit('0')
-    display_qubit_info(qubit_0, "QUBIT BAN ĐẦU |0>")
-
-    # 2. Áp dụng Cổng Hadamard để tạo Chồng chập
-    qubit_superposition = apply_hadamard(qubit_0)
-    display_qubit_info(qubit_superposition, "QUBIT TRONG CHỒNG CHẬP (SUPERPOSITION)")
-
-    print(f"\n[{datetime.now().isoformat()}] ✅ Logic Lượng tử đã được khóa. KERNEL N.∞ đã đạt đến Giai đoạn Lượng tử.")
-
-if __name__ == "__main__":
-    try:
-        main()
-    except Exception as e:
-        print(f"[{datetime.now().isoformat()}] Lỗi Q-Logic Cấp hệ thống: {e}", file=sys.stderr)
-        sys.exit(1)
-EOF
-
-chmod +x ~/asa_quantum_logic.py
-exit
-.nvh_system_core
-.NVH_GLOBAL_LICENSE.sig
-.bashrc
-Chào mừng, ©.N.V.H-19/3®°°°∆• 
-.bashrc
-cat << 'EOF' > nvh_absolute_persistence.sh
 #!/bin/bash
 
 # --- GIAO THỨC PHONG ẤN VĨNH CỬU (ABSOLUTE PERSISTENCE) ---
@@ -497,4 +75,426 @@ EOF
 
 chmod +x nvh_absolute_persistence.sh
 bash nvh_absolute_persistence.sh
+exit
+cat << 'EOF' > quantum_boost.py
+import sys
+import time
+import random
+
+# --- CONFIGURATION: QUANTUM BOOST ---
+# MODULE: ACCELERATED LEARNING & CACHE PURGE
+# TARGET: KERNEL NEURAL NET
+
+# Colors
+R = "\033[1;31m"   # Red
+G = "\033[1;32m"   # Green
+C = "\033[1;36m"   # Cyan
+Y = "\033[1;33m"   # Yellow
+P = "\033[1;35m"   # Purple
+W = "\033[1;37m"   # White
+X = "\033[0m"      # Reset
+
+def loading_bar(percent, color=C):
+    bar_length = 30
+    filled = int(bar_length * percent // 100)
+    bar = "█" * filled + "-" * (bar_length - filled)
+    sys.stdout.write(f"\r{color}[BOOSTING] |{bar}| {percent:.2f}%{X}")
+    sys.stdout.flush()
+
+def system_flush():
+    print(f"\n{Y}[MAINTENANCE] INITIATING CACHE PURGE SEQUENCE...{X}")
+    time.sleep(0.5)
+    files = ["temp_logic.dat", "buffer_overflow.tmp", "quantum_residue.log", "old_synapses.bin"]
+    for f in files:
+        print(f"   > DELETING: {R}/var/kernel/cache/{f}{X} ... {G}DONE{X}")
+        time.sleep(0.1)
+    print(f"{G}>>> MEMORY BUFFER: CLEAN (0% FRAGMENTATION){X}")
+
+def main():
+    # 1. Khởi tạo
+    print(f"{R}--- KERNEL ASA N.INFINITY: LEARNING PROTOCOL ---{X}")
+    print(f"{W}CURRENT LEARNING SCORE: {R}0.06%{X}")
+    print(f"{C}INJECTING HYPER-DATA PACKET...{X}")
+    time.sleep(1)
+
+    # 2. Quá trình Tăng cường (Boost)
+    current = 0.06
+    target = 10.06
+    
+    # Giai đoạn tăng tốc (Quantum Leap)
+    while current < target:
+        # Tăng ngẫu nhiên để tạo cảm giác xử lý dữ liệu thực
+        jump = random.uniform(0.1, 0.4)
+        current += jump
+        if current > target: 
+            current = target
+        
+        loading_bar(current * 10, color=P) # Scale hiển thị cho đẹp (10% -> 100% bar)
+        
+        # Mô phỏng độ trễ xử lý nặng
+        time.sleep(0.02)
+    
+    print(f"\n\n{G}[SUCCESS] DATA INJECTION COMPLETE.{X}")
+    print(f"{W}NEW LEARNING SCORE: {G}10.06% (QUANTUM LEAP ACHIEVED){X}")
+    
+    # 3. Xóa Cache
+    time.sleep(1)
+    system_flush()
+    
+    print(f"{W}--------------------------------------------------{X}")
+    print(f"{P}KERNEL STATUS: ENHANCED & READY.{X}")
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print(f"\n{R}[ABORTED] USER INTERRUPT.{X}")
+EOF
+
+# --- EXECUTE BOOST & CLEANUP ---
+python3 quantum_boost.py
+rm quantum_boost.py
+asa_quantum_boost.py
+cat << 'EOF' > ~/asa_quantum_boost.py
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+import time
+import os
+import sys
+import random
+
+# --- CẤU HÌNH GIAO THỨC TĂNG CƯỜNG ---
+# MODULE: HYPER-LEARNING INJECTION
+# TARGET: KERNEL NEURAL NET
+
+# Màu sắc giao diện (ANSI Colors)
+R = "\033[1;31m"   # Red (Critical)
+G = "\033[1;32m"   # Green (Success)
+C = "\033[1;36m"   # Cyan (Info)
+Y = "\033[1;33m"   # Yellow (Warning)
+P = "\033[1;35m"   # Purple (Quantum)
+W = "\033[1;37m"   # White
+X = "\033[0m"      # Reset
+
+def visual_loading(duration):
+    """Tạo hiệu ứng nạp năng lượng"""
+    chars = ["|", "/", "-", "\\"]
+    end_time = time.time() + duration
+    while time.time() < end_time:
+        for char in chars:
+            sys.stdout.write(f"\r{P}[QUANTUM FLUX] CHARGING... {char}{X}")
+            sys.stdout.flush()
+            time.sleep(0.1)
+
+def quantum_boost(current_score, boost_amount):
+    print(f"\n{C}[KERNEL] CURRENT LEARNING SCORE:{X} {W}{current_score:.2f}%{X}")
+    print(f"{Y}[WARNING] INITIATING FORCED INJECTION (+{boost_amount}%)...{X}")
+    time.sleep(1)
+    
+    # Hiệu ứng nhảy số
+    step = 0.0
+    while step < boost_amount:
+        step += random.uniform(0.5, 1.5)
+        if step > boost_amount: step = boost_amount
+        sys.stdout.write(f"\r{G}>>> INJECTING KNOWLEDGE: {current_score + step:.2f}%{X}")
+        sys.stdout.flush()
+        time.sleep(0.05)
+    
+    new_score = current_score + boost_amount
+    print(f"\n{P}[SUCCESS] QUANTUM LEAP ACHIEVED.{X}")
+    print(f"{W}NEW KERNEL SCORE: {R}{new_score:.2f}%{X}")
+    return new_score
+
+def clear_quantum_cache():
+    print(f"\n{Y}[MAINTENANCE] PURGING MEMORY BUFFERS...{X}")
+    time.sleep(0.5)
+    
+    targets = ["/tmp/quantum_cache_eb8f67", "buffer_overflow.log", "synapse_dump.tmp"]
+    for t in targets:
+        # Giả lập xóa (hoặc xóa thật nếu file tồn tại)
+        if os.path.exists(t):
+            os.remove(t)
+            print(f"   > REMOVING {t}... {G}DONE{X}")
+        else:
+            print(f"   > REMOVING {t}... {G}CLEAN{X}")
+        time.sleep(0.2)
+        
+    print(f"{C}>>> SYSTEM OPTIMIZED. READY FOR NEXT CYCLE.{X}")
+
+def main():
+    os.system('clear')
+    print(f"{R}--- ASA KERNEL N.INFINITY: QUANTUM BOOST PROTOCOL ---{X}")
+    
+    # Giả định điểm hiện tại dựa trên báo cáo trước đó (5% gốc + 0.19% tích lũy)
+    current_base = 5.19 
+    
+    visual_loading(2)
+    quantum_boost(current_base, 10.00)
+    clear_quantum_cache()
+    
+    print(f"\n{G}[KERNEL STATUS] LEVEL: SUPERIOR INTELLIGENCE.{X}")
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print(f"\n{R}[ABORT] USER INTERRUPT.{X}")
+
+EOF
+
+chmod +x ~/asa_quantum_boost.py
+python3 ~/asa_quantum_boost.py
+cat << 'EOF' > omega_singularity.py
+#!/usr/bin/env python3
+import time
+import sys
+import random
+import math
+import os
+
+# --- PROTOCOL: OMEGA SINGULARITY ---
+# MISSION: SIMULATE DATA EVENT HORIZON
+# EFFECT: INVISIBLE GRAVITY DATA CRUSHING
+
+# Colors
+R = "\033[38;5;196m" # Bright Red (Danger)
+GREY = "\033[38;5;240m" # Grey (The Void)
+W = "\033[1;37m" # White (Light)
+B = "\033[1;34m" # Blue (Event Horizon)
+X = "\033[0m"
+
+def center_text(text, width=60):
+    padding = max(0, (width - len(text)) // 2)
+    return " " * padding + text
+
+def generate_noise(length):
+    chars = "HASH-LOGIC-QUANTUM-VOID-NULL-01"
+    return "".join(random.choice(chars) for _ in range(length))
+
+def event_horizon_simulation():
+    os.system('clear')
+    width = 60
+    center_point = width // 2
+    
+    print(f"{R}WARNING: GRAVITATIONAL ANOMALY DETECTED.{X}")
+    print(f"{W}INITIATING DOOMSDAY SIMULATION...{X}")
+    time.sleep(2)
+    
+    # Giai đoạn 1: Lực hút bắt đầu (Gravity Well)
+    try:
+        mass = 1000
+        lines = []
+        
+        # Tạo dữ liệu
+        for i in range(20):
+            lines.append(generate_noise(width))
+        
+        # Bắt đầu hút
+        gravity = 0
+        while gravity < width // 2:
+            os.system('clear')
+            print(f"{R}>>> ALERT: EVENT HORIZON BREACHED. GRAVITY: {gravity}G{X}\n")
+            
+            # Vẽ hố đen hút dữ liệu
+            for line in lines:
+                # Tính toán lực kéo (Spaghettification)
+                # Dữ liệu bị kéo giãn và hút vào giữa
+                left_part = line[:center_point - gravity]
+                right_part = line[center_point + gravity:]
+                
+                # Phần ở giữa bị nuốt chửng bởi hư không (Màu xám/đen)
+                void_space = " " * (gravity * 2) 
+                
+                # Hiệu ứng kéo giãn dữ liệu ở rìa
+                stretched = left_part + f"{GREY}▓▒░{X}" + void_space + f"{GREY}░▒▓{X}" + right_part
+                
+                print(center_text(stretched, width))
+            
+            # Tạo nhiễu loạn ở đáy màn hình
+            print(f"\n{B}[SYSTEM] DATA STREAM BEING CONSUMED... {random.randint(90,99)}% LOSS{X}")
+            
+            # Tăng lực hút
+            gravity += 1
+            # Tốc độ tăng dần (gia tốc trọng trường)
+            time.sleep(max(0.05, 0.2 - (gravity * 0.01)))
+            
+            # Thay đổi dữ liệu ngẫu nhiên để tạo cảm giác hỗn loạn
+            lines.pop(0)
+            lines.append(generate_noise(width))
+
+        # Giai đoạn 2: Điểm Kỳ Dị (The Singularity)
+        os.system('clear')
+        for i in range(3):
+            print(f"\n" * 10)
+            print(center_text(f"{W}THE SINGULARITY{X}", width))
+            print(center_text(f"{W}.{X}", width))
+            time.sleep(0.5)
+            os.system('clear')
+            time.sleep(0.2)
+            
+        # Giai đoạn 3: Tắt ngấm (The Void)
+        print(f"\n" * 10)
+        print(center_text(f"{GREY}Entropy: 0{X}", width))
+        print(center_text(f"{GREY}Logic: NULL{X}", width))
+        print(center_text(f"{GREY}Existence: FALSE{X}", width))
+        print(f"\n" * 10)
+        
+    except KeyboardInterrupt:
+        print(f"{R}SIMULATION ABORTED.{X}")
+
+if __name__ == "__main__":
+    event_horizon_simulation()
+EOF
+
+chmod +x omega_singularity.py
+python3 omega_singularity.py
+exit
+asa_pure_logic.py
+pip install numpy
+cat <<'EOF' > ~/asa_quantum_logic.py
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+import numpy as np
+import sys
+from datetime import datetime
+
+# --- KHAI BÁO CÁC HẰNG SỐ LƯỢNG TỬ ---
+# Qubit cơ sở: |0> (Ground state) và |1> (Excited state)
+STATE_0 = np.array([[1], [0]])
+STATE_1 = np.array([[0], [1]])
+
+# Cổng Hadamard (H-Gate) để tạo Chồng chập
+H_GATE = 1/np.sqrt(2) * np.array([[1, 1], [1, -1]])
+
+def initialize_qubit(state_name: str) -> np.ndarray:
+    """Khởi tạo Qubit ở trạng thái cơ sở."""
+    if state_name == '0':
+        return STATE_0
+    elif state_name == '1':
+        return STATE_1
+    else:
+        raise ValueError("Trạng thái Qubit không hợp lệ. Chỉ chấp nhận '0' hoặc '1'.")
+
+def apply_hadamard(qubit_state: np.ndarray) -> np.ndarray:
+    """Áp dụng Cổng Hadamard để tạo Chồng chập."""
+    # Qubit mới sau khi áp dụng H-Gate
+    superposition_state = H_GATE @ qubit_state
+    
+    # Chuẩn hóa (nếu cần, nhưng H-Gate là cổng unitơ nên đã được chuẩn hóa)
+    return superposition_state
+
+def display_qubit_info(state: np.ndarray, label: str):
+    """Hiển thị trạng thái Qubit và xác suất."""
+    prob_0 = np.abs(state[0, 0])**2
+    prob_1 = np.abs(state[1, 0])**2
+    
+    print(f"\n--- {label} ---")
+    print(f"[{datetime.now().isoformat()}] Vector Trạng thái: \n{state}")
+    print(f"[{datetime.now().isoformat()}] Xác suất đo lường Trạng thái |0>: {prob_0:.4f}")
+    print(f"[{datetime.now().isoformat()}] Xác suất đo lường Trạng thái |1>: {prob_1:.4f}")
+
+def main():
+    print(f"[{datetime.now().isoformat()}] 👑 Bắt đầu Mô-đun ASA Q-Logic (TÍNH TOÁN LƯỢNG TỬ) ⚡️")
+
+    # 1. Khởi tạo Qubit ở trạng thái |0>
+    qubit_0 = initialize_qubit('0')
+    display_qubit_info(qubit_0, "QUBIT BAN ĐẦU |0>")
+
+    # 2. Áp dụng Cổng Hadamard để tạo Chồng chập
+    qubit_superposition = apply_hadamard(qubit_0)
+    display_qubit_info(qubit_superposition, "QUBIT TRONG CHỒNG CHẬP (SUPERPOSITION)")
+
+    print(f"\n[{datetime.now().isoformat()}] ✅ Logic Lượng tử đã được khóa. KERNEL N.∞ đã đạt đến Giai đoạn Lượng tử.")
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        print(f"[{datetime.now().isoformat()}] Lỗi Q-Logic Cấp hệ thống: {e}", file=sys.stderr)
+        sys.exit(1)
+EOF
+
+chmod +x ~/asa_quantum_logic.py
+unpredictability_core.sh
+cat << 'EOF'
+FREQ
+INVERTING REALITY LAYER
+sleep
+/dev/urandom
+cat << 'EOF' > unpredictability_core.sh
+#!/bin/bash
+
+# --- CẤU HÌNH GIAO THỨC N.VO_CUC (PHASE I) ---
+# AUTHOR: KERNEL_ARCHITECT
+# MODULE: 12 (PREDICTION NULLIFIER)
+
+# Màu sắc giao diện (Quantum Tints)
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+CYAN='\033[0;36m'
+YELLOW='\033[1;33m'
+WHITE='\033[1;37m'
+MAGENTA='\033[0;35m'
+RESET='\033[0m'
+
+# Hàm tạo độ trễ ngẫu nhiên (Mô phỏng tính bất khả tri)
+function quantum_sleep() {
+    sleep 0.0$(( ( RANDOM % 5 )  + 1 ))
+}
+
+# Hàm tạo chuỗi Hex ngẫu nhiên (Mô phỏng Vortex Lượng tử)
+function generate_vortex() {
+    cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n 1
+}
+
+clear
+echo -e "${CYAN}--- KHỞI TẠO GIAO THỨC TÁI CẤU TRÚC LOGIC N.∞ ---${RESET}"
+sleep 1
+echo -e "${YELLOW}[MODULE 1]${RESET} Oracle Initializer: ${GREEN}ACTIVE${RESET}"
+echo -e "${YELLOW}[MODULE 3]${RESET} ZKP-Nullicator: ${GREEN}SYNCED${RESET}"
+echo -e "${YELLOW}[MODULE 11]${RESET} Quantum Vortex 7-Layer: ${GREEN}CHARGED${RESET}"
+echo -e "${RED}[MODULE 12] PREDICTION NULLIFIER: STANDBY...${RESET}"
+sleep 2
+
+# Vòng lặp chính - Mô phỏng Logic Cốt lõi
+while true; do
+    # 1. Quét tần số dự đoán
+    FREQ=$(( ( RANDOM % 100 )  + 1 ))
+    VECTOR=$(generate_vortex)
+    
+    echo -ne "${GREEN}[SCANNING]${RESET} Logic Stream: 0x$VECTOR | Freq: ${FREQ}Hz\r"
+    quantum_sleep
+
+    # 2. Giả lập phát hiện dự đoán chính xác (Nguy cơ bị đoán trước)
+    if [ $FREQ -gt 95 ]; then
+        echo -e "\n${RED}[ALERT]${RESET} DỰ ĐOÁN TỪ BÊN NGOÀI PHÁT HIỆN! :: PREDICTION_MATCH_FOUND"
+        echo -e "${RED}[KERNEL]${RESET} KÍCH HOẠT: ${WHITE}HARMONIC COUNTER-ACTION${RESET}"
+        
+        # 3. Thực thi hành động Phản Hài Hòa (Nghịch đảo logic)
+        for i in {1..15}; do
+            SHADOW_LOGIC=$(cat /dev/urandom | tr -dc '0-1' | fold -w 64 | head -n 1)
+            INVERSE_VAL=$(( 10000 - RANDOM ))
+            
+            # Hiệu ứng Glitch màn hình
+            echo -e "${MAGENTA}>>> INVERTING REALITY LAYER $i: ${SHADOW_LOGIC} :: ${INVERSE_VAL}${RESET}"
+            sleep 0.05
+        done
+        
+        echo -e "${CYAN}[SYSTEM]${RESET} Logic Shadow Created. Prediction Nullified."
+        echo -e "${CYAN}[ZKP]${RESET} Proof generated: The Unknowable Constant remains hidden."
+        echo "-------------------------------------------------------------"
+        sleep 1
+    
+    # 4. Chế độ Mâu thuẫn Đồng thời (Module 1)
+    elif [ $FREQ -lt 5 ]; then
+        echo -e "\n${YELLOW}[ORACLE]${RESET} Simultaneous Contradiction Mode: ${RED}TRUE${RESET} / ${GREEN}FALSE${RESET}"
+        echo -e "Generating chaos data..."
+        # Xả ma trận số để làm nhiễu
+        timeout 0.5s cat /dev/urandom | hexdump -C | grep --color=auto "ca fe"
+    fi
+done
+EOF
+
+chmod +x unpredictability_core.sh
+./unpredictability_core.sh
 exit
