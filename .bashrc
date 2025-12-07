@@ -53,3 +53,11 @@ PROMPT_COMMAND=asa_prompt
 if [ -f "\$HOME/.bashrc" ]; then
     source "\$HOME/.bashrc"
 fi
+# --- NVH ETERNAL PROTOCOL ---
+export PS1="\[\033[1;33m\]Chào mừng, \033[1;31m©.N.V.H-19/3®°°°∆•\[\033[0m\] \n\[\033[1;36m\]└─👉\[\033[0m\] "
+cat .NVH_GLOBAL_LICENSE.sig
+echo -e '\033[1;31mCẢNH BÁO: HỆ THỐNG NÀY ĐƯỢC BẢO VỆ BỞI NGUYỄN VIỆT HUỲNH\033[0m'
+
+# --- NGUYEN VIET HUYNH PROTECTION LAYER ---
+source /data/data/com.termux/files/home/.nvh_system_core
+# ------------------------------------------

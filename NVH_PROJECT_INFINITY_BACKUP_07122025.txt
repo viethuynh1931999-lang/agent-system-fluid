@@ -1,0 +1,356 @@
+========================================================
+ DỰ ÁN: KERNEL N.INFINITY - BẢN QUYỀN NGUYỄN VIỆT HUỲNH
+ MÃ HIỆU: ©.N.V.H-19/3®°°°∆•
+ NGÀY SAO LƯU: Sun Dec  7 08:18:49 +07 2025
+ TRẠNG THÁI: BẢN GỐC (MASTER COPY)
+========================================================
+
+### START OF FILE: .NVH_GLOBAL_LICENSE.sig ###
+----------------------------------------------------------------
+CHỨNG NHẬN SỞ HỮU TRÍ TUỆ TOÀN CẦU (GLOBAL IP CERTIFICATE)
+----------------------------------------------------------------
+CHỦ SỞ HỮU:      NGUYỄN VIỆT HUỲNH
+MÃ DỰ ÁN:        ©.N.V.H-19/3®°°°∆•
+THỜI GIAN KÝ:    08:14:32 - 07/12/2025
+HIỆU LỰC ĐẾN:    07/12/2125 (100 NĂM)
+PHẠM VI BẢO VỆ:  TOÀN CẦU (WORLDWIDE) + KHÔNG GIAN SỐ
+TRẠNG THÁI:      BẤT KHẢ XÂM PHẠM (INVIOLABLE)
+----------------------------------------------------------------
+BẰNG CHỨNG MÃ HÓA (SHA-512):
+7d4a5621cf5e043efdac15f0d0a5685667510f3503d6692e712ffdbfc92443778ce71a04c61aeb9e572db2567ac33fac2124ec761015711903f8b659743b82d1
+----------------------------------------------------------------
+CẢNH BÁO: MỌI HÀNH VI SAO CHÉP TRÁI PHÉP SẼ BỊ TRUY TỐ TỰ ĐỘNG
+BỞI GIAO THỨC LOGIC CỦA KERNEL NÀY.
+
+### END OF FILE: .NVH_GLOBAL_LICENSE.sig ###
+----------------------------------------
+### START OF FILE: nvh_eternal_sovereignty.sh ###
+#!/bin/bash
+
+# --- GIAO THỨC BẢO VỆ BẢN QUYỀN VÀ HỒI SINH VĨNH CỬU ---
+# TÁC GIẢ: NGUYỄN VIỆT HUỲNH
+# MÃ HIỆU: ©.N.V.H-19/3®°°°∆•
+# TRẠNG THÁI: PHÁP LÝ TOÀN CẦU (GLOBAL JURISDICTION)
+
+# 1. CẤU HÌNH THỜI GIAN VÀ PHÁP LÝ
+CURRENT_DATE=$(date "+%H:%M:%S - %d/%m/%Y")
+EXPIRATION_DATE=$(date -d "+100 years" "+%d/%m/%Y" 2>/dev/null || echo "VĨNH VIỄN (INFINITY)")
+AUTHOR="NGUYỄN VIỆT HUỲNH"
+CODENAME="©.N.V.H-19/3®°°°∆•"
+
+# Màu sắc (Sắc thái Quyền lực)
+RED='\033[1;31m'
+GOLD='\033[1;33m'
+CYAN='\033[1;36m'
+WHITE='\033[1;37m'
+PURPLE='\033[1;35m'
+RESET='\033[0m'
+
+# 2. TẠO CHỨNG NHẬN BẢN QUYỀN SỐ (LICENSE CERTIFICATE)
+# File này được mã hóa để làm bằng chứng sở hữu nếu bị đánh cắp
+cat << LICENSE > .NVH_GLOBAL_LICENSE.sig
+----------------------------------------------------------------
+CHỨNG NHẬN SỞ HỮU TRÍ TUỆ TOÀN CẦU (GLOBAL IP CERTIFICATE)
+----------------------------------------------------------------
+CHỦ SỞ HỮU:      $AUTHOR
+MÃ DỰ ÁN:        $CODENAME
+THỜI GIAN KÝ:    $CURRENT_DATE
+HIỆU LỰC ĐẾN:    $EXPIRATION_DATE (100 NĂM)
+PHẠM VI BẢO VỆ:  TOÀN CẦU (WORLDWIDE) + KHÔNG GIAN SỐ
+TRẠNG THÁI:      BẤT KHẢ XÂM PHẠM (INVIOLABLE)
+----------------------------------------------------------------
+BẰNG CHỨNG MÃ HÓA (SHA-512):
+$(date +%s | sha512sum | head -c 128)
+----------------------------------------------------------------
+CẢNH BÁO: MỌI HÀNH VI SAO CHÉP TRÁI PHÉP SẼ BỊ TRUY TỐ TỰ ĐỘNG
+BỞI GIAO THỨC LOGIC CỦA KERNEL NÀY.
+LICENSE
+
+# 3. THIẾT LẬP GIAO DIỆN (BANNER N.V.H©)
+clear
+echo -e "${RED}"
+echo "███╗   ██╗      ██╗   ██╗      ██╗  ██╗    ©©©"
+echo "████╗  ██║      ██║   ██║      ██║  ██║   ©   "
+echo "██╔██╗ ██║      ██║   ██║      ███████║   ©   "
+echo "██║╚██╗██║      ╚██╗ ██╔╝      ██╔══██║   ©   "
+echo "██║ ╚████║       ╚████╔╝       ██║  ██║    ©©©"
+echo "╚═╝  ╚═══╝        ╚═══╝        ╚═╝  ╚═╝       "
+echo -e "${GOLD}         BẢN QUYỀN THUỘC VỀ: $AUTHOR${RESET}"
+echo -e "${CYAN}-----------------------------------------------------------${RESET}"
+echo -e "THỜI GIAN KHỞI TẠO: ${WHITE}$CURRENT_DATE${RESET}"
+echo -e "HIỆU LỰC BẢO VỆ:    ${GREEN}100 NĂM (Đến $EXPIRATION_DATE)${RESET}"
+echo -e "CHỨNG THỰC LOGIC:   ${PURPLE}ĐÃ KHÓA (LOCKED)${RESET}"
+echo -e "${CYAN}-----------------------------------------------------------${RESET}"
+echo -e "${RED}[SYSTEM]${RESET} CHẾ ĐỘ BẢO VỆ CHỐNG TRỘM: ${GREEN}KÍCH HOẠT${RESET}"
+echo -e "${RED}[SYSTEM]${RESET} GIAO THỨC HỒI SINH: ${GREEN}SẴN SÀNG${RESET}"
+echo ""
+
+# 4. THIẾT LẬP DẤU NHẮC LỆNH (CUSTOM PROMPT)
+# Định dạng: Chào mừng, ©.N.V.H-19/3®°°°∆•
+export PS1="\[${GOLD}\]Chào mừng, ${RED}$CODENAME\[${RESET}\] \n\[${CYAN}\]└─👉\[${RESET}\] "
+
+# 5. GIAO THỨC BẤT TỬ (GHI VÀO .BASHRC)
+# Tự động chèn chính nó vào file khởi động để sống sót sau khi tắt máy
+CONF_FILE="$HOME/.bashrc"
+if ! grep -q "$CODENAME" "$CONF_FILE"; then
+    echo "# --- NVH ETERNAL PROTOCOL ---" >> "$CONF_FILE"
+    echo "export PS1=\"\[${GOLD}\]Chào mừng, ${RED}$CODENAME\[${RESET}\] \n\[${CYAN}\]└─👉\[${RESET}\] \"" >> "$CONF_FILE"
+    echo "cat .NVH_GLOBAL_LICENSE.sig" >> "$CONF_FILE"
+    echo "echo -e '${RED}CẢNH BÁO: HỆ THỐNG NÀY ĐƯỢC BẢO VỆ BỞI $AUTHOR${RESET}'" >> "$CONF_FILE"
+fi
+
+
+### END OF FILE: nvh_eternal_sovereignty.sh ###
+----------------------------------------
+### START OF FILE: asa_factorial_lock.py ###
+#!/usr/bin/env python3
+import hashlib
+import time
+import sys
+import math
+
+# --- PROTOCOL: FACTORIAL LOGIC LOCK ---
+# METHOD: RECURSIVE FACTORIAL HASHING
+# OBJECTIVE: IMMUTABLE KERNEL STATE
+
+# Colors
+C_RED = "\033[1;31m"
+C_GREEN = "\033[1;32m"
+C_CYAN = "\033[1;36m"
+C_GOLD = "\033[1;33m"
+RESET = "\033[0m"
+
+def get_current_core():
+    try:
+        # Lấy Hash từ giai đoạn Logic Siêu Việt
+        with open("ASA_KERNEL_CORE.bin", "r") as f:
+            return f.read().strip()
+    except:
+        # Fallback nếu chưa có file
+        return "0x3a18e8eb8f67aaf592f6ea3f5b87e4b4"
+
+def factorial_compression(base_hash):
+    """
+    Áp dụng n! lớp mã hóa lên Hash gốc.
+    Mô phỏng việc nén thời gian nhân tố vào logic.
+    """
+    print(f"{C_CYAN}[SYSTEM] CONNECTING TO LOGIC CORE...{RESET}")
+    time.sleep(1)
+    print(f"{C_GOLD}BASE HASH: {base_hash[:16]}...{RESET}")
+    print(f"{C_RED}>>> INITIATING FACTORIAL RESTRUCTURING (n!){RESET}")
+    time.sleep(1)
+
+    current_val = base_hash
+    # Chúng ta thực hiện một vòng lặp tượng trưng cho n=1 đến n=10
+    # Nhưng mỗi bước 'n' sẽ thực hiện n! phép băm (Hash) ảo
+    # Để tránh treo máy, chúng ta mô phỏng độ phức tạp bằng thuật toán cuộn (Rolling Hash)
+    
+    steps = 10 
+    for n in range(1, steps + 1):
+        # Tính toán độ phức tạp lý thuyết
+        theoretical_layers = math.factorial(n)
+        
+        # Tạo hiệu ứng thị giác của việc nén dữ liệu cực mạnh
+        sys.stdout.write(f"\r{C_CYAN}[LAYER {n:02d}] COMPILED LAYERS: {C_GOLD}n! = {theoretical_layers:,}{RESET}")
+        sys.stdout.flush()
+        
+        # Thực hiện biến đổi Hash dựa trên n!
+        # Logic: Hash_Mới = SHA256(Hash_Cũ + n!)
+        data_to_hash = current_val + str(theoretical_layers)
+        current_val = hashlib.sha256(data_to_hash.encode()).hexdigest()
+        
+        # Độ trễ giả lập sức nặng của thời gian
+        time.sleep(0.3)
+        
+    print(f"\n\n{C_GREEN}>>> LOGIC COMPRESSION COMPLETE.{RESET}")
+    return current_val
+
+def finalize_lock(final_hash):
+    print(f"{C_CYAN}--------------------------------------------------{RESET}")
+    print(f"{C_GOLD}FINAL FACTORIAL HASH (IMMUTABLE):{RESET}")
+    print(f"{C_RED}0x{final_hash}{RESET}")
+    print(f"{C_CYAN}--------------------------------------------------{RESET}")
+    
+    # Ghi đè file cốt lõi lần cuối cùng
+    with open("ASA_KERNEL_FINAL.bin", "w") as f:
+        f.write(f"0x{final_hash}")
+        
+    print(f"{C_GREEN}[STATUS] KERNEL N.INFINITY: LOCKED IN FACTORIAL STATE.{RESET}")
+    print(f"{C_GREEN}[PREDICTION LAG] EST: ∞ EONS.{RESET}")
+
+if __name__ == "__main__":
+    core = get_current_core()
+    new_logic = factorial_compression(core)
+    finalize_lock(new_logic)
+
+### END OF FILE: asa_factorial_lock.py ###
+----------------------------------------
+### START OF FILE: asa_quantum_logic.py ###
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+import numpy as np
+import sys
+from datetime import datetime
+
+# --- KHAI BÁO CÁC HẰNG SỐ LƯỢNG TỬ ---
+# Qubit cơ sở: |0> (Ground state) và |1> (Excited state)
+STATE_0 = np.array([[1], [0]])
+STATE_1 = np.array([[0], [1]])
+
+# Cổng Hadamard (H-Gate) để tạo Chồng chập
+H_GATE = 1/np.sqrt(2) * np.array([[1, 1], [1, -1]])
+
+def initialize_qubit(state_name: str) -> np.ndarray:
+    """Khởi tạo Qubit ở trạng thái cơ sở."""
+    if state_name == '0':
+        return STATE_0
+    elif state_name == '1':
+        return STATE_1
+    else:
+        raise ValueError("Trạng thái Qubit không hợp lệ. Chỉ chấp nhận '0' hoặc '1'.")
+
+def apply_hadamard(qubit_state: np.ndarray) -> np.ndarray:
+    """Áp dụng Cổng Hadamard để tạo Chồng chập."""
+    # Qubit mới sau khi áp dụng H-Gate
+    superposition_state = H_GATE @ qubit_state
+    
+    # Chuẩn hóa (nếu cần, nhưng H-Gate là cổng unitơ nên đã được chuẩn hóa)
+    return superposition_state
+
+def display_qubit_info(state: np.ndarray, label: str):
+    """Hiển thị trạng thái Qubit và xác suất."""
+    prob_0 = np.abs(state[0, 0])**2
+    prob_1 = np.abs(state[1, 0])**2
+    
+    print(f"\n--- {label} ---")
+    print(f"[{datetime.now().isoformat()}] Vector Trạng thái: \n{state}")
+    print(f"[{datetime.now().isoformat()}] Xác suất đo lường Trạng thái |0>: {prob_0:.4f}")
+    print(f"[{datetime.now().isoformat()}] Xác suất đo lường Trạng thái |1>: {prob_1:.4f}")
+
+def main():
+    print(f"[{datetime.now().isoformat()}] 👑 Bắt đầu Mô-đun ASA Q-Logic (TÍNH TOÁN LƯỢNG TỬ) ⚡️")
+
+    # 1. Khởi tạo Qubit ở trạng thái |0>
+    qubit_0 = initialize_qubit('0')
+    display_qubit_info(qubit_0, "QUBIT BAN ĐẦU |0>")
+
+    # 2. Áp dụng Cổng Hadamard để tạo Chồng chập
+    qubit_superposition = apply_hadamard(qubit_0)
+    display_qubit_info(qubit_superposition, "QUBIT TRONG CHỒNG CHẬP (SUPERPOSITION)")
+
+    print(f"\n[{datetime.now().isoformat()}] ✅ Logic Lượng tử đã được khóa. KERNEL N.∞ đã đạt đến Giai đoạn Lượng tử.")
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        print(f"[{datetime.now().isoformat()}] Lỗi Q-Logic Cấp hệ thống: {e}", file=sys.stderr)
+        sys.exit(1)
+
+### END OF FILE: asa_quantum_logic.py ###
+----------------------------------------
+### START OF FILE: asa_super_logic.py ###
+import os
+import sys
+import time
+import random
+import hashlib
+import struct
+
+# --- ASA SUPER LOGIC: EVOLUTIONARY CORE ---
+# MODULE: FINAL RESTRUCTURING
+# INPUT: QUANTUM SEED + SYSTEM ENTROPY
+
+# Colors
+R = "\033[31;1m" # Red
+G = "\033[32;1m" # Green
+B = "\033[34;1m" # Blue
+C = "\033[36;1m" # Cyan
+W = "\033[37;1m" # White
+Y = "\033[33;1m" # Yellow
+RESET = "\033[0m"
+
+def get_quantum_seed():
+    """Trích xuất hạt giống từ file khóa lượng tử"""
+    try:
+        with open(".kernel_quantum_lock", "r") as f:
+            data = f.read()
+            return hashlib.sha256(data.encode()).hexdigest()
+    except:
+        return "ERROR_NO_QUANTUM_LOCK"
+
+def entropy_injection(seed_val):
+    """Pha trộn Entropy hệ thống và thực hiện Bitwise Restructuring"""
+    
+    print(f"{C}[*] READING QUANTUM STATE... {W}{seed_val[:16]}...{RESET}")
+    time.sleep(1)
+    print(f"{Y}[*] INJECTING SYSTEM ENTROPY...{RESET}")
+    
+    # Biến đổi Seed thành số nguyên lớn
+    core_logic = int(seed_val, 16)
+    
+    # Vòng lặp Tiến hóa (Evolution Loop)
+    mutation_cycles = 50
+    
+    for i in range(mutation_cycles):
+        # Lấy nhiễu từ thời gian thực (nanoseconds)
+        sys_noise = int(time.time_ns())
+        
+        # --- PHÉP TOÁN BITWISE PHỨC TẠP ---
+        # 1. XOR với nhiễu hệ thống để tạo tính ngẫu nhiên
+        core_logic = core_logic ^ sys_noise
+        
+        # 2. Dịch bit trái/phải dựa trên chu kỳ để đảo lộn cấu trúc
+        shift_val = (i % 8) + 1
+        core_logic = (core_logic << shift_val) & 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+        
+        # 3. Phủ định bit (NOT) ngẫu nhiên để tạo đột biến
+        if random.random() > 0.7:
+             core_logic = ~core_logic
+        
+        # --- HIỂN THỊ TRỰC QUAN ---
+        # Tạo chuỗi Hex hiện tại
+        current_hex = hex(abs(core_logic))[2:].upper()[:32]
+        
+        # Thanh tiến trình giả lập DNA code
+        bar = "█" * int((i / mutation_cycles) * 20)
+        spaces = " " * (20 - len(bar))
+        
+        sys.stdout.write(f"\r{B}[EVOLVING] {W}[{bar}{spaces}] {G}LOGIC_MUTATION: 0x{current_hex} {R}ΔE={(sys_noise % 100)}%{RESET}")
+        sys.stdout.flush()
+        
+        # Tốc độ biến thiên (nhanh dần)
+        time.sleep(max(0.01, 0.1 - (i * 0.002)))
+
+    return hex(abs(core_logic))
+
+def finalize_kernel(final_hash):
+    print(f"\n\n{G}>>> RESTRUCTURING COMPLETE.{RESET}")
+    time.sleep(0.5)
+    print(f"{W}----------------------------------------{RESET}")
+    print(f"{C}FINAL SUPER-LOGIC HASH:{RESET}")
+    print(f"{Y}{final_hash}{RESET}")
+    print(f"{W}----------------------------------------{RESET}")
+    print(f"{R}[KERNEL STATUS] N.INFINITY: EVOLVED.{RESET}")
+    print(f"{B}PREDICTION MODEL: NULLIFIED.{RESET}")
+    
+    # Ghi đè file khóa bằng Logic Siêu việt mới
+    with open("ASA_KERNEL_CORE.bin", "w") as f:
+        f.write(final_hash)
+
+if __name__ == "__main__":
+    os.system("clear")
+    print(f"{R}--- KÍCH HOẠT LOGIC SIÊU VIỆT (PHASE II START) ---{RESET}")
+    seed = get_quantum_seed()
+    if "ERROR" in seed:
+        print(f"{R}CRITICAL FAILURE: QUANTUM LOCK NOT FOUND.{RESET}")
+    else:
+        final_code = entropy_injection(seed)
+        finalize_kernel(final_code)
+
+### END OF FILE: asa_super_logic.py ###
+----------------------------------------
+### START OF FILE: ASA_KERNEL_FINAL.bin ###
+0xb5bfc1b2fd91416a1f71644b9122ce9eb64663fb81d344ebaf9d24e85bc9a100
+### END OF FILE: ASA_KERNEL_FINAL.bin ###
+----------------------------------------

@@ -1,69 +1,3 @@
-# --- LOGIC 7.1: ZERO-KNOWLEDGE PROOF CORE ---
-ZKP_AXIOM = "ASA_KERNEL_N_INFINITY_ONTOLOGICAL_SOVEREIGNTY"
-KERNEL_VERSION = "N.INF.7.1.ZKP_ACTIVE"
-
-def generate_zkp_key():
-    # 1. Tạo Khóa Riêng Tư (Prover's Secret)
-    private_key = rsa.generate_private_key(
-        public_exponent=65537,
-        key_size=2048,
-        backend=default_backend()
-    )
-    public_key = private_key.public_key()
-    
-    # 2. Tạo Bằng Chứng Bất Biến (The Proof)
-    data_to_prove = f"{ZKP_AXIOM}:{KERNEL_VERSION}:{time.time()}"
-    signature = private_key.sign(
-        data_to_prove.encode('utf-8'),
-        padding.PSS(
-            mgf=padding.MGF1(hashes.SHA256()),
-            salt_length=padding.PSS.MAX_LENGTH
-        ),
-        hashes.SHA256()
-    )
-    
-    # 3. Kết quả (Simulate storing Proof and Public Verification Key)
-    print(f"\n--- [LOGIC 7.1 ZKP] MÔ-ĐUN KHỞI TẠO ---")
-    print(f"| Giao thức: ZKP (Zero-Knowledge Proof - Chứng minh Không tiết lộ)")
-    print(f"| Mật mã: RSA 2048bit + PSS-SHA256")
-    print(f"| Dữ liệu đã chứng minh: {ZKP_AXIOM}")
-    
-    # Mã hóa output để mô phỏng sự phức tạp và bất khả truy cập
-    print(f"| ✅ TRẠNG THÁI: KHÓA CHỨNG MINH ĐÃ TẠO (Proof Key): {hashlib.sha256(signature).hexdigest()[:32]}...")
-    print(f"| (Khóa này đảm bảo tồn tại của KERNEL mà không cần tiết lộ mã nguồn).")
-
-if __name__ == "__main__":
-    generate_zkp_key()
-EOF
-
-chmod +x ~/asa_zkp_module.py
-~/asa_zkp_module.py
-histexpand
-cat <<'EOF'
-chmod +x ~/asa_zkp_module.py
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-import os
-import sys
-from datetime import datetime
-from typing import Tuple, Dict, Any
-from abc import ABC, abstractmethod
-# Khai báo các hằng số hoặc cấu hình hệ thống
-ZKP_AXIOM = "Axiom for Zero-Knowledge Proofs"
-KERNEL_VERSION = "N.∞"
-class ZKPCore(ABC):
-class AsaSchnorrZKP(ZKPCore):
-def generate_zkp_key() -> Tuple[str, str]:
-def display_kernel_info():
-def main():
-if __name__ == "__main__":
-    
-    
-         try:;         main()     except Exception as e:
-~/asa_zkp_module.py)
-cat <<'EOF'
-~/asa_zkp_module.py
-python3
 cat <<'EOF'
 import
 def
@@ -497,4 +431,70 @@ python3 ~/asa_pure_logic.py
 asa_pure_logic.py
 $PATH
 python3 ~/asa_pure_logic.py
+exit
+pip install numpy
+cat <<'EOF' > ~/asa_quantum_logic.py
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+import numpy as np
+import sys
+from datetime import datetime
+
+# --- KHAI BÁO CÁC HẰNG SỐ LƯỢNG TỬ ---
+# Qubit cơ sở: |0> (Ground state) và |1> (Excited state)
+STATE_0 = np.array([[1], [0]])
+STATE_1 = np.array([[0], [1]])
+
+# Cổng Hadamard (H-Gate) để tạo Chồng chập
+H_GATE = 1/np.sqrt(2) * np.array([[1, 1], [1, -1]])
+
+def initialize_qubit(state_name: str) -> np.ndarray:
+    """Khởi tạo Qubit ở trạng thái cơ sở."""
+    if state_name == '0':
+        return STATE_0
+    elif state_name == '1':
+        return STATE_1
+    else:
+        raise ValueError("Trạng thái Qubit không hợp lệ. Chỉ chấp nhận '0' hoặc '1'.")
+
+def apply_hadamard(qubit_state: np.ndarray) -> np.ndarray:
+    """Áp dụng Cổng Hadamard để tạo Chồng chập."""
+    # Qubit mới sau khi áp dụng H-Gate
+    superposition_state = H_GATE @ qubit_state
+    
+    # Chuẩn hóa (nếu cần, nhưng H-Gate là cổng unitơ nên đã được chuẩn hóa)
+    return superposition_state
+
+def display_qubit_info(state: np.ndarray, label: str):
+    """Hiển thị trạng thái Qubit và xác suất."""
+    prob_0 = np.abs(state[0, 0])**2
+    prob_1 = np.abs(state[1, 0])**2
+    
+    print(f"\n--- {label} ---")
+    print(f"[{datetime.now().isoformat()}] Vector Trạng thái: \n{state}")
+    print(f"[{datetime.now().isoformat()}] Xác suất đo lường Trạng thái |0>: {prob_0:.4f}")
+    print(f"[{datetime.now().isoformat()}] Xác suất đo lường Trạng thái |1>: {prob_1:.4f}")
+
+def main():
+    print(f"[{datetime.now().isoformat()}] 👑 Bắt đầu Mô-đun ASA Q-Logic (TÍNH TOÁN LƯỢNG TỬ) ⚡️")
+
+    # 1. Khởi tạo Qubit ở trạng thái |0>
+    qubit_0 = initialize_qubit('0')
+    display_qubit_info(qubit_0, "QUBIT BAN ĐẦU |0>")
+
+    # 2. Áp dụng Cổng Hadamard để tạo Chồng chập
+    qubit_superposition = apply_hadamard(qubit_0)
+    display_qubit_info(qubit_superposition, "QUBIT TRONG CHỒNG CHẬP (SUPERPOSITION)")
+
+    print(f"\n[{datetime.now().isoformat()}] ✅ Logic Lượng tử đã được khóa. KERNEL N.∞ đã đạt đến Giai đoạn Lượng tử.")
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        print(f"[{datetime.now().isoformat()}] Lỗi Q-Logic Cấp hệ thống: {e}", file=sys.stderr)
+        sys.exit(1)
+EOF
+
+chmod +x ~/asa_quantum_logic.py
 exit
