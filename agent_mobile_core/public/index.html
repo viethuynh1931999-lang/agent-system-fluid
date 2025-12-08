@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{background:#000;color:#0f0;display:flex;justify-content:center;align-items:center;height:100vh;font-family:monospace}input{padding:15px;background:#111;border:1px solid #0f0;color:#fff;margin:5px;width:80%}button{padding:15px;background:#0f0;border:none;width:80%;font-weight:bold}</style></head>
+<body><div style="text-align:center;width:100%"><h2>MOBILE AGENT</h2><input id="u" placeholder="User"><br><input id="p" type="password" placeholder="Pass"><br><button onclick="login()">LOGIN</button></div>
+<script>async function login(){const u=document.getElementById('u').value,p=document.getElementById('p').value;const res=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});const json=await res.json();if(json.success)window.location.href=json.redirect;}</script></body></html>
