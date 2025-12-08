@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><style>body{background:#000;color:#0f0;display:flex;justify-content:center;align-items:center;height:100vh;font-family:monospace}input{padding:10px;background:#111;border:1px solid #0f0;color:#fff;margin:5px}button{padding:10px;background:#0f0;border:none;cursor:pointer}</style></head>
+<body>
+<div style="text-align:center; border:1px solid #0f0; padding:30px">
+    <h2>AGENT ACCESS</h2>
+    <input id="u" placeholder="User"><br><input id="p" type="password" placeholder="Pass"><br>
+    <button onclick="login()">ENTER CORE</button>
+</div>
+<script>
+    async function login() {
+        const u=document.getElementById('u').value, p=document.getElementById('p').value;
+        const res = await fetch('/login', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({username:u, password:p})});
+        const json = await res.json();
+        if(json.success) window.location.href = json.redirect;
+    }
+</script>
+</body></html>

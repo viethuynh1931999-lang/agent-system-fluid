@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGENT CORE :: INTELLIGENCE SYSTEM</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* CSS RESET & VARIABLES */
+        :root { 
+            --bg: #050505; --panel: #0a0f0a; --main: #00ff41; --accent: #003300; 
+            --text: #e0e0e0; --warn: #ffcc00; --danger: #ff0040;
+            --font: 'Courier New', monospace;
+        }
+        * { box-sizing: border-box; }
+        body { background: var(--bg); color: var(--main); font-family: var(--font); margin: 0; height: 100vh; overflow: hidden; display: flex; }
+
+        /* --- 1. SIDEBAR LEFT (NAVIGATION) --- */
+        .sidebar-left { width: 250px; background: var(--panel); border-right: 1px solid var(--main); display: flex; flex-direction: column; padding: 10px; transition: 0.3s; }
+        .logo { font-size: 1.2em; font-weight: bold; padding-bottom: 10px; border-bottom: 1px dashed var(--main); margin-bottom: 20px; text-align: center; letter-spacing: 2px; }
+        .nav-item { padding: 10px; cursor: pointer; border: 1px solid transparent; margin-bottom: 5px; color: #888; transition: 0.2s; }
+        .nav-item:hover, .nav-item.active { border-color: var(--main); color: var(--main); background: var(--accent); }
+        .nav-icon { margin-right: 10px; }
+
+        /* --- 2. MAIN AREA (CHAT/AI LOG) --- */
+        .main-area { flex-grow: 1; display: flex; flex-direction: column; background: radial-gradient(circle at center, #0a150a 0%, #000 100%); position: relative; }
+        .chat-container { flex-grow: 1; padding: 20px; overflow-y: auto; scroll-behavior: smooth; }
+        
+        .msg-row { display: flex; margin-bottom: 15px; animation: fadeIn 0.3s; }
+        .msg-row.user { justify-content: flex-end; }
+        .msg-bubble { max-width: 70%; padding: 10px 15px; border: 1px solid var(--main); position: relative; }
+        .user .msg-bubble { background: var(--accent); border-color: var(--main); color: #fff; }
+        .ai .msg-bubble { background: #000; border-color: var(--main); box-shadow: 0 0 10px rgba(0,255,65,0.1); }
+        .msg-meta { font-size: 0.7em; color: #666; margin-top: 5px; display: block; }
+        .cmd-out { font-family: monospace; white-space: pre-wrap; color: #ccc; font-size: 0.85em; }
+
+        .input-area { padding: 15px; border-top: 1px solid var(--main); background: #000; display: flex; gap: 10px; align-items: center; }
+        .input-bar { flex-grow: 1; background: #050505; border: 1px solid #333; color: var(--main); padding: 10px; font-family: var(--font); outline: none; transition: 0.3s; }
+        .input-bar:focus { border-color: var(--main); box-shadow: 0 0 10px var(--accent); }
+        .send-btn { background: var(--main); color: #000; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; }
+
+        /* --- 3. SIDEBAR RIGHT (STATUS) --- */
+        .sidebar-right { width: 280px; background: var(--panel); border-left: 1px solid var(--main); padding: 15px; display: flex; flex-direction: column; gap: 20px; }
+        .status-card { border: 1px solid #333; padding: 10px; background: #000; }
+        .status-title { font-size: 0.8em; color: #888; margin-bottom: 5px; text-transform: uppercase; }
+        .status-val { font-size: 1.5em; font-weight: bold; color: var(--main); }
+        
+        /* ADMIN TERMINAL OVERLAY */
+        #term-overlay { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 100; padding: 20px; }
+        .term-header { display: flex; justify-content: space-between; border-bottom: 1px solid var(--danger); margin-bottom: 10px; padding-bottom: 5px; color: var(--danger); }
+        .close-term { cursor: pointer; color: #fff; }
+
+        /* UTILS */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .glitch { animation: glitch 1s infinite; }
+        .typing { font-style: italic; color: #666; font-size: 0.8em; margin-left: 10px; display: none; }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) { .sidebar-left, .sidebar-right { display: none; } }
+    </style>
+</head>
+<body>
+
+    <!-- 1. LEFT NAV -->
+    <div class="sidebar-left">
+        <div class="logo">AGENT CORE<br><span style="font-size:0.5em; color:#666">INTELLIGENCE V5.0</span></div>
+        <div class="nav-item active" onclick="switchTab('chat')">➤ COMMUNICATOR</div>
+        <div class="nav-item" onclick="switchTab('network')">☷ NETWORK MESH</div>
+        <div class="nav-item" onclick="switchTab('audit')">👁 AUDIT LOGS</div>
+        <div id="admin-tools" style="display:none; margin-top:auto; border-top:1px dashed #333; padding-top:10px">
+            <div style="font-size:0.7em; color:var(--danger); margin-bottom:5px">ADMIN TOOLS</div>
+            <div class="nav-item" style="color:var(--danger)" onclick="openTerm()">> ROOT SHELL</div>
+        </div>
+    </div>
+
+    <!-- 2. MAIN AREA -->
+    <div class="main-area">
+        <div id="chat-view" class="chat-container">
+            <div class="msg-row ai">
+                <div class="msg-bubble">
+                    SYSTEM BOOT SEQUENCE COMPLETE...<br>
+                    AGENT CORE ONLINE. AWAITING INPUT.<br>
+                    <span class="msg-meta">SYSTEM | 00:00:01</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TYPING INDICATOR -->
+        <div class="typing" id="typing-ind">AGENT IS PROCESSING...</div>
+
+        <!-- INPUT BAR -->
+        <div class="input-area">
+            <span style="color:var(--main); font-weight:bold">></span>
+            <input type="text" class="input-bar" id="user-input" placeholder="Enter command or query..." autofocus>
+            <button class="send-btn" onclick="send()">EXECUTE</button>
+        </div>
+
+        <!-- ADMIN TERMINAL (HIDDEN) -->
+        <div id="term-overlay">
+            <div class="term-header">
+                <span>ROOT SHELL ACCESS (SECURE)</span>
+                <span class="close-term" onclick="closeTerm()">[X] CLOSE</span>
+            </div>
+            <div style="color:#ccc; font-family:monospace; height:90%; overflow:auto;" id="term-logs">
+                > CONNECTED TO TERMUX SHELL...<br>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. RIGHT STATUS -->
+    <div class="sidebar-right">
+        <div class="status-card">
+            <div class="status-title">CPU LOAD</div>
+            <div class="status-val" id="cpu-val">0%</div>
+            <canvas id="cpuChart" style="height:50px; width:100%"></canvas>
+        </div>
+        <div class="status-card">
+            <div class="status-title">MEMORY</div>
+            <div class="status-val" id="mem-val">0%</div>
+        </div>
+        <div class="status-card">
+            <div class="status-title">SYSTEM TIME</div>
+            <div class="status-val" id="time-val" style="font-size:1em">00:00:00</div>
+        </div>
+        <div class="status-card" id="user-role-card">
+            <div class="status-title">ACCESS LEVEL</div>
+            <div class="status-val" id="role-val" style="color:#fff">USER</div>
+        </div>
+    </div>
+
+    <script>
+        const socket = io();
+        const chatView = document.getElementById('chat-view');
+        const userInput = document.getElementById('user-input');
+        const typingInd = document.getElementById('typing-ind');
+
+        // Check Role
+        const urlParams = new URLSearchParams(window.location.search);
+        const role = urlParams.get('role');
+        if(role === 'ADMIN') {
+            document.getElementById('admin-tools').style.display = 'block';
+            document.getElementById('role-val').innerText = 'ROOT ADMIN';
+            document.getElementById('role-val').style.color = 'var(--danger)';
+        }
+
+        // Send Message
+        function send() {
+            const txt = userInput.value;
+            if(!txt) return;
+            
+            socket.emit('user_msg', txt);
+            userInput.value = '';
+            
+            // Show typing
+            typingInd.style.display = 'block';
+        }
+
+        userInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') send(); });
+
+        // Receive Message
+        socket.on('msg_ack', (data) => addMsg(data.msg, 'user', data.time));
+        
+        socket.on('ai_reply', (data) => {
+            typingInd.style.display = 'none';
+            if(data.type === 'CMD') {
+                // Hiển thị dạng code block cho lệnh
+                const html = `<div class="cmd-out">${data.msg}</div>`;
+                addMsg(html, 'ai', data.time, true);
+            } else {
+                addMsg(data.msg, 'ai', data.time);
+            }
+        });
+
+        function addMsg(content, type, time, isHtml=false) {
+            const row = document.createElement('div');
+            row.className = `msg-row ${type}`;
+            const bubble = document.createElement('div');
+            bubble.className = 'msg-bubble';
+            if(isHtml) bubble.innerHTML = content + `<span class="msg-meta">AGENT | ${time}</span>`;
+            else bubble.innerHTML = content.replace(/\n/g, '<br>') + `<span class="msg-meta">${type.toUpperCase()} | ${time}</span>`;
+            
+            row.appendChild(bubble);
+            chatView.appendChild(row);
+            chatView.scrollTop = chatView.scrollHeight;
+        }
+
+        // Stats Update
+        const ctx = document.getElementById('cpuChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: { labels: [1,2,3,4,5], datasets: [{ data: [0,0,0,0,0], borderColor: '#00ff41', borderWidth: 1, pointRadius: 0 }] },
+            options: { plugins:{legend:{display:false}}, scales:{x:{display:false}, y:{display:false, min:0, max:100}} }
+        });
+
+        socket.on('sys_stats', (data) => {
+            document.getElementById('cpu-val').innerText = data.cpu + '%';
+            document.getElementById('mem-val').innerText = data.ram + '%';
+            document.getElementById('time-val').innerText = new Date().toLocaleTimeString();
+            
+            // Update Chart
+            const d = chart.data.datasets[0].data;
+            d.shift(); d.push(data.cpu);
+            chart.update();
+        });
+
+        // Admin Terminal Logic
+        function openTerm() { document.getElementById('term-overlay').style.display = 'block'; }
+        function closeTerm() { document.getElementById('term-overlay').style.display = 'none'; }
+    </script>
+</body>
+</html>
