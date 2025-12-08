@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PAYMENT GATE</title>
+    <style>
+        body { background: #050505; color: #ff0040; font-family: monospace; text-align: center; padding-top: 50px; }
+        .pay-box { border: 2px solid #ff0040; display: inline-block; padding: 30px; background: #110000; }
+        input { background: #000; border: 1px solid #ff0040; color: #fff; padding: 10px; width: 200px; }
+        button { background: #ff0040; color: #fff; padding: 10px 20px; border: none; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="pay-box">
+        <h1>⚠️ PAYMENT REQUIRED</h1>
+        <p>Vui lòng chuyển khoản để kích hoạt tài khoản.</p>
+        <h2>20,000 VND</h2>
+        <p>MOMO STK: <b>0522405277</b> (HUYNH)</p>
+        <hr style="border-color:#ff0040">
+        <p>Nhập mã giao dịch Momo sau khi chuyển:</p>
+        <input type="text" id="txn" placeholder="MÃ GIAO DỊCH">
+        <button onclick="submitPay()">XÁC NHẬN ĐÃ CHUYỂN</button>
+        <p id="status" style="color:#fff"></p>
+    </div>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const username = urlParams.get('user');
+
+        async function submitPay() {
+            const txn = document.getElementById('txn').value;
+            const res = await fetch('/submit-payment', { 
+                method:'POST', headers:{'Content-Type':'application/json'}, 
+                body:JSON.stringify({ username, txn_code: txn }) 
+            });
+            const json = await res.json();
+            if(json.success) document.getElementById('status').innerText = "Đã gửi yêu cầu! Vui lòng chờ Admin duyệt.";
+        }
+    </script>
+</body>
+</html>
