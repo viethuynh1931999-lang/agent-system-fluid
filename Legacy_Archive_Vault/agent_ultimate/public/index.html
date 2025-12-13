@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGENT ULTIMATE CONTROL</title>
+    <!-- Thư viện đồ họa mạng & Socket -->
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        /* CSS CYBERPUNK STYLE */
+        :root { --main: #00ff41; --bg: #0d0d0d; --panel: #1a1a1a; --danger: #ff0055; }
+        body { background: var(--bg); color: var(--main); font-family: 'Courier New', monospace; margin: 0; overflow-x: hidden; }
+        
+        /* LOGIN SCREEN */
+        #login-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 999; display: flex; justify-content: center; align-items: center; flex-direction: column; }
+        #login-overlay input { background: #111; border: 1px solid var(--main); color: var(--main); padding: 10px; font-size: 1.2em; text-align: center; margin-bottom: 10px; }
+        #login-overlay button { background: var(--main); color: #000; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; }
+
+        /* DASHBOARD LAYOUT */
+        .container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; height: 95vh; filter: blur(5px); transition: filter 0.5s; }
+        .panel { background: var(--panel); border: 1px solid var(--main); padding: 10px; overflow: hidden; display: flex; flex-direction: column; }
+        h3 { border-bottom: 1px dashed var(--main); margin-top: 0; padding-bottom: 5px; }
+
+        /* MODULES */
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+        button.ctrl-btn { background: #003300; color: var(--main); border: 1px solid var(--main); padding: 10px; cursor: pointer; transition: 0.2s; }
+        button.ctrl-btn:hover { background: var(--main); color: #000; }
+        button.danger { border-color: var(--danger); color: var(--danger); }
+        button.danger:hover { background: var(--danger); color: #fff; }
+
+        #camera-feed { width: 100%; height: 200px; background: #000; object-fit: cover; border: 1px solid #333; }
+        #network-map { height: 300px; background: #000; }
+        #console-log { background: #000; height: 150px; overflow-y: scroll; font-size: 0.8em; color: #ccc; padding: 5px; border: 1px solid #333; }
+        
+        .file-item { display: flex; justify-content: space-between; padding: 5px; border-bottom: 1px solid #333; }
+        .file-item a { color: var(--main); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. MÀN HÌNH ĐĂNG NHẬP -->
+    <div id="login-overlay">
+        <h1>🔒 ACCESS RESTRICTED</h1>
+        <input type="password" id="passInput" placeholder="ENTER PASSWORD">
+        <button onclick="login()">UNLOCK SYSTEM</button>
+        <p id="login-msg" style="color:red"></p>
+    </div>
+
+    <!-- 2. GIAO DIỆN CHÍNH -->
+    <div class="container" id="main-ui">
+        
+        <!-- PANEL 1: CONTROLLER & STATS -->
+        <div class="panel">
+            <h3>🎮 REMOTE CONTROLLER</h3>
+            <div style="margin-bottom: 10px;">
+                CPU: <span id="cpu">0%</span> | RAM: <span id="ram">0%</span>
+            </div>
+            <div class="btn-grid">
+                <button class="ctrl-btn danger" onclick="exec('pm2 restart all')">⚡ RESTART AGENT</button>
+                <button class="ctrl-btn danger" onclick="exec('pm2 flush')">🧹 CLEAR LOGS</button>
+                <button class="ctrl-btn" onclick="exec('ls -la')">📂 LIST DIR</button>
+                <button class="ctrl-btn" onclick="scanNet()">🌐 QUÉT WIFI (MAP)</button>
+            </div>
+            <h3>📟 SYSTEM LOGS</h3>
+            <div id="console-log">Ready...</div>
+        </div>
+
+        <!-- PANEL 2: SURVEILLANCE NODE -->
+        <div class="panel">
+            <h3>👁️ CAMERA SURVEILLANCE</h3>
+            <video id="camera-feed" autoplay playsinline muted></video>
+            <button class="ctrl-btn" onclick="startCam()" style="width:100%">🔴 ACTIVE CAMERA</button>
+        </div>
+
+        <!-- PANEL 3: VISUAL NETWORK MAP -->
+        <div class="panel">
+            <h3>🕸️ NETWORK VISUALIZER</h3>
+            <div id="network-map"></div>
+        </div>
+
+        <!-- PANEL 4: PRIVATE CLOUD -->
+        <div class="panel">
+            <h3>☁️ PRIVATE CLOUD ( /uploads )</h3>
+            <input type="file" id="fileInput">
+            <button class="ctrl-btn" onclick="uploadFile()">⬆️ UPLOAD</button>
+            <div id="file-list" style="margin-top:10px; overflow-y:auto;"></div>
+        </div>
+
+    </div>
+
+    <script>
+        const socket = io();
+        let netNetwork = null;
+
+        // --- LOGIN LOGIC ---
+        function login() {
+            const pass = document.getElementById('passInput').value;
+            socket.emit('auth', pass);
+        }
+        socket.on('auth_success', () => {
+            document.getElementById('login-overlay').style.display = 'none';
+            document.getElementById('main-ui').style.filter = 'none';
+            refreshFiles();
+        });
+        socket.on('auth_fail', () => document.getElementById('login-msg').innerText = "WRONG PASSWORD!");
+
+        // --- CONTROLLER LOGIC ---
+        function exec(cmd) {
+            log("Sending: " + cmd);
+            socket.emit('cmd_exec', cmd);
+        }
+        socket.on('cmd_result', (data) => {
+            log(`[${data.cmd}]:\n${data.out}`);
+        });
+
+        // --- STATS ---
+        socket.on('stats', (data) => {
+            document.getElementById('cpu').innerText = data.cpu + '%';
+            document.getElementById('ram').innerText = data.ram + '%';
+        });
+
+        // --- CAMERA LOGIC (Browser API) ---
+        async function startCam() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                document.getElementById('camera-feed').srcObject = stream;
+                log("CAMERA: ONLINE");
+            } catch (e) { log("CAM ERROR: " + e); }
+        }
+
+        // --- NETWORK MAP (Vis.js) ---
+        function scanNet() {
+            log("Scanning Network...");
+            socket.emit('scan_network');
+        }
+        socket.on('network_data', (devices) => {
+            log(`Found ${devices.length} devices.`);
+            
+            // Tạo Node cho Vis.js
+            const nodes = new vis.DataSet(devices.map((d, i) => ({
+                id: i, 
+                label: d.ip + '\n' + (d.status || ''), 
+                color: d.status === 'MASTER' ? '#00ff41' : '#ff9900',
+                shape: d.status === 'MASTER' ? 'box' : 'dot'
+            })));
+
+            // Tạo cạnh kết nối (Tất cả nối về Master - Node 0)
+            const edges = new vis.DataSet(devices.map((d, i) => i > 0 ? { from: 0, to: i } : null).filter(x=>x));
+
+            const container = document.getElementById('network-map');
+            const data = { nodes: nodes, edges: edges };
+            const options = { 
+                nodes: { font: { color: '#ffffff' } },
+                physics: { stabilization: false } 
+            };
+            netNetwork = new vis.Network(container, data, options);
+        });
+
+        // --- FILE UPLOAD LOGIC ---
+        async function uploadFile() {
+            const fileInput = document.getElementById('fileInput');
+            if(fileInput.files.length === 0) return alert("Chọn file đi Huynh!");
+            
+            const formData = new FormData();
+            formData.append('secretFile', fileInput.files[0]);
+
+            await fetch('/upload', { method: 'POST', body: formData });
+            log("Upload thành công!");
+            fileInput.value = '';
+        }
+
+        async function refreshFiles() {
+            const res = await fetch('/files');
+            const files = await res.json();
+            const list = document.getElementById('file-list');
+            list.innerHTML = files.map(f => `
+                <div class="file-item">
+                    <span>${f}</span>
+                    <a href="/uploads/${f}" target="_blank" download>⬇️</a>
+                </div>
+            `).join('');
+        }
+        socket.on('file_update', refreshFiles);
+
+        // --- HELPER ---
+        function log(msg) {
+            const box = document.getElementById('console-log');
+            box.innerText += `> ${msg}\n`;
+            box.scrollTop = box.scrollHeight;
+        }
+    </script>
+</body>
+</html>

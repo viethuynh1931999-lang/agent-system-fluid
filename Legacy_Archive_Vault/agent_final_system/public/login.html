@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOGIN CORE</title>
+<style>
+body{background:#000;color:#00ff41;font-family:monospace;display:flex;align-items:center;justify-content:center;height:100vh}
+.login-box{border:1px solid #00ff41;padding:30px;width:300px;text-align:center;box-shadow:0 0 10px #00ff41}
+input{width:90%;padding:10px;margin:10px 0;background:#111;border:1px solid #333;color:#fff}
+button{width:100%;padding:10px;background:#00ff41;border:none;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>AGENT LOGIN</h2>
+        <input id="u" placeholder="Username (HUYNH)">
+        <input id="p" type="password" placeholder="Password (admin)">
+        <button onclick="login()">ACCESS CORE</button>
+    </div>
+    <script>
+        async function login(){
+            const u=document.getElementById('u').value, p=document.getElementById('p').value;
+            const res=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+            const json=await res.json();
+            if(json.success) window.location.href = json.redirect;
+            else alert(json.msg);
+        }
+    </script>
+</body>
+</html>

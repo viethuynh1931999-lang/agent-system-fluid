@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGENT XS :: CORE SYSTEM</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <style>
+        :root { --main: #00ff41; --bg: #0d0d0d; --panel: rgba(20,20,20,0.9); }
+        body { background: var(--bg); color: var(--main); font-family: monospace; margin: 0; overflow: hidden; }
+        
+        /* Layout Lưới 3 cột */
+        .grid-container { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 5px; height: 95vh; padding: 5px; }
+        .panel { border: 1px solid var(--main); background: var(--panel); padding: 10px; position: relative; }
+        
+        /* Header Marquee */
+        .marquee { white-space: nowrap; overflow: hidden; border-bottom: 1px solid var(--main); background: #000; padding: 5px; }
+        .marquee span { display: inline-block; padding-left: 100%; animation: marquee 15s linear infinite; }
+        @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+
+        h3 { border-bottom: 1px dashed var(--main); margin: 0 0 10px 0; }
+
+        /* Chat Log */
+        #chat-box { height: 300px; overflow-y: auto; border: 1px solid #333; padding: 5px; margin-bottom: 5px; }
+        .msg { margin-bottom: 5px; }
+        .msg.sys { color: #ffff00; }
+        
+        input.cmd-input { width: 95%; background: #000; color: var(--main); border: 1px solid var(--main); padding: 5px; }
+
+        /* Nút Điều Khiển */
+        .ctrl-btn { width: 100%; margin-top: 5px; background: #003300; color: #fff; border: 1px solid var(--main); cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="marquee">
+        <span>[SYSTEM ONLINE] AGENT FULL XS CORE LINKED... SECURE PROTOCOL ACTIVE... WELCOME COMMANDER...</span>
+    </div>
+
+    <div class="grid-container">
+        <!-- Cột Trái: Thông số -->
+        <div class="panel">
+            <h3>REACTOR STATUS</h3>
+            <canvas id="cpuChart"></canvas>
+            <p>CPU: <span id="cpu-val">0%</span></p>
+            <p>RAM: <span id="ram-val">0%</span></p>
+            <hr>
+            <h3>AUDIT LOG</h3>
+            <div style="font-size:0.8em; color:#aaa">
+                > USER: HUYNH_ADMIN<br>
+                > IP: LOCALHOST<br>
+                > PAY_STATUS: VERIFIED
+            </div>
+        </div>
+
+        <!-- Cột Giữa: Network Map -->
+        <div class="panel">
+            <h3>LIVE NETWORK MESH</h3>
+            <div id="net-map" style="height: 100%; border: 1px solid #333;"></div>
+        </div>
+
+        <!-- Cột Phải: Chat AI & Lệnh -->
+        <div class="panel">
+            <h3>AGENT COMM. LOG</h3>
+            <div id="chat-box"></div>
+            <input type="text" class="cmd-input" id="user-input" placeholder="NHẬP LỆNH HOẶC CHAT..." onkeypress="sendMsg(event)">
+            
+            <div style="margin-top: 10px;">
+                <button class="ctrl-btn" onclick="socket.emit('scan_net')">QUÉT MẠNG</button>
+                <button class="ctrl-btn" style="border-color:red; color:red" onclick="alert('LOGOUT!')">KHÓA CORE</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const socket = io();
+
+        // 1. Chart CPU
+        const ctx = document.getElementById('cpuChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'doughnut',
+            data: { datasets: [{ data: [0, 100], backgroundColor: ['#00ff41', '#333'] }] },
+            options: { cutout: '70%', events: [] }
+        });
+
+        socket.on('sys_stats', (data) => {
+            document.getElementById('cpu-val').innerText = data.cpu + '%';
+            document.getElementById('ram-val').innerText = data.ram + '%';
+            chart.data.datasets[0].data = [data.cpu, 100 - data.cpu];
+            chart.update();
+        });
+
+        // 2. Network Map (Vis.js)
+        const nodes = new vis.DataSet([]);
+        const edges = new vis.DataSet([]);
+        const net = new vis.Network(document.getElementById('net-map'), { nodes, edges }, {
+            nodes: { shape: 'dot', font: { color: '#fff' } }
+        });
+
+        socket.on('net_result', (data) => {
+            nodes.clear();
+            data.forEach(n => {
+                nodes.add({ id: n.id, label: n.label, color: n.group === 'danger' ? 'red' : '#00ff41' });
+                if(n.id !== 1) edges.add({ from: 1, to: n.id });
+            });
+        });
+
+        // 3. Chat Logic
+        function sendMsg(e) {
+            if(e.key === 'Enter') {
+                const txt = document.getElementById('user-input').value;
+                log(`YOU: ${txt}`);
+                socket.emit('chat_msg', txt);
+                document.getElementById('user-input').value = '';
+            }
+        }
+        socket.on('ai_reply', (msg) => log(`AGENT: ${msg}`, 'sys'));
+
+        function log(txt, type='') {
+            const box = document.getElementById('chat-box');
+            box.innerHTML += `<div class="msg ${type}">${txt}</div>`;
+            box.scrollTop = box.scrollHeight;
+        }
+    </script>
+</body>
+</html>

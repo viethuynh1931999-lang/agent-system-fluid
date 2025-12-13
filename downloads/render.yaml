@@ -1,0 +1,12 @@
+# Exported from Render on 2025-12-13T11:31:28Z
+version: "1"
+services:
+- type: web
+  name: FAOS_BUSINESS_MODEL
+  runtime: node
+  repo: https://github.com/viethuynh1931999-lang/agent-system-fluid
+  plan: free
+  region: oregon
+  buildCommand: npm install
+  startCommand: node api_server_final.js
+  autoDeployTrigger: commit

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAOS Admin Panel</title>
+    <style>
+        body { font-family: sans-serif; background: #222; color: #eee; padding: 20px; }
+        .panel { background: #333; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; border: none; border-radius: 4px; font-weight: bold; }
+        .btn-lite { background: #007bff; color: white; }
+        .btn-pro { background: #28a745; color: white; }
+        .btn-wrong { background: #dc3545; color: white; }
+        pre { background: #111; padding: 15px; border-radius: 4px; white-space: pre-wrap; word-wrap: break-word; }
+    </style>
+</head>
+<body>
+    <h1>FAOS Admin Control Panel</h1>
+    <div class="panel">
+        <h2>Test API Endpoints</h2>
+        <button class="btn-lite" onclick="testApi('LITE-USER-DEMO-KEY')">Test LITE Key</button>
+        <button class="btn-pro" onclick="testApi('PRO-BUSINESS-SECRET-KEY')">Test PRO Key</button>
+        <button class="btn-wrong" onclick="testApi('WRONG-KEY-HUYNH')">Test WRONG Key</button>
+    </div>
+    <div class="panel">
+        <h2>API Response:</h2>
+        <pre id="response">Waiting for test...</pre>
+    </div>
+    <script>
+        async function testApi(key) {
+            const responseDiv = document.getElementById('response');
+            responseDiv.textContent = 'Đang gửi yêu cầu...';
+            try {
+                // Đã sửa lại Endpoint và Header cho đúng
+                const response = await fetch('/api/system-status', {
+                    headers: { 'X-License-Key': key }
+                });
+                const data = await response.json();
+                
+                // Hiển thị JSON đẹp mắt
+                responseDiv.textContent = JSON.stringify(data, null, 2);
+                
+                if(!response.ok) {
+                    responseDiv.style.color = '#ff6b6b';
+                } else {
+                    responseDiv.style.color = '#69f0ae';
+                }
+            } catch (err) {
+                responseDiv.textContent = 'Lỗi kết nối Server!\n\n' + err;
+                responseDiv.style.color = '#ff6b6b';
+            }
+        }
+    </script>
+</body>
+</html>

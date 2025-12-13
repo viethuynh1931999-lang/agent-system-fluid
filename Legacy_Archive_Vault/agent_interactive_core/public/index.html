@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AGENT AI INTERFACE</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        /* --- 1. CORE VISUALS --- */
+        :root { --bg: #050505; --main: #00ff41; --dim: #003300; --text: #e0e0e0; }
+        body { margin: 0; background: var(--bg); color: var(--main); font-family: 'Courier New', monospace; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        
+        /* --- 2. LAYOUT --- */
+        .top-bar { height: 50px; border-bottom: 1px solid var(--main); display: flex; align-items: center; padding: 0 15px; justify-content: space-between; background: #000; }
+        .logo { font-weight: bold; letter-spacing: 2px; animation: glow 2s infinite alternate; }
+        
+        .workspace { flex-grow: 1; display: flex; position: relative; overflow: hidden; }
+        
+        /* MODULE 1: AI CHAT LOG */
+        .chat-area { flex-grow: 1; display: flex; flex-direction: column; padding: 15px; padding-bottom: 80px; overflow-y: auto; scroll-behavior: smooth; }
+        .msg { margin-bottom: 15px; max-width: 90%; line-height: 1.4; font-size: 0.95em; }
+        .msg.user { margin-left: auto; color: #fff; text-align: right; border-right: 3px solid var(--main); padding-right: 10px; }
+        .msg.ai { margin-right: auto; color: var(--main); border-left: 3px solid var(--main); padding-left: 10px; background: rgba(0, 51, 0, 0.2); width: 100%; }
+        
+        /* Hiệu ứng gõ chữ */
+        .cursor { display: inline-block; width: 8px; height: 15px; background: var(--main); animation: blink 1s infinite; vertical-align: middle; }
+        
+        /* MODULE 3: REAL-TIME HUD (Overlay on Desktop, Top on Mobile) */
+        .hud-panel { 
+            width: 200px; border-left: 1px solid var(--main); background: rgba(0,0,0,0.8); 
+            padding: 15px; display: flex; flex-direction: column; gap: 15px;
+        }
+        .stat-item { margin-bottom: 10px; }
+        .stat-label { font-size: 0.7em; color: #888; margin-bottom: 3px; }
+        .stat-bar-bg { width: 100%; height: 8px; background: #111; border: 1px solid #333; }
+        .stat-bar-fill { height: 100%; background: var(--main); width: 0%; transition: width 0.5s ease-out; box-shadow: 0 0 5px var(--main); }
+        .stat-num { font-size: 1.2em; font-weight: bold; float: right; }
+
+        /* Sóng âm AI (Thinking Visualizer) */
+        .ai-wave { display: flex; gap: 3px; height: 20px; align-items: center; display: none; margin-bottom: 10px; }
+        .bar { width: 3px; background: var(--main); animation: wave 1s infinite ease-in-out; }
+        .bar:nth-child(1) { animation-delay: 0.0s; height: 5px; }
+        .bar:nth-child(2) { animation-delay: 0.1s; height: 10px; }
+        .bar:nth-child(3) { animation-delay: 0.2s; height: 15px; }
+        .bar:nth-child(4) { animation-delay: 0.3s; height: 10px; }
+        .bar:nth-child(5) { animation-delay: 0.4s; height: 5px; }
+
+        /* INPUT AREA */
+        .input-dock { 
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 60px; 
+            background: #000; border-top: 1px solid var(--main); display: flex; align-items: center; padding: 0 10px;
+        }
+        input { flex-grow: 1; background: transparent; border: none; color: #fff; font-family: inherit; font-size: 1em; outline: none; padding: 10px; }
+        .send-btn { color: #000; background: var(--main); border: none; padding: 8px 15px; font-weight: bold; cursor: pointer; }
+
+        /* ANIMATIONS */
+        @keyframes blink { 50% { opacity: 0; } }
+        @keyframes glow { from { text-shadow: 0 0 5px var(--main); } to { text-shadow: 0 0 15px var(--main); } }
+        @keyframes wave { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(2.5); } }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .workspace { flex-direction: column; }
+            .hud-panel { width: 100%; height: auto; border-left: none; border-bottom: 1px solid var(--main); flex-direction: row; padding: 10px; display: none; /* Ẩn HUD trên mobile cho gọn, hiện khi cần */ }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="logo">AGENT CORE</div>
+        <div style="font-size:0.8em">SYSTEM: ONLINE</div>
+    </div>
+
+    <div class="workspace">
+        <!-- MODULE 1: CHAT -->
+        <div class="chat-area" id="chat">
+            <div class="msg ai">
+                KHỞI TẠO GIAO THỨC LIÊN LẠC...<br>
+                KẾT NỐI MẠNG LƯỚI THẦN KINH THÀNH CÔNG.<br>
+                SẴN SÀNG NHẬN LỆNH.
+            </div>
+            
+            <!-- Sóng âm khi AI suy nghĩ -->
+            <div class="ai-wave" id="thinking">
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            </div>
+        </div>
+
+        <!-- MODULE 3: REAL-TIME HUD -->
+        <div class="hud-panel">
+            <div class="stat-item" style="flex:1">
+                <div class="stat-label">CPU CORE <span id="cpu-num" class="stat-num">0%</span></div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill" id="cpu-bar"></div></div>
+            </div>
+            <div class="stat-item" style="flex:1">
+                <div class="stat-label">RAM ALLOC <span id="ram-num" class="stat-num">0%</span></div>
+                <div class="stat-bar-bg"><div class="stat-bar-fill" id="ram-bar"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="input-dock">
+        <span style="color:var(--main); margin-right:10px;">>_</span>
+        <input type="text" id="inp" placeholder="Nhập lệnh hoặc chat..." autocomplete="off">
+        <button class="send-btn" onclick="send()">GỬI</button>
+    </div>
+
+    <script>
+        const socket = io();
+        const chat = document.getElementById('chat');
+        const inp = document.getElementById('inp');
+        const wave = document.getElementById('thinking');
+
+        // --- MODULE 3: UPDATE HUD ---
+        socket.on('sys_stats', (data) => {
+            document.getElementById('cpu-bar').style.width = data.cpu + '%';
+            document.getElementById('cpu-num').innerText = data.cpu + '%';
+            document.getElementById('ram-bar').style.width = data.ram + '%';
+            document.getElementById('ram-num').innerText = data.ram + '%';
+            
+            // Cảnh báo màu đỏ nếu > 80%
+            const color = data.cpu > 80 ? '#ff0040' : '#00ff41';
+            document.getElementById('cpu-bar').style.background = color;
+        });
+
+        // --- MODULE 1: CHAT LOGIC ---
+        function send() {
+            const txt = inp.value;
+            if(!txt) return;
+            
+            // Thêm tin nhắn user
+            const uDiv = document.createElement('div');
+            uDiv.className = 'msg user';
+            uDiv.innerText = txt;
+            chat.insertBefore(uDiv, wave); // Chèn trước sóng âm
+            
+            socket.emit('user_msg', txt);
+            inp.value = '';
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        inp.addEventListener('keydown', (e) => { if(e.key === 'Enter') send(); });
+
+        socket.on('ai_typing', () => {
+            wave.style.display = 'flex';
+            chat.scrollTop = chat.scrollHeight;
+        });
+
+        socket.on('ai_reply', (data) => {
+            wave.style.display = 'none';
+            if(data.isCode) {
+                // Nếu là lệnh code, hiện ngay lập tức
+                const div = document.createElement('div');
+                div.className = 'msg ai';
+                div.innerHTML = `<pre style="margin:0">${data.msg}</pre>`;
+                chat.appendChild(div);
+            } else {
+                // Nếu là chat, dùng hiệu ứng gõ chữ
+                typeWriter(data.msg);
+            }
+            chat.scrollTop = chat.scrollHeight;
+        });
+
+        // Hiệu ứng gõ chữ từng ký tự
+        function typeWriter(text) {
+            const div = document.createElement('div');
+            div.className = 'msg ai';
+            chat.appendChild(div);
+            
+            let i = 0;
+            const speed = 20; // Tốc độ gõ
+            function type() {
+                if (i < text.length) {
+                    // Xử lý xuống dòng
+                    if(text.charAt(i) === '\n') div.innerHTML += '<br>';
+                    else div.innerHTML += text.charAt(i);
+                    i++;
+                    chat.scrollTop = chat.scrollHeight;
+                    setTimeout(type, speed);
+                } else {
+                    // Thêm con trỏ nhấp nháy khi xong
+                    div.innerHTML += '<span class="cursor"></span>';
+                }
+            }
+            type();
+        }
+    </script>
+</body>
+</html>

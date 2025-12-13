@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AGENT ULTIMATE CORE</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- SỬ DỤNG FILE NỘI BỘ (Đã tải về) -->
+    <script src="/vis-network.min.js"></script>
+    <style>
+        /* CSS RESET */
+        :root { --bg: #050505; --main: #00ff41; --panel: #111; --text: #eee; --danger: #ff0040; }
+        body { margin: 0; background: var(--bg); color: var(--main); font-family: 'Courier New', monospace; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        
+        /* HEADER */
+        .header { height: 50px; border-bottom: 1px solid var(--main); display: flex; justify-content: space-between; align-items: center; padding: 0 10px; background: #000; }
+        .tabs { display: flex; gap: 10px; }
+        .tab-btn { background: transparent; color: #888; border: 1px solid #333; padding: 5px 10px; cursor: pointer; }
+        .tab-btn.active { color: #000; background: var(--main); border-color: var(--main); font-weight: bold; }
+
+        /* MAIN CONTENT AREA */
+        .content { flex-grow: 1; position: relative; overflow: hidden; }
+        .view { display: none; height: 100%; flex-direction: column; }
+        .view.active { display: flex; }
+
+        /* VIEW 1: AI CHAT */
+        .chat-box { flex-grow: 1; padding: 10px; overflow-y: auto; scroll-behavior: smooth; padding-bottom: 60px; }
+        .msg { margin-bottom: 8px; padding: 8px; border-left: 2px solid; max-width: 90%; }
+        .msg.user { border-color: #fff; background: #222; margin-left: auto; color: #fff; }
+        .msg.ai { border-color: var(--main); background: #001100; color: var(--main); }
+        .msg.cmd { border-color: var(--danger); background: #110000; color: #ccc; font-family: monospace; white-space: pre-wrap; font-size: 0.85em; }
+        .input-bar { height: 50px; display: flex; border-top: 1px solid var(--main); background: #000; padding: 5px; }
+        input { flex-grow: 1; background: #111; border: none; color: #fff; padding: 5px; outline: none; }
+        .quick-btn { font-size: 0.8em; margin-right: 5px; border: 1px solid #333; background: #000; color: #888; cursor: pointer; }
+
+        /* VIEW 2: MESH MAP */
+        #network-map { height: 100%; background: radial-gradient(circle, #111 0%, #000 100%); }
+        .scan-controls { position: absolute; top: 10px; left: 10px; z-index: 10; background: rgba(0,0,0,0.8); padding: 5px; border: 1px solid var(--main); }
+
+        /* VIEW 3: ADMIN TOOLS */
+        .admin-panel { padding: 10px; overflow-y: auto; }
+        .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .tool-btn { padding: 15px; border: 1px solid var(--main); background: #002200; color: var(--main); cursor: pointer; text-align: center; }
+        .tool-btn:active { background: var(--main); color: #000; }
+        .log-display { background: #000; border: 1px solid #333; height: 200px; overflow: auto; padding: 5px; font-size: 0.8em; color: #aaa; white-space: pre-wrap; }
+
+        /* STATS OVERLAY */
+        .stats-overlay { position: fixed; bottom: 60px; right: 10px; background: rgba(0,0,0,0.8); padding: 5px; border: 1px solid var(--main); font-size: 0.8em; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div style="font-weight:bold">AGENT CORE</div>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('chat')">AI</button>
+            <button class="tab-btn" onclick="showTab('mesh')">MESH</button>
+            <button class="tab-btn" onclick="showTab('admin')">ADMIN</button>
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- TAB 1: AI COMMUNICATOR -->
+        <div id="view-chat" class="view active">
+            <div class="chat-box" id="chat-history">
+                <div class="msg ai">SYSTEM READY.<br>Nhập '/help' để xem lệnh.</div>
+            </div>
+            <div class="input-bar">
+                <button class="quick-btn" onclick="setCmd('/status')">STATS</button>
+                <button class="quick-btn" onclick="setCmd('/ping 8.8.8.8')">PING</button>
+                <input type="text" id="inp" placeholder="Chat hoặc nhập lệnh (/ls)...">
+                <button class="tab-btn" style="background:var(--main); color:#000" onclick="send()">></button>
+            </div>
+        </div>
+
+        <!-- TAB 2: NETWORK MESH -->
+        <div id="view-mesh" class="view">
+            <div class="scan-controls">
+                <button class="tab-btn" onclick="socket.emit('req_scan')">SCAN NETWORK</button>
+                <div id="node-count" style="font-size:0.8em; margin-top:5px">Nodes: 0</div>
+            </div>
+            <div id="network-map"></div>
+        </div>
+
+        <!-- TAB 3: ADMIN TOOLS -->
+        <div id="view-admin" class="view admin-panel">
+            <h3>QUICK COMMANDS</h3>
+            <div class="tool-grid">
+                <div class="tool-btn" onclick="pm2Act('list')">PM2 STATUS</div>
+                <div class="tool-btn" style="border-color:red; color:red" onclick="pm2Act('flush')">CLEAR LOGS</div>
+                <div class="tool-btn" onclick="pm2Act('restart')">RESTART ALL</div>
+                <div class="tool-btn" onclick="window.location.reload()">REFRESH UI</div>
+            </div>
+            <h3>SYSTEM OUTPUT</h3>
+            <div class="log-display" id="admin-log">Waiting for action...</div>
+        </div>
+    </div>
+
+    <div class="stats-overlay">CPU: <span id="cpu-val">0</span>%</div>
+
+    <script>
+        const socket = io();
+        let role = 'ADMIN';
+
+        function showTab(id) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('view-'+id).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        const chatBox = document.getElementById('chat-history');
+        const inp = document.getElementById('inp');
+
+        function send() {
+            const txt = inp.value;
+            if(!txt) return;
+            socket.emit('user_input', { msg: txt, role: role });
+            inp.value = '';
+        }
+        function setCmd(cmd) { inp.value = cmd; inp.focus(); }
+
+        socket.on('history_sync', (hist) => {
+            chatBox.innerHTML = ''; 
+            hist.forEach(h => addMsg(h.msg, h.type, h.time));
+        });
+
+        socket.on('msg_ack', (d) => addMsg(d.msg, 'user', d.time));
+        socket.on('ai_reply', (d) => addMsg(d.msg, d.type, d.time));
+
+        function addMsg(msg, type, time) {
+            const d = document.createElement('div');
+            d.className = `msg ${type}`;
+            d.innerHTML = `<div>${msg}</div><div style="font-size:0.7em; opacity:0.7; margin-top:3px">${time}</div>`;
+            chatBox.appendChild(d);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // --- MESH MAP LOGIC ---
+        let network;
+        socket.on('scan_result', (data) => {
+            const container = document.getElementById('network-map');
+            const nodes = new vis.DataSet(data.nodes.map(n => ({
+                id: n.id, label: n.label, 
+                color: n.group==='hub'?'#fff':(n.group==='intruder'?'red':'#00ff41'),
+                shape: n.group==='hub'?'diamond':'dot'
+            })));
+            const edges = new vis.DataSet(data.edges.map(e => ({from: e.from, to: e.to})));
+            
+            network = new vis.Network(container, {nodes, edges}, {
+                nodes: { font: { color: '#fff' } },
+                physics: { stabilization: false }
+            });
+            document.getElementById('node-count').innerText = `Nodes: ${data.nodes.length}`;
+        });
+
+        function pm2Act(act) { socket.emit('pm2_action', act); }
+        socket.on('pm2_result', (res) => {
+            const log = document.getElementById('admin-log');
+            if(res.action === 'list') {
+                try {
+                    const list = JSON.parse(res.data);
+                    let out = "PROCESS LIST:\n";
+                    list.forEach(p => out += `[${p.pm_id}] ${p.name} | Status: ${p.pm2_env.status}\n`);
+                    log.innerText = out;
+                } catch(e) { log.innerText = res.data; }
+            } else {
+                log.innerText = res.data;
+            }
+        });
+
+        socket.on('sys_stats', (d) => document.getElementById('cpu-val').innerText = d.cpu);
+    </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>body{background:#000;color:#0f0;font-family:monospace;text-align:center;padding-top:100px}input{padding:10px;margin:5px;background:#111;border:1px solid #0f0;color:#fff}button{padding:10px 20px;background:#0f0;border:none;font-weight:bold;cursor:pointer}</style>
+</head>
+<body>
+    <h2>LOGIN TO CORE</h2>
+    <input id="u" placeholder="Username"><br>
+    <input id="p" type="password" placeholder="Password"><br>
+    <button onclick="login()">ACCESS</button>
+    <script>
+        async function login() {
+            const u = document.getElementById('u').value;
+            const p = document.getElementById('p').value;
+            const res = await fetch('/login', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({username:u, password:p}) });
+            const json = await res.json();
+            if(json.success) window.location.href = json.redirect;
+            else { alert(json.msg); if(json.redirect) window.location.href = json.redirect; }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORACLE :: N.∞ FUSION</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        /* --- CORE VISUALS (Cyberpunk/Ontology Style) --- */
+        :root { --core: #00f3ff; --warn: #ffcc00; --danger: #ff0040; --bg: #050505; --grid: #1a1a1a; }
+        body { background: var(--bg); color: var(--core); font-family: 'Courier New', monospace; margin: 0; overflow: hidden; }
+        
+        .layout { display: grid; grid-template-columns: 250px 1fr 300px; height: 100vh; gap: 5px; }
+        .panel { border: 1px solid #333; background: rgba(0,0,0,0.8); padding: 10px; position: relative; }
+        h3 { border-bottom: 1px solid var(--core); margin: 0 0 10px 0; padding-bottom: 5px; font-size: 0.9em; letter-spacing: 2px; }
+
+        /* REACTOR (LÒ PHẢN ỨNG) */
+        #reactor-container { display: flex; justify-content: center; align-items: center; height: 150px; }
+        .reactor-ring { width: 100px; height: 100px; border: 5px solid #111; border-top: 5px solid var(--core); border-radius: 50%; animation: spin 2s linear infinite; box-shadow: 0 0 20px var(--core); display: flex; align-items: center; justify-content: center; font-size: 1.5em; font-weight: bold; }
+        
+        /* GLITCH EFFECT (CHO VETO) */
+        .glitch-mode { animation: glitch-anim 0.2s infinite; border-color: var(--warn) !important; color: var(--warn) !important; }
+        .glitch-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 204, 0, 0.2); z-index: 999; display: none; pointer-events: none; }
+
+        /* MAP & LOGS */
+        #network-mesh { height: 400px; background: #000; border: 1px solid #222; }
+        #ai-log-stream { height: 150px; overflow-y: hidden; font-size: 0.8em; color: #aaa; border-left: 2px solid var(--core); padding-left: 10px; }
+        .log-entry { margin-bottom: 5px; opacity: 0; animation: fadein 0.5s forwards; }
+        .log-entry.predict { color: #d400ff; } /* Màu tím cho Tiên tri */
+
+        /* SENTINEL ALERT */
+        #sentinel-alert { display: none; position: absolute; bottom: 10px; right: 10px; background: var(--danger); color: #000; padding: 10px; font-weight: bold; animation: pulse 1s infinite; }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes glitch-anim { 0% { transform: translate(2px,0); } 50% { transform: translate(-2px,0); } 100% { transform: translate(0,0); } }
+        @keyframes fadein { to { opacity: 1; } }
+        @keyframes pulse { 50% { opacity: 0.5; } }
+    </style>
+</head>
+<body>
+    <div class="glitch-overlay" id="global-glitch"></div>
+    
+    <div class="layout">
+        <!-- CỘT TRÁI: THÔNG SỐ BẢN THỂ -->
+        <div class="panel">
+            <h3>ONTOLOGICAL HUD</h3>
+            <div id="reactor-container">
+                <div class="reactor-ring" id="entropy-ring">0%</div>
+            </div>
+            <div style="margin-top: 20px;">
+                <div>HARMONIC FREQ: <span id="freq-val">5000</span> Hz</div>
+                <div>BATTERY TEMP: <span id="temp-val">30</span>°C</div>
+                <div>VETO RATE: <span id="veto-val">0</span>%</div>
+                <br>
+                <div id="sentinel-status" style="color:#333">SHIELD: PASSIVE</div>
+            </div>
+        </div>
+
+        <!-- CỘT GIỮA: MẠNG LƯỚI & AI -->
+        <div class="panel">
+            <h3>N.∞ LIVE MESH MAP</h3>
+            <div id="network-mesh"></div>
+            
+            <h3 style="margin-top:10px">PRE-COGNITIVE STREAM (L8)</h3>
+            <div id="ai-log-stream"></div>
+        </div>
+
+        <!-- CỘT PHẢI: ĐỒ THỊ XU HƯỚNG -->
+        <div class="panel">
+            <h3>TREND ANALYSIS</h3>
+            <canvas id="trendChart"></canvas>
+            <div id="sentinel-alert">⚠️ VOID ATTACK DETECTED</div>
+        </div>
+    </div>
+
+    <script>
+        const socket = io();
+        
+        // --- 1. VISUAL SETUP (Map & Chart) ---
+        // Chart.js
+        const ctx = document.getElementById('trendChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: Array(20).fill(''),
+                datasets: [
+                    { label: 'Entropy (CPU)', borderColor: '#00f3ff', data: [], tension: 0.4 },
+                    { label: 'VETO Conflict', borderColor: '#ffcc00', data: [], borderDash: [5, 5] }
+                ]
+            },
+            options: { animation: false, scales: { y: { min: 0, max: 100 } }, elements: { point: { radius: 0 } } }
+        });
+
+        // Vis.js Network
+        let network;
+        const nodes = new vis.DataSet([]);
+        const edges = new vis.DataSet([]);
+        const container = document.getElementById('network-mesh');
+        network = new vis.Network(container, { nodes, edges }, {
+            nodes: { shape: 'dot', font: { color: '#fff' } },
+            physics: { stabilization: false },
+            interaction: { hover: true }
+        });
+
+        // Click Event (Agent ZKP Logic)
+        network.on("click", function (params) {
+            if (params.nodes.length > 0) {
+                const nodeId = params.nodes[0];
+                const node = nodes.get(nodeId);
+                if(node.group === 'device') {
+                    // Hiển thị Lời nói dối (ZKP Hash) thay vì thông tin thật ngay lập tức
+                    alert(`>>> ACCESSING NODE ${nodeId} <<<\nIP: ${node.label}\nREALITY HASH: ${node.zkp_hash}\nLATENCY: ${node.latency}ms`);
+                }
+            }
+        });
+
+        // Yêu cầu quét mạng ngay khi vào
+        socket.emit('req_scan');
+
+        // --- 2. LIVE DATA LOOP ---
+        socket.on('live_update', (data) => {
+            // Cập nhật Reactor HUD
+            const ring = document.getElementById('entropy-ring');
+            ring.innerText = data.cpu + '%';
+            
+            // Đổi màu Reactor theo trạng thái
+            if(data.cpu > 80) ring.style.borderColor = '#ff0040 transparent #ff0040 transparent'; // Red Warning
+            else ring.style.borderColor = '#00f3ff transparent #00f3ff transparent'; // Cyan Normal
+
+            // Cập nhật Số liệu
+            document.getElementById('freq-val').innerText = data.freq;
+            document.getElementById('temp-val').innerText = data.temp;
+            document.getElementById('veto-val').innerText = data.veto;
+
+            // Xử lý Glitch (VETO)
+            const glitchLayer = document.getElementById('global-glitch');
+            if(data.glitch) {
+                glitchLayer.style.display = 'block';
+                document.body.classList.add('glitch-mode');
+            } else {
+                glitchLayer.style.display = 'none';
+                document.body.classList.remove('glitch-mode');
+            }
+
+            // Sentinel Status
+            const shieldDiv = document.getElementById('sentinel-status');
+            if(data.shield) {
+                shieldDiv.innerText = "SHIELD: ACTIVE (VOID MODE)";
+                shieldDiv.style.color = "#ff0040";
+            }
+
+            // AI Logs
+            const logBox = document.getElementById('ai-log-stream');
+            const newLog = document.createElement('div');
+            newLog.className = 'log-entry';
+            if(data.ai_log.includes("TIÊN TRI")) newLog.classList.add('predict');
+            newLog.innerText = `> [${new Date().toLocaleTimeString()}] ${data.ai_log}`;
+            logBox.prepend(newLog);
+            if(logBox.children.length > 5) logBox.lastChild.remove();
+
+            // Cập nhật Chart
+            chart.data.datasets[0].data.push(data.cpu);
+            chart.data.datasets[1].data.push(data.veto);
+            if(chart.data.datasets[0].data.length > 20) {
+                chart.data.datasets[0].data.shift();
+                chart.data.datasets[1].data.shift();
+            }
+            chart.update();
+        });
+
+        socket.on('net_map', (serverNodes) => {
+            nodes.clear(); edges.clear();
+            // Xử lý logic màu sắc mạng (Latency)
+            serverNodes.forEach(n => {
+                let color = '#00f3ff'; // Default Cyan
+                if (n.group === 'kernel') {
+                    color = '#ffffff'; // Kernel White
+                    n.size = 30; 
+                    n.shadow = { enabled: true, color: '#00f3ff', size: 20 };
+                } else if (n.latency > 100) color = '#ff0040'; // High Latency Red
+                else if (n.latency > 50) color = '#ffcc00'; // Med Latency Yellow
+
+                nodes.add({ ...n, color: { background: color, border: color } });
+                if(n.id !== 0) edges.add({ from: 0, to: n.id, color: { color: color, opacity: 0.3 } });
+            });
+        });
+
+        socket.on('sentinel_alert', (alert) => {
+            const box = document.getElementById('sentinel-alert');
+            box.style.display = 'block';
+            box.innerText = `⚠️ ${alert.action}: ${alert.ip}`;
+            setTimeout(() => box.style.display = 'none', 5000);
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGENT XS :: ACCESS GATE</title>
+    <style>
+        :root { --neon: #00ffff; --red: #ff0040; --bg: #000510; }
+        body { background: var(--bg); color: var(--neon); font-family: 'Courier New', monospace; margin: 0; overflow: hidden; }
+        .snowflake { position: absolute; top: -10px; color: #fff; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(100vh); } }
+        .gate-container { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; position: relative; z-index: 10; }
+        .cyber-house { border: 2px solid var(--red); box-shadow: 0 0 20px var(--red); padding: 30px; width: 320px; background: rgba(0,0,0,0.8); position: relative; }
+        .cyber-house::before { content: ''; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); border-left: 180px solid transparent; border-right: 180px solid transparent; border-bottom: 20px solid var(--red); }
+        h1 { text-shadow: 0 0 10px var(--neon); animation: glitch 2s infinite; text-align: center; font-size: 1.5em; }
+        input { width: 90%; background: #000; border: 1px solid var(--neon); color: #fff; padding: 10px; margin: 5px 0; font-family: inherit; }
+        button.cyber-btn { width: 100%; background: var(--red); color: #fff; border: none; padding: 12px; font-weight: bold; cursor: pointer; margin-top: 15px; letter-spacing: 2px; box-shadow: 0 0 15px var(--red); }
+        .santa-sleigh { position: fixed; bottom: 20px; left: -200px; font-size: 2em; animation: sleigh-run 10s linear infinite; }
+        @keyframes sleigh-run { 0% { left: -200px; } 100% { left: 100vw; } }
+        a { color: #fff; text-decoration: none; font-size: 0.8em; display: block; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div id="snow-container"></div>
+    <div class="gate-container">
+        <h1>🎅 AGENT XS V5.0</h1>
+        <div class="cyber-house">
+            <h3 style="text-align:center; color:var(--red)">ACCESS REGISTRATION</h3>
+            <form id="reg-form">
+                <input type="text" id="username" placeholder="TÊN TÀI KHOẢN" required>
+                <input type="password" id="password" placeholder="MẬT KHẨU" required>
+                <input type="text" id="fullname" placeholder="HỌ VÀ TÊN" required>
+                <input type="text" id="bank" placeholder="STK NGÂN HÀNG (SỐ)" required>
+                <button type="submit" class="cyber-btn">INITIATE ACCESS</button>
+            </form>
+            <a href="/login.html">>> ĐÃ CÓ TÀI KHOẢN? LOGIN <<</a>
+        </div>
+    </div>
+    <div class="santa-sleigh">🎅🦌🦌💨</div>
+    <script>
+        setInterval(() => {
+            const snow = document.createElement('div');
+            snow.className = 'snowflake';
+            snow.innerText = Math.random() > 0.5 ? '.' : '*';
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.getElementById('snow-container').appendChild(snow);
+            setTimeout(() => snow.remove(), 5000);
+        }, 100);
+
+        document.getElementById('reg-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                username: document.getElementById('username').value,
+                password: document.getElementById('password').value,
+                full_name: document.getElementById('fullname').value,
+                bank_stk: document.getElementById('bank').value
+            };
+            const res = await fetch('/register', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) });
+            const json = await res.json();
+            if(json.success) window.location.href = json.redirect;
+            else alert(json.msg);
+        });
+    </script>
+</body>
+</html>

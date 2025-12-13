@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>AGENT COMMANDER</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        :root { --bg: #0d0d0d; --main: #00ff41; --cmd: #ff9900; --ai: #00ccff; --panel: #1a1a1a; }
+        body { background: var(--bg); color: var(--main); font-family: 'Courier New', monospace; margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+        /* HEADER */
+        .header { height: 50px; background: #000; border-bottom: 1px solid var(--main); display: flex; align-items: center; justify-content: space-between; padding: 0 15px; }
+        .badge { background: #ff0040; color: #fff; padding: 2px 5px; font-size: 0.7em; font-weight: bold; border-radius: 3px; display: none; }
+        
+        /* MAIN LOG AREA */
+        .log-area { flex-grow: 1; padding: 15px; overflow-y: auto; scroll-behavior: smooth; background: radial-gradient(circle, #111 0%, #000 100%); }
+        .entry { margin-bottom: 10px; line-height: 1.4; word-wrap: break-word; font-size: 0.9em; }
+        
+        .type-USER { color: #888; text-align: right; border-right: 2px solid #888; padding-right: 10px; }
+        .type-AI { color: var(--ai); border-left: 2px solid var(--ai); padding-left: 10px; background: rgba(0, 204, 255, 0.1); }
+        .type-CMD_ECHO { color: var(--cmd); font-weight: bold; }
+        .type-CMD_RES { color: #ccc; font-family: monospace; white-space: pre-wrap; background: #222; padding: 5px; font-size: 0.8em; }
+        .type-ERR { color: red; font-weight: bold; }
+        .type-SYS { color: yellow; font-style: italic; }
+
+        /* ADMIN PANEL (HIDDEN BY DEFAULT) */
+        .admin-panel { height: 0; overflow: hidden; background: var(--panel); border-top: 1px solid var(--main); transition: 0.3s; display: flex; flex-direction: column; }
+        .admin-panel.active { height: 180px; }
+        
+        .shortcuts { display: flex; gap: 5px; padding: 10px; overflow-x: auto; border-bottom: 1px solid #333; }
+        .btn { background: #003300; border: 1px solid var(--main); color: var(--main); padding: 8px 12px; cursor: pointer; white-space: nowrap; font-weight: bold; }
+        .btn:active { background: var(--main); color: #000; }
+        .btn.danger { border-color: red; color: red; }
+        
+        /* INPUT AREA */
+        .input-bar { display: flex; background: #000; padding: 10px; border-top: 1px solid var(--main); }
+        .toggle-admin { background: #333; border: none; color: #fff; padding: 0 15px; cursor: pointer; font-size: 1.2em; margin-right: 5px; }
+        input { flex-grow: 1; background: transparent; border: none; color: #fff; font-family: inherit; font-size: 1em; outline: none; }
+
+        /* LOGIN OVERLAY */
+        #login-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 99; display: flex; justify-content: center; align-items: center; flex-direction: column; }
+    </style>
+</head>
+<body>
+
+    <div id="login-overlay">
+        <h2>AGENT IDENTITY CHECK</h2>
+        <input type="password" id="pass" placeholder="PASSWORD" style="border:1px solid #0f0; padding:10px; width:200px; text-align:center">
+        <button class="btn" onclick="login()" style="margin-top:10px">ACCESS</button>
+    </div>
+
+    <div class="header">
+        <span>AGENT COMMANDER v3</span>
+        <span id="admin-badge" class="badge">ROOT ADMIN</span>
+    </div>
+
+    <div class="log-area" id="logs">
+        <div class="entry type-SYS">SYSTEM READY. WAITING FOR INPUT...</div>
+    </div>
+
+    <!-- ADMIN TOOLS (Mục 2 & D) -->
+    <div class="admin-panel" id="admin-tools">
+        <div style="padding:5px 10px; font-size:0.8em; color:#888">SYSTEM MACROS:</div>
+        <div class="shortcuts">
+            <button class="btn danger" onclick="sendCmd('!RESTART')">RESTART AGENT</button>
+            <button class="btn danger" onclick="sendCmd('!CLEAN')">CLEAN LOGS</button>
+            <button class="btn" onclick="sendCmd('!NETSCAN')">SCAN WIFI</button>
+        </div>
+        
+        <div style="padding:5px 10px; font-size:0.8em; color:#888; margin-top:5px">TERMINAL SHORTCUTS (Mục D):</div>
+        <div class="shortcuts">
+            <button class="btn" onclick="fill('/pkg list-installed')">PKG LIST</button>
+            <button class="btn" onclick="fill('/top -n 1')">CHECK CPU</button>
+            <button class="btn" onclick="fill('/ifconfig')">CHECK IP</button>
+            <button class="btn" onclick="fill('/ls -la')">LIST FILES</button>
+            <button class="btn" onclick="fill('/whoami')">WHOAMI</button>
+        </div>
+    </div>
+
+    <div class="input-bar">
+        <button class="toggle-admin" onclick="toggleAdmin()">⚙</button>
+        <input type="text" id="inp" placeholder="Type message (or '/' for cmd)..." autocomplete="off">
+        <button class="btn" onclick="send()">></button>
+    </div>
+
+    <script>
+        const socket = io();
+        let userRole = 'USER';
+        const inp = document.getElementById('inp');
+        const logs = document.getElementById('logs');
+        const adminPanel = document.getElementById('admin-tools');
+
+        // --- AUTH ---
+        async function login() {
+            const p = document.getElementById('pass').value;
+            const res = await fetch('/login', { 
+                method: 'POST', headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({ pass: p }) 
+            });
+            const data = await res.json();
+            if(data.success && data.role === 'ADMIN') {
+                userRole = 'ADMIN';
+                document.getElementById('login-overlay').style.display = 'none';
+                document.getElementById('admin-badge').style.display = 'block';
+            } else {
+                alert("WRONG PASSWORD!");
+            }
+        }
+
+        // --- CORE LOGIC ---
+        function send() {
+            const txt = inp.value;
+            if(!txt) return;
+            socket.emit('input_entry', { msg: txt, role: userRole });
+            inp.value = '';
+        }
+        function sendCmd(cmd) { socket.emit('input_entry', { msg: cmd, role: userRole }); }
+        function fill(txt) { inp.value = txt; inp.focus(); }
+        
+        inp.addEventListener('keydown', (e) => { if(e.key === 'Enter') send(); });
+
+        // --- TOGGLE ADMIN PANEL ---
+        function toggleAdmin() {
+            if(userRole !== 'ADMIN') return alert("ADMIN ONLY!");
+            adminPanel.classList.toggle('active');
+        }
+
+        // --- LOG HANDLING ---
+        socket.on('log_response', (data) => {
+            const div = document.createElement('div');
+            div.className = `entry type-${data.type}`;
+            div.innerText = data.content;
+            logs.appendChild(div);
+            logs.scrollTop = logs.scrollHeight;
+        });
+
+        // Auto color input
+        inp.addEventListener('input', () => {
+            if(inp.value.startsWith('/')) inp.style.color = '#ff9900'; // Cam cho Lệnh
+            else if(inp.value.startsWith('!')) inp.style.color = 'red'; // Đỏ cho Macro
+            else inp.style.color = '#00ccff'; // Xanh cho Chat AI
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGENT SECURITY CORE</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        :root { --main: #00ff41; --alert: #ff0040; --bg: #050505; --panel: rgba(10, 15, 10, 0.95); }
+        body { background: var(--bg); color: var(--main); font-family: 'Courier New', monospace; margin: 0; overflow: hidden; 
+               background-image: linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+               background-size: 20px 20px; }
+        
+        /* 3.1 DWM: Draggable Window Style */
+        .window { 
+            position: absolute; width: 350px; background: var(--panel); border: 1px solid var(--main); 
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.2); transition: height 0.3s; overflow: hidden;
+            display: flex; flex-direction: column;
+        }
+        .win-header { 
+            background: #002200; padding: 5px 10px; cursor: move; border-bottom: 1px solid var(--main);
+            display: flex; justify-content: space-between; select-user: none; user-select: none;
+        }
+        .win-title { font-weight: bold; font-size: 0.9em; letter-spacing: 1px; }
+        .win-ctrls span { cursor: pointer; margin-left: 10px; }
+        .win-body { padding: 10px; flex-grow: 1; overflow-y: auto; font-size: 0.85em; }
+
+        /* 2.1 Terminal Style */
+        #term-output { height: 150px; background: #000; color: #ccc; overflow-y: auto; white-space: pre-wrap; margin-bottom: 5px; padding: 5px; font-family: monospace; }
+        #term-input { width: 95%; background: transparent; border: none; border-bottom: 1px solid var(--main); color: var(--main); outline: none; }
+        .cursor { animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* 2.2 Audit Log Style */
+        .log-row { display: grid; grid-template-columns: 0.8fr 1fr 1fr 0.8fr 1fr; gap: 5px; padding: 3px 0; border-bottom: 1px dashed #333; }
+        .denied { color: var(--alert); animation: flashRed 2s infinite; font-weight: bold; }
+        @keyframes flashRed { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+        /* 3.2 AI Chat Style */
+        #ai-log { height: 200px; overflow-y: auto; margin-bottom: 10px; }
+        .msg-user { color: #fff; margin-bottom: 5px; }
+        .msg-ai { color: var(--main); margin-bottom: 10px; text-shadow: 0 0 2px var(--main); }
+        .typing { color: #888; font-style: italic; font-size: 0.8em; display: none; }
+
+        /* Button Reset Position */
+        #reset-ui { position: fixed; bottom: 10px; right: 10px; border: 1px solid var(--main); background: #000; color: var(--main); cursor: pointer; padding: 5px; z-index: 999; }
+    </style>
+</head>
+<body>
+    
+    <button id="reset-ui" onclick="location.reload()">[RESET UI]</button>
+
+    <!-- MODULE 2.1: TERMINAL N.V.H -->
+    <div class="window" id="win-term" style="top: 20px; left: 20px; width: 400px; height: 300px;">
+        <div class="win-header">
+            <span class="win-title">N. V. H ©19.3 [TERMINAL]</span>
+            <div class="win-ctrls"><span onclick="minMax('win-term')">_</span></div>
+        </div>
+        <div class="win-body">
+            <div id="term-output">> ROOT ACCESS GRANTED...<br>> WAITING FOR COMMAND...<br></div>
+            <div style="display:flex;">
+                <span style="color:var(--main); margin-right:5px;">$</span>
+                <input type="text" id="term-input" autocomplete="off" autofocus>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODULE 2.2: IDL (AUDIT LOG) -->
+    <div class="window" id="win-audit" style="top: 20px; left: 440px; width: 500px; height: 300px;">
+        <div class="win-header">
+            <span class="win-title">INTRUDER DETECTION LOG (IDL)</span>
+            <div class="win-ctrls"><span onclick="minMax('win-audit')">_</span></div>
+        </div>
+        <div class="win-body">
+            <div class="log-row" style="border-bottom: 1px solid var(--main); font-weight:bold;">
+                <span>TIME</span><span>IP</span><span>GEO</span><span>OS</span><span>STATUS</span>
+            </div>
+            <div id="audit-list"></div>
+        </div>
+    </div>
+
+    <!-- MODULE 3.2: ACI (AI CHAT) -->
+    <div class="window" id="win-ai" style="top: 340px; left: 20px; width: 400px; height: 350px;">
+        <div class="win-header">
+            <span class="win-title">AGENT CORE INTERFACE (ACI)</span>
+            <div class="win-ctrls"><span onclick="minMax('win-ai')">_</span></div>
+        </div>
+        <div class="win-body">
+            <div id="ai-log"></div>
+            <div class="typing" id="ai-typing">AGENT IS ANALYZING...</div>
+            <input type="text" id="ai-input" placeholder="Hỏi Agent..." style="width:95%; background:#111; border:1px solid #333; color:#fff; padding:5px;">
+        </div>
+    </div>
+
+    <script>
+        const socket = io();
+
+        // --- 3.1 DWM: DRAGGABLE WINDOW LOGIC ---
+        document.querySelectorAll('.window').forEach(win => {
+            const header = win.querySelector('.win-header');
+            let isDragging = false, startX, startY, initLeft, initTop;
+
+            header.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                startX = e.clientX; startY = e.clientY;
+                initLeft = win.offsetLeft; initTop = win.offsetTop;
+                win.style.zIndex = 100; // Bring to front
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                win.style.left = (initLeft + e.clientX - startX) + 'px';
+                win.style.top = (initTop + e.clientY - startY) + 'px';
+            });
+
+            window.addEventListener('mouseup', () => { isDragging = false; win.style.zIndex = 10; });
+        });
+
+        function minMax(id) {
+            const win = document.getElementById(id);
+            if (win.style.height === '35px') {
+                win.style.height = win.getAttribute('data-h') || '300px'; // Restore
+            } else {
+                win.setAttribute('data-h', win.style.height); // Save height
+                win.style.height = '35px'; // Minimize
+            }
+        }
+
+        // --- 2.1 TERMINAL LOGIC ---
+        const termInput = document.getElementById('term-input');
+        const termOut = document.getElementById('term-output');
+        
+        termInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const cmd = termInput.value;
+                termOut.innerHTML += `<span style="color:#fff">$ ${cmd}</span>\n`;
+                socket.emit('remote_command', cmd);
+                termInput.value = '';
+                termOut.scrollTop = termOut.scrollHeight;
+            }
+        });
+
+        socket.on('cmd_output', (data) => {
+            termOut.innerHTML += data;
+            termOut.scrollTop = termOut.scrollHeight;
+        });
+
+        // --- 2.2 AUDIT LOG LOGIC ---
+        const auditList = document.getElementById('audit-list');
+        socket.on('new_audit_log', (log) => {
+            const row = document.createElement('div');
+            row.className = 'log-row';
+            const isDenied = log.status === 'ACCESS DENIED';
+            const statusClass = isDenied ? 'denied' : '';
+            
+            row.innerHTML = `
+                <span style="font-size:0.8em">${log.time}</span>
+                <span>${log.ip}</span>
+                <span>${log.geo}</span>
+                <span>${log.os}</span>
+                <span class="${statusClass}">${log.status}</span>
+            `;
+            auditList.prepend(row); // Mới nhất lên đầu
+            if (auditList.children.length > 20) auditList.lastChild.remove();
+        });
+
+        // --- 3.2 AI CHAT LOGIC ---
+        const aiInput = document.getElementById('ai-input');
+        const aiLog = document.getElementById('ai-log');
+        const aiTyping = document.getElementById('ai-typing');
+
+        aiInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const msg = aiInput.value;
+                addChat(msg, 'user');
+                socket.emit('ai_query', msg);
+                aiInput.value = '';
+                aiTyping.style.display = 'block';
+            }
+        });
+
+        socket.on('ai_response', (msg) => {
+            aiTyping.style.display = 'none';
+            typeWriter(msg);
+        });
+
+        function addChat(txt, type) {
+            const div = document.createElement('div');
+            div.className = type === 'user' ? 'msg-user' : 'msg-ai';
+            div.innerHTML = (type === 'user' ? '> YOU: ' : '> AGENT: ') + txt;
+            aiLog.appendChild(div);
+            aiLog.scrollTop = aiLog.scrollHeight;
+            return div;
+        }
+
+        // Hiệu ứng gõ chữ cho AI
+        function typeWriter(text) {
+            const div = document.createElement('div');
+            div.className = 'msg-ai';
+            div.innerText = '> AGENT: ';
+            aiLog.appendChild(div);
+            
+            let i = 0;
+            const interval = setInterval(() => {
+                div.innerText += text.charAt(i);
+                i++;
+                aiLog.scrollTop = aiLog.scrollHeight;
+                if (i >= text.length) clearInterval(interval);
+            }, 30); // Tốc độ gõ
+        }
+
+    </script>
+</body>
+</html>

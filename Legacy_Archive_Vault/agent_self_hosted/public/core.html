@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA HUYNH 3.6.9</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #000000; --main: #00ffea; --accent:#ff2a6d; --dim: #005f5f; }
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--bg);
+            color: var(--main);
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh; margin: 0; padding: 0;
+            display: flex; flex-direction: column;
+            overflow: hidden;
+        }
+        
+        /* HEADER HUD */
+        header {
+            padding: 10px 20px; border-bottom: 2px solid var(--dim);
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0,20,20,0.8);
+        }
+        h1 { margin: 0; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 10px var(--main); }
+        .grid-line { height: 2px; width: 100%; background: linear-gradient(90deg, transparent, var(--main), transparent); margin-bottom: 5px;}
+
+        /* TERMINAL BODY */
+        #terminal {
+            flex-grow: 1; padding: 15px; overflow-y: auto;
+            display: flex; flex-direction: column; gap: 1rem;
+            background-image: 
+                linear-gradient(rgba(0, 255, 234, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 234, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .line { animation: slideIn 0.2s ease-out; position: relative; padding-left: 10px;}
+        .line::before { content:''; position: absolute; left: 0; top: 0; bottom:0; width: 2px; background: var(--dim); }
+        
+        .bot-msg { color: #ccfffa; }
+        .user-msg { text-align: right; color: #888; border-right: 2px solid #555; border-left: none; padding-right: 10px; }
+        
+        .tag { font-size: 0.75rem; background: var(--dim); padding: 3px 6px; margin-right: 8px; border-radius: 2px; vertical-align: middle; color: white;}
+        .tag-success { background: #00cc66; } .tag-warn { background: #ffaa00; color: black; } .tag-error { background: #ff2a6d; }
+
+        /* INPUT BAR */
+        .controls {
+            padding: 10px; border-top: 1px solid var(--dim);
+            background: #050505; display: flex; gap: 10px;
+        }
+        input {
+            flex-grow: 1; background: transparent; border: 1px solid var(--dim);
+            color: white; padding: 12px; font-family: inherit; font-size: 1rem; outline: none;
+        }
+        input:focus { border-color: var(--main); box-shadow: 0 0 15px rgba(0, 255, 234, 0.2); }
+        button {
+            padding: 0 20px; background: var(--main); border: none; font-weight: bold; cursor: pointer; Clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+        }
+
+        @keyframes slideIn { from{transform: translateX(-10px); opacity:0} to{transform: translateX(0); opacity:1} }
+    </style>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>IA HUYNH 3.6.9</h1>
+            <small>REVERSE PYRAMID ENGINE :: V.DEV</small>
+        </div>
+        <div style="font-size: 0.8rem">SYSTEM_RDY</div>
+    </header>
+    <div class="grid-line"></div>
+
+    <div id="terminal">
+        <div class="line">
+            <span class="tag">[INIT]</span>Khởi động hạt nhân logic...<br>
+            Tính toán ma trận hoàn tất.<br>
+            Waiting for Operator Huynh input...
+        </div>
+    </div>
+
+    <div class="controls">
+        <input type="text" id="cmd" placeholder="Nhập câu hỏi, phép tính, hoặc lệnh..." autofocus>
+        <button onclick="exe()">EXECUTE</button>
+    </div>
+
+    <script>
+        const term = document.getElementById('terminal');
+        const inp = document.getElementById('cmd');
+
+        async function exe() {
+            const val = inp.value.trim();
+            if(!val) return;
+            
+            // Render User
+            addLog(val, 'user');
+            inp.value = '';
+
+            try {
+                const req = await fetch('/ask', {
+                    method: 'POST', headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({question: val})
+                });
+                const data = await req.json();
+                
+                // Giả lập thời gian suy nghĩ của máy tính (nhanh/chậm tùy độ dài câu)
+                setTimeout(() => {
+                    addLog(data.answer, 'bot', data.status_tag, data.msg_type);
+                }, 300);
+
+            } catch (e) { addLog("Lỗi kết nối máy chủ cục bộ.", 'bot', '[CRASH]', 'error'); }
+        }
+
+        function addLog(text, owner, tag, type='info') {
+            const elm = document.createElement('div');
+            let clsTag = 'tag'; 
+            if(type?.includes('success')) clsTag+=' tag-success';
+            if(type?.includes('error')) clsTag+=' tag-error';
+            if(type?.includes('warn')) clsTag+=' tag-warn';
+
+            elm.className = `line ${owner === 'user' ? 'user-msg' : 'bot-msg'}`;
+            
+            let html = '';
+            if(owner === 'bot') html += `<span class="${clsTag}">${tag || '[SYS]'}</span>`;
+            html += text.replace(/\n/g, '<br>');
+            
+            elm.innerHTML = html;
+            term.appendChild(elm);
+            term.scrollTop = term.scrollHeight;
+        }
+
+        inp.addEventListener('keypress', (e) => { if(e.key==='Enter') exe() });
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "ia_huynh_eternity",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "body-parser": "^2.2.1",
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "franc-min": "^6.2.0",
+    "mathjs": "^15.1.0",
+    "natural": "^8.1.0",
+    "nerdamer": "^1.1.13",
+    "socket.io": "^4.8.1",
+    "systeminformation": "^5.27.13"
+  }
+}

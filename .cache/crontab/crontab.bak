@@ -1,4 +1,0 @@
-* * * * * bash /data/data/com.termux/files/home/main.sh >> /data/data/com.termux/files/home/cron.log 2>&1
-0 0 * * * /data/data/com.termux/files/home/backup_core.sh > /dev/null 2>&1
-55 * * * * /data/data/com.termux/files/home/auto_update.sh
-*/5 * * * * bash ~/asa_local_backup.sh > /dev/null 2>&1

@@ -1,0 +1,7 @@
+2025-12-09 04:47:24,687 | INFO | TX_ID:f87edd57-e843-4cf6-83df-1ef4b4810bf1 | USER:101 | MSG:SUCCESS. 1 -> 2 | Amount: 10.5 | New Balances: S:89.50, D:110.50
+2025-12-09 04:47:24,689 | INFO | TX_ID:9a11b2f0-d911-46c2-9249-37ce21661440 | USER:103 | MSG:SUCCESS. 2 -> 1 | Amount: 10.5 | New Balances: S:100.00, D:100.00
+2025-12-09 04:47:24,691 | ERROR | TX_ID:70e464f1-e99b-4924-bb3a-007b9eb29609 | USER:102 | MSG:Giao dịch không hợp lệ/Tài khoản không tồn tại. 1 -> 1 | Amount: 10.0
+2025-12-09 04:47:24,691 | INFO | TX_ID:301db927-aed0-42ed-b4e0-5ccbbdb6d9fb | USER:102 | MSG:SUCCESS. 3 -> 4 | Amount: 20.0 | New Balances: S:80.00, D:120.00
+2025-12-09 04:47:24,692 | INFO | TX_ID:522579ba-0076-4515-a9a3-587b09c43a3e | USER:101 | MSG:SUCCESS. 5 -> 6 | Amount: 5.0 | New Balances: S:95.00, D:105.00
+2025-12-09 04:47:24,693 | WARNING | TX_ID:cf76a652-c462-40c7-8af3-f5787913c854 | USER:101 | MSG:Insufficient Funds. 5 (95.00) -> 6 | Amount: 100.0
+2025-12-09 04:47:24,693 | INFO | TX_ID:654d28e9-b6d4-460e-8902-4763b98d3a5f | USER:103 | MSG:SUCCESS. 4 -> 5 | Amount: 20.0 | New Balances: S:100.00, D:115.00

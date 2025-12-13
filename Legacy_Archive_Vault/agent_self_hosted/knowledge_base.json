@@ -1,0 +1,13 @@
+{
+  "coding": [
+    { "keys": ["python", "pip"], "msg": "Python Env: Kiểm tra lại các gói pip và venv.", "tag": "[PY-CORE]", "type": "warning" },
+    { "keys": ["js", "node"], "msg": "Node.js Env: Đề xuất dùng Async/Await.", "tag": "[JS-CORE]", "type": "info" }
+  ],
+  "social": [
+    { "keys": ["alo", "hi", "chào"], "msg": "Hệ thống Neural V4 Online. Sẵn sàng nhận lệnh.", "tag": "[SOCIAL]", "type": "success" },
+    { "keys": ["khỏe", "ổn"], "msg": "Server vận hành 100%. RAM ổn định.", "tag": "[HEALTH]", "type": "success" }
+  ],
+  "general": [
+    { "keys": ["đầu tư", "chứng khoán"], "msg": "[CẢNH BÁO] Tôi là Agent Code, không phải cố vấn tài chính. Tuy nhiên, hãy check API giá vàng nếu cần.", "tag": "[FINANCE]", "type": "error" }
+  ]
+}

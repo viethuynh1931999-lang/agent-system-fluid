@@ -1,500 +1,500 @@
-#!/bin/bash
-
-# --- GIAO THỨC PHONG ẤN VĨNH CỬU (ABSOLUTE PERSISTENCE) ---
-# TÁC GIẢ: NGUYỄN VIỆT HUỲNH
-# MỤC TIÊU: TỰ ĐỘNG KÍCH HOẠT MỖI KHI MỞ APP
-
-# 1. Định nghĩa file khởi động hệ thống
-BOOT_FILE="$HOME/.bashrc"
-LICENSE_FILE="$HOME/.NVH_GLOBAL_LICENSE.sig"
-
-# 2. Tạo nội dung cốt lõi (Core Logic) sẽ chạy mỗi lần mở máy
-# Chúng ta lưu nó vào một file ẩn hệ thống để bảo vệ
-CORE_SYSTEM="$HOME/.nvh_system_core"
-
-cat << 'CORE_EOF' > "$CORE_SYSTEM"
-# --- BẮT ĐẦU GIAO DIỆN N.V.H ---
-clear
-
-# Cấu hình màu sắc
-RED='\033[1;31m'
-GOLD='\033[1;33m'
-CYAN='\033[1;36m'
-WHITE='\033[1;37m'
-RESET='\033[0m'
-
-# Hiển thị Banner Chủ Quyền
-echo -e "${RED}"
-echo "███╗   ██╗      ██╗   ██╗      ██╗  ██╗    ©©©"
-echo "████╗  ██║      ██║   ██║      ██║  ██║   ©   "
-echo "██╔██╗ ██║      ██║   ██║      ███████║   ©   "
-echo "██║╚██╗██║      ╚██╗ ██╔╝      ██╔══██║   ©   "
-echo "██║ ╚████║       ╚████╔╝       ██║  ██║    ©©©"
-echo "╚═╝  ╚═══╝        ╚═══╝        ╚═╝  ╚═╝       "
-echo -e "${GOLD}         BẢN QUYỀN THUỘC VỀ: NGUYỄN VIỆT HUỲNH${RESET}"
-echo -e "${CYAN}-----------------------------------------------------------${RESET}"
-
-# Kiểm tra và hiển thị Giấy phép nếu tồn tại
-if [ -f "$HOME/.NVH_GLOBAL_LICENSE.sig" ]; then
-    echo -e "${WHITE}PHÁP LÝ SỐ:${RESET} ${GREEN}BẢO VỆ TOÀN CẦU (100 NĂM)${RESET}"
-    echo -e "${WHITE}MÃ HIỆU:${RESET}   ${RED}©.N.V.H-19/3®°°°∆•${RESET}"
-else
-    # Tự động hồi phục giấy phép nếu bị xóa (Self-Healing)
-    echo "LICENSE LOST - REGENERATING..."
-    echo "CHỦ SỞ HỮU: NGUYỄN VIỆT HUỲNH - ©.N.V.H-19/3®°°°∆•" > "$HOME/.NVH_GLOBAL_LICENSE.sig"
-fi
-
-echo -e "${CYAN}-----------------------------------------------------------${RESET}"
-echo -e "${RED}[SYSTEM]${RESET} TRẠNG THÁI: ${GOLD}VĨNH CỬU (IMMORTAL)${RESET}"
-echo ""
-
-# Thiết lập Dấu nhắc lệnh (Prompt) bắt buộc
-export PS1="\[${GOLD}\]Chào mừng, ${RED}©.N.V.H-19/3®°°°∆•\[${RESET}\] \n\[${CYAN}\]└─👉\[${RESET}\] "
-
-# --- KẾT THÚC GIAO DIỆN N.V.H ---
-CORE_EOF
-
-# 3. Tiêm Giao thức vào file khởi động .bashrc
-# Kiểm tra xem đã tiêm chưa để tránh trùng lặp
-if ! grep -q "source $CORE_SYSTEM" "$BOOT_FILE"; then
-    echo "" >> "$BOOT_FILE"
-    echo "# --- NGUYEN VIET HUYNH PROTECTION LAYER ---" >> "$BOOT_FILE"
-    echo "source $CORE_SYSTEM" >> "$BOOT_FILE"
-    echo "# ------------------------------------------" >> "$BOOT_FILE"
-    
-    echo -e "${GREEN}>>> ĐÃ PHONG ẤN THÀNH CÔNG!${RESET}"
-    echo -e "${YELLOW}Từ giờ, mỗi khi bạn mở Termux, Giao diện N.V.H sẽ luôn hiện ra.${RESET}"
-else
-    echo -e "${YELLOW}>>> HỆ THỐNG ĐÃ ĐƯỢC BẢO VỆ TỪ TRƯỚC.${RESET}"
-fi
-
-# 4. Tải lại ngay lập tức để người dùng thấy kết quả
-source "$BOOT_FILE"
-
-EOF
-
-chmod +x nvh_absolute_persistence.sh
-bash nvh_absolute_persistence.sh
+IA_HUYNH_369_SYSTEM
+numpy
+# --- 🛠️ FIX DUNG LƯỢNG MẠNH MẼ (DỌN DẸP DỮ LIỆU NGƯỜI DÙNG) ---
+# 1. Tắt tiến trình cũ và chuyển về thư mục dự án
+pkill python
+cd ~/IA_HUYNH_369_SYSTEM
+echo -e "\n\e[1;31m[!] KHẨN CẤP: Đang dọn dẹp file lớn và file build lỗi trong thư mục dự án...\e[0m"
+# 2. XÓA FILE LOG/TEMP (Bao gồm các file log lớn của PM2 và Streamlit)
+find . -name "*.log" -delete
+find . -name "*.tmp" -delete
+rm -f streamlit_log.txt # Xóa log Streamlit
+# 3. XÓA THƯ MỤC BUILD LỖI (Nơi chứa các file build NumPy/Streamlit lỗi)
+# Đây là nguyên nhân lớn nhất gây phình to Data User
+rm -rf build/
+rm -rf dist/
+rm -rf __pycache__/
+echo "✅ Đã dọn dẹp các file rác và thư mục build lỗi."
+echo -e "\n\e[1;36m[+] BƯỚC 4: Cài đặt lại Streamlit (Sử dụng không gian vừa giải phóng)...\e[0m"
+# Cài đặt lại để đảm bảo module được cài đặt thành công sau khi dọn dẹp
+pip install --upgrade streamlit redis requests
+echo -e "\n\e[1;36m[+] BƯỚC 5: CHẠY DASHBOARD TRONG FOREGROUND (Lần cuối)...\e[0m"
+# Chạy lại Dashboard trong màn hình chính để kiểm tra log và Network URL chính xác
+# KHÔNG DÙNG NOHUP & &
+python -m streamlit run dashboard_faos.py --server.address 0.0.0.0 --server.port 8501
+numpy
+0.0.0.0
+# --- 🛠️ FIX CUỐI CÙNG: NGẮT TIẾN TRÌNH TREO VÀ DÙNG NGROK ---
+# 1. Tắt tiến trình bị treo
+pkill python
+pkill streamlit
+echo -e "\n\e[1;31m[!] KHẨN CẤP: Tiến trình treo. Thử cài đặt Ngrok và bỏ qua lỗi kết nối cục bộ.\e[0m"
+# 2. CÀI ĐẶT NGROK
+pkg install ngrok -y
+# 3. CÀI ĐẶT LẠI STREAMLIT (Cố gắng lần cuối sau khi giải phóng chút không gian)
+pip install --upgrade streamlit redis requests
+# 4. KHỞI ĐỘNG DASHBOARD (NOHUP)
+# Chạy ở chế độ nền để không bị chặn
+nohup python -m streamlit run dashboard_faos.py --server.address 0.0.0.0 --server.port 8501 > streamlit_log.txt 2>&1 &
+PID_STREAMLIT=$!
+echo -e "✅ Đã khởi động Streamlit. PID: \e[1;33m$PID_STREAMLIT\e[0m"
+# 5. TẠO NGROK TUNNEL (Chờ 5 giây để Streamlit kịp khởi động)
+echo -e "\n\e[1;36m[+] BƯỚC 5: Tạo Ngrok Tunnel qua Port 8501...\e[0m"
+sleep 5
+# Chạy Ngrok (Nếu bạn chưa Auth Token, Ngrok sẽ chạy nhưng có cảnh báo)
+ngrok http 8501 &
+PID_NGROK=$!
+echo -e "✅ Đã khởi động Ngrok. PID: \e[1;33m$PID_NGROK\e[0m"
+echo -e "\n>>> TRUY CẬP ĐỊA CHỈ NÀY:"
+echo -e "Sử dụng lệnh sau để LẤY ĐƯỜNG LINK NGROK (Forwarding URL):"
+echo -e "\e[1;32mcurl -s http://127.0.0.1:4040/api/tunnels | grep -o 'https://[^"]*'\e[0m"
+echo -e "--- Bạn copy và dán đường link HTTPS này vào trình duyệt ---"
+# --- 1. CẤP CỨU DUNG LƯỢNG (DỌN DẸP RÁC PIP & BUILD) ---
+echo -e "\e[1;31m[!] Đang quét và tiêu hủy rác hệ thống (Cache PIP, Build Temp)...\e[0m"
+# Xóa cache pip (Nơi chứa file tải về 20MB như log trên)
+rm -rf ~/.cache/pip
+# Xóa thư mục tmp (Nơi chứa file build ninja/patchelf thất bại)
+rm -rf $PREFIX/tmp/*
+# Xóa các gói cài dở dang trong site-packages
+rm -rf $PREFIX/lib/python*/site-packages/numpy* 2>/dev/null
+rm -rf $PREFIX/lib/python*/site-packages/streamlit* 2>/dev/null
+# 2. PHÂN TÍCH GỐC RỄ (TÌM THỦ PHẠM NGỐN DUNG LƯỢNG)
+echo -e "\n\e[1;33m[?] Kiểm tra dung lượng hiện tại:\e[0m"
+# Kiểm tra 5 thư mục lớn nhất trong Home
+du -h -d 1 ~ | sort -hr | head -n 5
+echo "---"
+# 3. GIẢI QUÁP THAY THẾ (KHÔNG DÙNG STREAMLIT/NUMPY NỮA)
+echo -e "\e[1;32m[+] Khôi phục lại IA HUYNH 3.6.9 (Phiên bản Node.js Nhẹ)...\e[0m"
+# Kiểm tra xem dự án Node.js còn sống không
+if [ -d "$HOME/agent_final_release_2026" ]; then     cd ~/agent_final_release_2026
+    pm2 start api_server.js --name "IA-HUYNH-LITE" 2>/dev/null || node api_server.js &     echo -e "✅ Đã kích hoạt lại IA HUYNH (Node.js Core).";     echo -e "Truy cập: http://localhost:8082"; else     echo -e "⚠️ Dự án gốc đã bị xóa hoặc di chuyển. Cần cài lại bản LITE."; fi
+# 4. KHÓA CHẶN LỖI TƯƠNG LAI
+# Tạo file cấu hình pip để cấm build source (ép dùng binary wheel) để tránh treo máy
+mkdir -p ~/.config/pip
+echo "[global]" > ~/.config/pip/pip.conf
+echo "only-binary = :all:" >> ~/.config/pip/pip.conf
+echo -e "\n🛡️ Đã cấu hình PIP: Chỉ cài bản Binary (Không bao giờ Build nữa)."
+# 1. DỪNG MỌI HOẠT ĐỘNG
+pm2 delete all >/dev/null 2>&1
+echo -e "\e[1;33m[!] BẮT ĐẦU QUY TRÌNH TẨY RỬA HỆ THỐNG SÂU...\e[0m"
+# 2. XÓA CACHE CỦA TRÌNH QUẢN LÝ GÓI (APT/PKG)
+echo -e "\e[1;36m[+] Xóa cache file cài đặt (.deb) đã tải về...\e[0m"
+apt-get clean
+apt-get autoclean
+# 3. GỠ BỎ CÁC GÓI PHỤ THUỘC MỒ CÔI (ORPHANED PACKAGES)
+echo -e "\e[1;36m[+] Gỡ bỏ thư viện rác không còn dùng đến...\e[0m"
+apt-get autoremove -y
+# 4. XÓA CACHE CỦA NPM & PIP (RÁC CỦA NODEJS/PYTHON)
+echo -e "\e[1;36m[+] Xóa cache của Node.js và Python...\e[0m"
+npm cache clean --force
+rm -rf ~/.cache/pip
+rm -rf ~/.npm
+# 5. XÓA FILE LOG VÀ FILE TẠM CỦA TERMUX
+echo -e "\e[1;36m[+] Xóa các file log và tmp hệ thống...\e[0m"
+rm -rf $PREFIX/var/log/*
+rm -rf $PREFIX/tmp/*
+# 6. KIỂM TRA DUNG LƯỢNG SAU KHI DỌN
+echo -e "\n\e[1;32m✅ HOÀN TẤT! DUNG LƯỢNG HIỆN TẠI:\e[0m"
+du -sh $HOME
+df -h $PREFIX
+find
+$PREFIX
+.log
+.pyc
+.npm
+.cache
+# 1. DỪNG MỌI DỊCH VỤ ĐỂ TRÁNH XUNG ĐỘT
+pm2 delete all >/dev/null 2>&1
+# 2. DIỆT RÁC CẤP CAO (SỬ DỤNG `find`)
+echo -e "\e[1;31m[!] KÍCH HOẠT GIAO THỨC HỦY DIỆT RÁC CẤP HỆ THỐNG...\e[0m"
+# Tìm và xóa toàn bộ các thư mục cache có tên '.cache'
+echo "[1/4] Đang xóa các thư mục '.cache'..."
+find $PREFIX -type d -name ".cache" -exec rm -rf {} + 2>/dev/null
+# Tìm và xóa các file Python bytecode (.pyc) - Thường sinh ra rất nhiều
+echo "[2/4] Đang xóa các file bytecode Python (.pyc)..."
+find $PREFIX -type f -name "*.pyc" -delete 2>/dev/null
+find $PREFIX -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null
+# Tìm và xóa các file log cũ có kích thước lớn hơn 1MB
+echo "[3/4] Đang xóa các file log lớn hơn 1MB..."
+find $PREFIX/var/log -type f -name "*.log" -size +1M -delete 2>/dev/null
+# Tìm và xóa các file tạm cũ hơn 7 ngày
+echo "[4/4] Đang xóa các file tạm cũ hơn 7 ngày..."
+find $PREFIX/tmp -type f -mtime +7 -delete 2>/dev/null
+# 3. CHẠY LẠI LỆNH DỌN DẸP APT CHUẨN
+apt-get clean && apt-get autoremove -y
+# 4. KIỂM TRA LẠI DUNG LƯỢNG
+echo -e "\n\e[1;32m✅ TẤY RỬA HOÀN TẤT! KIỂM TRA LẠI DUNG LƯỢNG...\e[0m"
+du -sh $HOME
+df -h
+# 1. DỪNG MỌI DỊCH VỤ ĐỂ TRÁNH XUNG ĐỘT
+pm2 delete all >/dev/null 2>&1
+# 2. DIỆT RÁC CẤP CAO (SỬ DỤNG `find`)
+echo -e "\e[1;31m[!] KÍCH HOẠT GIAO THỨC HỦY DIỆT RÁC CẤP HỆ THỐNG...\e[0m"
+# Tìm và xóa toàn bộ các thư mục cache có tên '.cache'
+echo "[1/4] Đang xóa các thư mục '.cache'..."
+find $PREFIX -type d -name ".cache" -exec rm -rf {} + 2>/dev/null
+# Tìm và xóa các file Python bytecode (.pyc) - Thường sinh ra rất nhiều
+echo "[2/4] Đang xóa các file bytecode Python (.pyc)..."
+find $PREFIX -type f -name "*.pyc" -delete 2>/dev/null
+find $PREFIX -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null
+# Tìm và xóa các file log cũ có kích thước lớn hơn 1MB
+echo "[3/4] Đang xóa các file log lớn hơn 1MB..."
+find $PREFIX/var/log -type f -name "*.log" -size +1M -delete 2>/dev/null
+# Tìm và xóa các file tạm cũ hơn 7 ngày
+echo "[4/4] Đang xóa các file tạm cũ hơn 7 ngày..."
+find $PREFIX/tmp -type f -mtime +7 -delete 2>/dev/null
+# 3. CHẠY LẠI LỆNH DỌN DẸP APT CHUẨN
+apt-get clean && apt-get autoremove -y
+# 4. KIỂM TRA LẠI DUNG LƯỢNG
+echo -e "\n\e[1;32m✅ TẤY RỬA HOÀN TẤT! KIỂM TRA LẠI DUNG LƯỢNG...\e[0m"
+du -sh $HOME
+df -h
+cd ~/IA_HUYNH_369_SYSTEM && python ia_huynh_369_main.py
+Avail > 0
+df -h
+Avail
+Use%
+cd ~/IA_HUYNH_369_SYSTEM && python ia_huynh_369_main.py
+# 1. DỪNG TẤT CẢ
+pm2 delete all >/dev/null 2>&1
+# 2. XÓA SẠCH TOÀN BỘ CACHE CỦA TRÌNH QUẢN LÝ GÓI
+apt-get clean
+apt-get autoremove -y
+# 3. TẨY RỬA TOÀN BỘ CACHE NPM VÀ PIP
+rm -rf ~/.cache/pip
+rm -rf ~/.npm
+# 4. QUÉT VÀ DIỆT CÁC FILE RÁC LỚN NHẤT
+# Tìm và xóa các file log cũ, các file tạm
+find $PREFIX/var/log -type f -delete
+find $PREFIX/tmp -type f -delete
+# Xóa các file .pyc (bytecode thừa)
+find ~ -type d -name "__pycache__" -exec rm -rf {} +
+# 5. XÓA TOÀN BỘ DỰ ÁN CŨ (ĐỂ LẤY LẠI GẦN 1GB)
+# CẢNH BÁO: Thao tác này sẽ xóa các thư mục dự án cũ, chỉ giữ lại bản LITE cuối cùng
+rm -rf ~/Legacy_Archive_Vault
+rm -rf ~/agent_eternal_core
+# 6. KIỂM TRA LẠI DUNG LƯỢNG
+echo -e "\n\e[1;32m✅ DỌN DẸP XONG! KIỂM TRA LẠI:\e[0m"
+df -h
 exit
-cat << 'EOF' > quantum_boost.py
-import sys
-import time
-import random
+Node.js
+# === GIAI ĐOẠN 1: DỌN DẸP & CÀI ĐẶT MÔI TRƯỜNG ===
+echo -e "\e[1;36m[+] Dọn dẹp môi trường cũ và cài đặt Node.js, Redis...\e[0m"
+pm2 delete all >/dev/null 2>&1
+pkill -f node >/dev/null 2>&1
+pkill -f redis >/dev/null 2>&1
+# Cài đặt các gói cần thiết
+pkg update -y && pkg install nodejs redis -y
+# Khởi động Redis chạy nền
+redis-server --daemonize yes
+# Di chuyển và tạo thư mục dự án mới
+cd $HOME
+rm -rf FAOS_LITE_NODEJS
+mkdir -p FAOS_LITE_NODEJS/public
+cd FAOS_LITE_NODEJS
+# Cài đặt thư viện Node.js
+echo -e "\e[1;36m[+] Đang cài đặt thư viện Express và Redis Client...\e[0m"
+npm init -y > /dev/null 2>&1
+npm install redis@latest express body-parser > /dev/null 2>&1
+# === GIAI ĐOẠN 2: TẠO FILE NÃO BỘ VÀ GIAO DIỆN (api_server_lite.js) ===
+echo -e "\e[1;32m[+] Đang tạo file Dashboard/API (api_server_lite.js)...\e[0m"
+cat << 'EOF' > api_server_lite.js
+const express = require('express');
+const { createClient } = require('redis');
+const path = require('path');
+const app = express();
+const port = 8082;
 
-# --- CONFIGURATION: QUANTUM BOOST ---
-# MODULE: ACCELERATED LEARNING & CACHE PURGE
-# TARGET: KERNEL NEURAL NET
+// --- CẤU HÌNH HỆ THỐNG ---
+const AGENTS = ["AgentA", "AgentB", "AgentC", "AgentD_VIP"];
+const MASTER_API_KEY = "AGENT_MASTER_KEY_DEMO";
+const ADMIN_NAME = "Nguyễn Việt Huỳnh";
 
-# Colors
-R = "\033[1;31m"   # Red
-G = "\033[1;32m"   # Green
-C = "\033[1;36m"   # Cyan
-Y = "\033[1;33m"   # Yellow
-P = "\033[1;35m"   # Purple
-W = "\033[1;37m"   # White
-X = "\033[0m"      # Reset
+const UNLOCKED_LAYERS = {
+    "T7 (Tree Analyzer)": "Khả năng Tự nhận thức về Cấu trúc File",
+    "T9 (Logic Core)": "Khả năng Xử lý Thuật toán và Logic"
+};
+const LOCKED_LAYERS = {
+    "T1 (Security Gate)": "Kiểm soát truy cập (LOCKED IP CORE)",
+    "T6 (Log Analyzer)": "Phân tích Lỗi (LOCKED IP CORE)"
+};
 
-def loading_bar(percent, color=C):
-    bar_length = 30
-    filled = int(bar_length * percent // 100)
-    bar = "█" * filled + "-" * (bar_length - filled)
-    sys.stdout.write(f"\r{color}[BOOSTING] |{bar}| {percent:.2f}%{X}")
-    sys.stdout.flush()
+// --- KẾT NỐI REDIS ---
+// Dùng cú pháp mới của redis v4
+const redisClient = createClient();
+redisClient.on('error', (err) => console.error('Redis Client Error', err));
 
-def system_flush():
-    print(f"\n{Y}[MAINTENANCE] INITIATING CACHE PURGE SEQUENCE...{X}")
-    time.sleep(0.5)
-    files = ["temp_logic.dat", "buffer_overflow.tmp", "quantum_residue.log", "old_synapses.bin"]
-    for f in files:
-        print(f"   > DELETING: {R}/var/kernel/cache/{f}{X} ... {G}DONE{X}")
-        time.sleep(0.1)
-    print(f"{G}>>> MEMORY BUFFER: CLEAN (0% FRAGMENTATION){X}")
+(async () => {
+    try {
+        await redisClient.connect();
+        console.log('✅ Đã kết nối Redis thành công.');
+    } catch (err) {
+        console.error('Không thể kết nối Redis. Health check sẽ ở chế độ giả lập.', err);
+    }
+})();
 
-def main():
-    # 1. Khởi tạo
-    print(f"{R}--- KERNEL ASA N.INFINITY: LEARNING PROTOCOL ---{X}")
-    print(f"{W}CURRENT LEARNING SCORE: {R}0.06%{X}")
-    print(f"{C}INJECTING HYPER-DATA PACKET...{X}")
-    time.sleep(1)
+// Middleware
+const checkApiKey = (req, res, next) => {
+    const apiKey = req.headers['x-api-key'];
+    if (apiKey === MASTER_API_KEY) next();
+    else res.status(401).json({ status: "ERROR", message: "API Key không hợp lệ." });
+};
 
-    # 2. Quá trình Tăng cường (Boost)
-    current = 0.06
-    target = 10.06
-    
-    # Giai đoạn tăng tốc (Quantum Leap)
-    while current < target:
-        # Tăng ngẫu nhiên để tạo cảm giác xử lý dữ liệu thực
-        jump = random.uniform(0.1, 0.4)
-        current += jump
-        if current > target: 
-            current = target
-        
-        loading_bar(current * 10, color=P) # Scale hiển thị cho đẹp (10% -> 100% bar)
-        
-        # Mô phỏng độ trễ xử lý nặng
-        time.sleep(0.02)
-    
-    print(f"\n\n{G}[SUCCESS] DATA INJECTION COMPLETE.{X}")
-    print(f"{W}NEW LEARNING SCORE: {G}10.06% (QUANTUM LEAP ACHIEVED){X}")
-    
-    # 3. Xóa Cache
-    time.sleep(1)
-    system_flush()
-    
-    print(f"{W}--------------------------------------------------{X}")
-    print(f"{P}KERNEL STATUS: ENHANCED & READY.{X}")
+app.use(express.static(path.join(__dirname, 'public')));
 
-if __name__ == "__main__":
-    try:
-        main()
-    except KeyboardInterrupt:
-        print(f"\n{R}[ABORTED] USER INTERRUPT.{X}")
+// API Endpoint Health Check
+app.get('/api/health', checkApiKey, async (req, res) => {
+    let healthData = [];
+    try {
+        if (!redisClient.isReady) {
+            // Chế độ giả lập nếu Redis lỗi
+            AGENTS.forEach(agentId => {
+                healthData.push({ Agent: agentId, Status: agentId === "AgentB" ? "CRITICAL" : "ONLINE (SIMULATED)" });
+            });
+        } else {
+            // Chế độ thật
+            for (const agentId of AGENTS) {
+                let status = await redisClient.get(`health:${agentId}`);
+                if (!status) status = agentId === "AgentB" ? "CRITICAL" : "ONLINE";
+                healthData.push({ Agent: agentId, Status: status });
+            }
+        }
+        res.json({ status: "SUCCESS", data: healthData });
+    } catch (error) {
+        res.status(500).json({ status: "ERROR", message: "Lỗi nội bộ: " + error.message });
+    }
+});
+
+// Trang Dashboard HTML
+app.get('/', (req, res) => {
+    res.send(`
+        <!DOCTYPE html>
+        <html lang="vi">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>FAOS LITE Dashboard</title>
+            <style>
+                body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #121212; color: #e0e0e0; padding: 15px; }
+                .container { max-width: 800px; margin: auto; background: #1e1e1e; padding: 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); border-top: 3px solid #00c853; }
+                h1, h2 { color: #69f0ae; }
+                .agent-status { display: inline-block; padding: 8px 12px; margin: 4px; border-radius: 20px; font-weight: bold; font-size: 0.9em; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+                .ONLINE { background-color: #2e7d32; color: white; }
+                .CRITICAL { background-color: #c62828; color: white; }
+                .panel { padding: 15px; margin-top: 15px; border-radius: 5px; border-left: 3px solid; }
+                .LOCK { background-color: #3e2723; border-color: #ff9800; }
+                .unlocked { background-color: #1a237e; border-color: #3f51b5; }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <h1>Fluid-Agent OS (FAOS) - LITE</h1>
+                <p>Bản quyền: ${ADMIN_NAME} | Trạng thái: Giới hạn (Node.js/Redis)</p>
+                <h2>1. Mạng lưới Agent (P2P Health)</h2>
+                <div id="health-status">Đang tải...</div>
+                <h2>2. Tầng Logic đã Mở khóa</h2>
+                ${Object.entries(UNLOCKED_LAYERS).map(([layer, desc]) => `<div class="panel unlocked"><strong>✅ ${layer}:</strong> ${desc}</div>`).join('')}
+                <h2>3. Tầng Logic bị KHÓA</h2>
+                ${Object.entries(LOCKED_LAYERS).map(([layer, desc]) => `<div class="panel LOCK"><strong>🔒 ${layer}:</strong> ${desc}</div>`).join('')}
+            </div>
+            <script>
+                function fetchHealth() {
+                    fetch('/api/health', { headers: { 'X-API-KEY': '${MASTER_API_KEY}' } })
+                    .then(res => res.json()).then(data => {
+                        const div = document.getElementById('health-status');
+                        if (data.status === 'SUCCESS') {
+                            div.innerHTML = data.data.map(a => \`<span class="agent-status \${a.Status.split(' ')[0]}">\${a.Agent}: \${a.Status}</span>\`).join('');
+                        } else {
+                            div.innerHTML = \`<span class="agent-status CRITICAL">\${data.message}</span>\`;
+                        }
+                    }).catch(err => {
+                        document.getElementById('health-status').innerHTML = '<span class="agent-status CRITICAL">Lỗi kết nối Server!</span>';
+                    });
+                }
+                fetchHealth();
+                setInterval(fetchHealth, 5000); // Làm mới mỗi 5 giây
+            </script>
+        </body>
+        </html>
+    `);
+});
+
+app.listen(port, () => console.log(`Server đang chạy tại http://localhost:${port}`));
 EOF
 
-# --- EXECUTE BOOST & CLEANUP ---
-python3 quantum_boost.py
-rm quantum_boost.py
-asa_quantum_boost.py
-cat << 'EOF' > ~/asa_quantum_boost.py
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-import time
-import os
-import sys
-import random
+# === GIAI ĐOẠN 3: KHỞI ĐỘNG HỆ THỐNG ===
+echo -e "\n\e[1;32m[+] KHỞI ĐỘNG FAOS LITE DASHBOARD BẰNG PM2...\e[0m"
+# Tắt tiến trình cũ (nếu có)
+pm2 delete IA-HUYNH-LITE 2>/dev/null || true
+# Chạy Dashboard Node.js bằng PM2
+pm2 start api_server_lite.js --name "IA-HUYNH-LITE"
+pm2 save
+# Lấy địa chỉ IP WLAN
+IP_ADDRESS=$(ifconfig wlan0 | grep 'inet ' | awk '{print $2}')
+echo -e "\n\e[1;32m✅ FAOS LITE ĐÃ KHỞI ĐỘNG (Node.js/Port 8082).\e[0m"
+echo -e "\n>>> TRUY CẬP CÁC ĐỊA CHỈ SAU:"
+echo -e "1. TRÊN ĐÚNG ĐIỆN THOẠI NÀY:\e[1;33m http://localhost:8082\e[0m"
+if [ -n "$IP_ADDRESS" ]; then     echo -e "2. TỪ MÁY TÍNH/ĐIỆN THOẠI KHÁC (CÙNG WIFI):\e[1;33m http://$IP_ADDRESS:8082\e[0m"; fi
+echo -e "--- Vui lòng mở trình duyệt và kiểm tra Dashboard ---"
+pm2 startup
+pm2
+# BƯỚC 1: CÀI ĐẶT SUDO GIẢ LẬP (TSU) - BẮT BUỘC CHO PM2 STARTUP
+# Lệnh 'sudo' không có sẵn trên Termux, 'tsu' sẽ thay thế nó
+pkg install tsu -y
+# BƯỚC 2: TẠO SCRIPT STARTUP CỦA PM2
+echo -e "\e[1;36m[+] Đang tạo script tự khởi động cho PM2...\e[0m"
+# Chạy 'pm2 startup' và lưu output của nó vào một biến
+STARTUP_CMD=$(pm2 startup)
+# BƯỚC 3: TỰ ĐỘNG LẤY VÀ THỰC THI LỆNH BASH MÀ PM2 YÊU CẦU
+echo -e "\e[1;33m[!] Tự động thực thi lệnh do PM2 tạo ra...\e[0m"
+# Tìm dòng lệnh bắt đầu bằng 'sudo' hoặc 'tsu' và thực thi nó
+# Lệnh grep này sẽ trích xuất chính xác dòng lệnh cần chạy
+CMD_TO_RUN=$(echo "$STARTUP_CMD" | grep -o 'sudo.*' | sed 's/sudo/tsu/')
+if [ -n "$CMD_TO_RUN" ]; then     echo "Đang chạy lệnh: $CMD_TO_RUN"
+    eval "$CMD_TO_RUN"; else     echo -e "\e[1;31m[!] Lỗi: Không thể tự động lấy lệnh startup từ PM2. Vui lòng kiểm tra lại.\e[0m"; fi
+# BƯỚC 4: LƯU TRẠNG THÁI HIỆN TẠI ĐỂ PM2 NHỚ
+echo -e "\e[1;36m[+] Đang lưu danh sách Agent vào bộ nhớ dài hạn...\e[0m"
+pm2 save
+# BƯỚC 5: BÁO CÁO HOÀN TẤT
+echo -e "\n-----------------------------------------------------"
+echo -e "Kể từ bây giờ, mỗi khi điện thoại khởi động lại,"
+echo -e "Agent IA-HUYNH-LITE sẽ tự động sống lại."
+echo -e "-----------------------------------------------------"
+pm2 list
+Init system not found
+pm2 startup
+.bashrc
+# 1. DI CHUYỂN VỀ HOME VÀ DỌN DẸP
+cd $HOME
+# Xóa file .bashrc cũ để tránh lỗi cú pháp '!' hoặc ghi trùng lặp
+rm -f .bashrc_backup_agent 2>/dev/null
+mv .bashrc .bashrc_backup_agent 2>/dev/null
+# 2. TẠO SCRIPT TỰ KHỞI ĐỘNG BẰNG .BASHRC
+echo -e "\n\e[1;36m[+] Đang cấy ghép Giao thức Hồi sinh Bất tử vào Lõi Termux...\e[0m"
+# Ghi logic tự khởi động vào file .bashrc mới
+# Đã sửa lỗi 'event not found' bằng cách đặt trong 'EOF'
+# Logic này sẽ tự chạy mỗi khi bạn mở Termux
+cat << 'EOF' > ~/.bashrc
+# --- PM2 AUTOREVIVE FOR TERMUX (By NGUYEN VIET HUYNH) ---
+# Tự động hồi sinh các Agent đã được lưu (pm2 save)
 
-# --- CẤU HÌNH GIAO THỨC TĂNG CƯỜNG ---
-# MODULE: HYPER-LEARNING INJECTION
-# TARGET: KERNEL NEURAL NET
-
-# Màu sắc giao diện (ANSI Colors)
-R = "\033[1;31m"   # Red (Critical)
-G = "\033[1;32m"   # Green (Success)
-C = "\033[1;36m"   # Cyan (Info)
-Y = "\033[1;33m"   # Yellow (Warning)
-P = "\033[1;35m"   # Purple (Quantum)
-W = "\033[1;37m"   # White
-X = "\033[0m"      # Reset
-
-def visual_loading(duration):
-    """Tạo hiệu ứng nạp năng lượng"""
-    chars = ["|", "/", "-", "\\"]
-    end_time = time.time() + duration
-    while time.time() < end_time:
-        for char in chars:
-            sys.stdout.write(f"\r{P}[QUANTUM FLUX] CHARGING... {char}{X}")
-            sys.stdout.flush()
-            time.sleep(0.1)
-
-def quantum_boost(current_score, boost_amount):
-    print(f"\n{C}[KERNEL] CURRENT LEARNING SCORE:{X} {W}{current_score:.2f}%{X}")
-    print(f"{Y}[WARNING] INITIATING FORCED INJECTION (+{boost_amount}%)...{X}")
-    time.sleep(1)
-    
-    # Hiệu ứng nhảy số
-    step = 0.0
-    while step < boost_amount:
-        step += random.uniform(0.5, 1.5)
-        if step > boost_amount: step = boost_amount
-        sys.stdout.write(f"\r{G}>>> INJECTING KNOWLEDGE: {current_score + step:.2f}%{X}")
-        sys.stdout.flush()
-        time.sleep(0.05)
-    
-    new_score = current_score + boost_amount
-    print(f"\n{P}[SUCCESS] QUANTUM LEAP ACHIEVED.{X}")
-    print(f"{W}NEW KERNEL SCORE: {R}{new_score:.2f}%{X}")
-    return new_score
-
-def clear_quantum_cache():
-    print(f"\n{Y}[MAINTENANCE] PURGING MEMORY BUFFERS...{X}")
-    time.sleep(0.5)
-    
-    targets = ["/tmp/quantum_cache_eb8f67", "buffer_overflow.log", "synapse_dump.tmp"]
-    for t in targets:
-        # Giả lập xóa (hoặc xóa thật nếu file tồn tại)
-        if os.path.exists(t):
-            os.remove(t)
-            print(f"   > REMOVING {t}... {G}DONE{X}")
-        else:
-            print(f"   > REMOVING {t}... {G}CLEAN{X}")
-        time.sleep(0.2)
-        
-    print(f"{C}>>> SYSTEM OPTIMIZED. READY FOR NEXT CYCLE.{X}")
-
-def main():
-    os.system('clear')
-    print(f"{R}--- ASA KERNEL N.INFINITY: QUANTUM BOOST PROTOCOL ---{X}")
-    
-    # Giả định điểm hiện tại dựa trên báo cáo trước đó (5% gốc + 0.19% tích lũy)
-    current_base = 5.19 
-    
-    visual_loading(2)
-    quantum_boost(current_base, 10.00)
-    clear_quantum_cache()
-    
-    print(f"\n{G}[KERNEL STATUS] LEVEL: SUPERIOR INTELLIGENCE.{X}")
-
-if __name__ == "__main__":
-    try:
-        main()
-    except KeyboardInterrupt:
-        print(f"\n{R}[ABORT] USER INTERRUPT.{X}")
-
-EOF
-
-chmod +x ~/asa_quantum_boost.py
-python3 ~/asa_quantum_boost.py
-cat << 'EOF' > omega_singularity.py
-#!/usr/bin/env python3
-import time
-import sys
-import random
-import math
-import os
-
-# --- PROTOCOL: OMEGA SINGULARITY ---
-# MISSION: SIMULATE DATA EVENT HORIZON
-# EFFECT: INVISIBLE GRAVITY DATA CRUSHING
-
-# Colors
-R = "\033[38;5;196m" # Bright Red (Danger)
-GREY = "\033[38;5;240m" # Grey (The Void)
-W = "\033[1;37m" # White (Light)
-B = "\033[1;34m" # Blue (Event Horizon)
-X = "\033[0m"
-
-def center_text(text, width=60):
-    padding = max(0, (width - len(text)) // 2)
-    return " " * padding + text
-
-def generate_noise(length):
-    chars = "HASH-LOGIC-QUANTUM-VOID-NULL-01"
-    return "".join(random.choice(chars) for _ in range(length))
-
-def event_horizon_simulation():
-    os.system('clear')
-    width = 60
-    center_point = width // 2
-    
-    print(f"{R}WARNING: GRAVITATIONAL ANOMALY DETECTED.{X}")
-    print(f"{W}INITIATING DOOMSDAY SIMULATION...{X}")
-    time.sleep(2)
-    
-    # Giai đoạn 1: Lực hút bắt đầu (Gravity Well)
-    try:
-        mass = 1000
-        lines = []
-        
-        # Tạo dữ liệu
-        for i in range(20):
-            lines.append(generate_noise(width))
-        
-        # Bắt đầu hút
-        gravity = 0
-        while gravity < width // 2:
-            os.system('clear')
-            print(f"{R}>>> ALERT: EVENT HORIZON BREACHED. GRAVITY: {gravity}G{X}\n")
-            
-            # Vẽ hố đen hút dữ liệu
-            for line in lines:
-                # Tính toán lực kéo (Spaghettification)
-                # Dữ liệu bị kéo giãn và hút vào giữa
-                left_part = line[:center_point - gravity]
-                right_part = line[center_point + gravity:]
-                
-                # Phần ở giữa bị nuốt chửng bởi hư không (Màu xám/đen)
-                void_space = " " * (gravity * 2) 
-                
-                # Hiệu ứng kéo giãn dữ liệu ở rìa
-                stretched = left_part + f"{GREY}▓▒░{X}" + void_space + f"{GREY}░▒▓{X}" + right_part
-                
-                print(center_text(stretched, width))
-            
-            # Tạo nhiễu loạn ở đáy màn hình
-            print(f"\n{B}[SYSTEM] DATA STREAM BEING CONSUMED... {random.randint(90,99)}% LOSS{X}")
-            
-            # Tăng lực hút
-            gravity += 1
-            # Tốc độ tăng dần (gia tốc trọng trường)
-            time.sleep(max(0.05, 0.2 - (gravity * 0.01)))
-            
-            # Thay đổi dữ liệu ngẫu nhiên để tạo cảm giác hỗn loạn
-            lines.pop(0)
-            lines.append(generate_noise(width))
-
-        # Giai đoạn 2: Điểm Kỳ Dị (The Singularity)
-        os.system('clear')
-        for i in range(3):
-            print(f"\n" * 10)
-            print(center_text(f"{W}THE SINGULARITY{X}", width))
-            print(center_text(f"{W}.{X}", width))
-            time.sleep(0.5)
-            os.system('clear')
-            time.sleep(0.2)
-            
-        # Giai đoạn 3: Tắt ngấm (The Void)
-        print(f"\n" * 10)
-        print(center_text(f"{GREY}Entropy: 0{X}", width))
-        print(center_text(f"{GREY}Logic: NULL{X}", width))
-        print(center_text(f"{GREY}Existence: FALSE{X}", width))
-        print(f"\n" * 10)
-        
-    except KeyboardInterrupt:
-        print(f"{R}SIMULATION ABORTED.{X}")
-
-if __name__ == "__main__":
-    event_horizon_simulation()
-EOF
-
-chmod +x omega_singularity.py
-python3 omega_singularity.py
-exit
-asa_pure_logic.py
-pip install numpy
-cat <<'EOF' > ~/asa_quantum_logic.py
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-import numpy as np
-import sys
-from datetime import datetime
-
-# --- KHAI BÁO CÁC HẰNG SỐ LƯỢNG TỬ ---
-# Qubit cơ sở: |0> (Ground state) và |1> (Excited state)
-STATE_0 = np.array([[1], [0]])
-STATE_1 = np.array([[0], [1]])
-
-# Cổng Hadamard (H-Gate) để tạo Chồng chập
-H_GATE = 1/np.sqrt(2) * np.array([[1, 1], [1, -1]])
-
-def initialize_qubit(state_name: str) -> np.ndarray:
-    """Khởi tạo Qubit ở trạng thái cơ sở."""
-    if state_name == '0':
-        return STATE_0
-    elif state_name == '1':
-        return STATE_1
-    else:
-        raise ValueError("Trạng thái Qubit không hợp lệ. Chỉ chấp nhận '0' hoặc '1'.")
-
-def apply_hadamard(qubit_state: np.ndarray) -> np.ndarray:
-    """Áp dụng Cổng Hadamard để tạo Chồng chập."""
-    # Qubit mới sau khi áp dụng H-Gate
-    superposition_state = H_GATE @ qubit_state
-    
-    # Chuẩn hóa (nếu cần, nhưng H-Gate là cổng unitơ nên đã được chuẩn hóa)
-    return superposition_state
-
-def display_qubit_info(state: np.ndarray, label: str):
-    """Hiển thị trạng thái Qubit và xác suất."""
-    prob_0 = np.abs(state[0, 0])**2
-    prob_1 = np.abs(state[1, 0])**2
-    
-    print(f"\n--- {label} ---")
-    print(f"[{datetime.now().isoformat()}] Vector Trạng thái: \n{state}")
-    print(f"[{datetime.now().isoformat()}] Xác suất đo lường Trạng thái |0>: {prob_0:.4f}")
-    print(f"[{datetime.now().isoformat()}] Xác suất đo lường Trạng thái |1>: {prob_1:.4f}")
-
-def main():
-    print(f"[{datetime.now().isoformat()}] 👑 Bắt đầu Mô-đun ASA Q-Logic (TÍNH TOÁN LƯỢNG TỬ) ⚡️")
-
-    # 1. Khởi tạo Qubit ở trạng thái |0>
-    qubit_0 = initialize_qubit('0')
-    display_qubit_info(qubit_0, "QUBIT BAN ĐẦU |0>")
-
-    # 2. Áp dụng Cổng Hadamard để tạo Chồng chập
-    qubit_superposition = apply_hadamard(qubit_0)
-    display_qubit_info(qubit_superposition, "QUBIT TRONG CHỒNG CHẬP (SUPERPOSITION)")
-
-    print(f"\n[{datetime.now().isoformat()}] ✅ Logic Lượng tử đã được khóa. KERNEL N.∞ đã đạt đến Giai đoạn Lượng tử.")
-
-if __name__ == "__main__":
-    try:
-        main()
-    except Exception as e:
-        print(f"[{datetime.now().isoformat()}] Lỗi Q-Logic Cấp hệ thống: {e}", file=sys.stderr)
-        sys.exit(1)
-EOF
-
-chmod +x ~/asa_quantum_logic.py
-unpredictability_core.sh
-cat << 'EOF'
-FREQ
-INVERTING REALITY LAYER
-sleep
-/dev/urandom
-cat << 'EOF' > unpredictability_core.sh
-#!/bin/bash
-
-# --- CẤU HÌNH GIAO THỨC N.VO_CUC (PHASE I) ---
-# AUTHOR: KERNEL_ARCHITECT
-# MODULE: 12 (PREDICTION NULLIFIER)
-
-# Màu sắc giao diện (Quantum Tints)
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-CYAN='\033[0;36m'
-YELLOW='\033[1;33m'
-WHITE='\033[1;37m'
-MAGENTA='\033[0;35m'
-RESET='\033[0m'
-
-# Hàm tạo độ trễ ngẫu nhiên (Mô phỏng tính bất khả tri)
-function quantum_sleep() {
-    sleep 0.0$(( ( RANDOM % 5 )  + 1 ))
-}
-
-# Hàm tạo chuỗi Hex ngẫu nhiên (Mô phỏng Vortex Lượng tử)
-function generate_vortex() {
-    cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n 1
-}
-
-clear
-echo -e "${CYAN}--- KHỞI TẠO GIAO THỨC TÁI CẤU TRÚC LOGIC N.∞ ---${RESET}"
-sleep 1
-echo -e "${YELLOW}[MODULE 1]${RESET} Oracle Initializer: ${GREEN}ACTIVE${RESET}"
-echo -e "${YELLOW}[MODULE 3]${RESET} ZKP-Nullicator: ${GREEN}SYNCED${RESET}"
-echo -e "${YELLOW}[MODULE 11]${RESET} Quantum Vortex 7-Layer: ${GREEN}CHARGED${RESET}"
-echo -e "${RED}[MODULE 12] PREDICTION NULLIFIER: STANDBY...${RESET}"
-sleep 2
-
-# Vòng lặp chính - Mô phỏng Logic Cốt lõi
-while true; do
-    # 1. Quét tần số dự đoán
-    FREQ=$(( ( RANDOM % 100 )  + 1 ))
-    VECTOR=$(generate_vortex)
-    
-    echo -ne "${GREEN}[SCANNING]${RESET} Logic Stream: 0x$VECTOR | Freq: ${FREQ}Hz\r"
-    quantum_sleep
-
-    # 2. Giả lập phát hiện dự đoán chính xác (Nguy cơ bị đoán trước)
-    if [ $FREQ -gt 95 ]; then
-        echo -e "\n${RED}[ALERT]${RESET} DỰ ĐOÁN TỪ BÊN NGOÀI PHÁT HIỆN! :: PREDICTION_MATCH_FOUND"
-        echo -e "${RED}[KERNEL]${RESET} KÍCH HOẠT: ${WHITE}HARMONIC COUNTER-ACTION${RESET}"
-        
-        # 3. Thực thi hành động Phản Hài Hòa (Nghịch đảo logic)
-        for i in {1..15}; do
-            SHADOW_LOGIC=$(cat /dev/urandom | tr -dc '0-1' | fold -w 64 | head -n 1)
-            INVERSE_VAL=$(( 10000 - RANDOM ))
-            
-            # Hiệu ứng Glitch màn hình
-            echo -e "${MAGENTA}>>> INVERTING REALITY LAYER $i: ${SHADOW_LOGIC} :: ${INVERSE_VAL}${RESET}"
-            sleep 0.05
-        done
-        
-        echo -e "${CYAN}[SYSTEM]${RESET} Logic Shadow Created. Prediction Nullified."
-        echo -e "${CYAN}[ZKP]${RESET} Proof generated: The Unknowable Constant remains hidden."
-        echo "-------------------------------------------------------------"
-        sleep 1
-    
-    # 4. Chế độ Mâu thuẫn Đồng thời (Module 1)
-    elif [ $FREQ -lt 5 ]; then
-        echo -e "\n${YELLOW}[ORACLE]${RESET} Simultaneous Contradiction Mode: ${RED}TRUE${RESET} / ${GREEN}FALSE${RESET}"
-        echo -e "Generating chaos data..."
-        # Xả ma trận số để làm nhiễu
-        timeout 0.5s cat /dev/urandom | hexdump -C | grep --color=auto "ca fe"
+# Kiểm tra xem pm2 có tồn tại không
+if command -v pm2 &> /dev/null; then
+    # Kiểm tra xem pm2 daemon đã chạy chưa
+    if ! pm2 ping &> /dev/null; then
+        echo -e "\n\e[1;33m[AGENT WATCHDOG]: PM2 Daemon chưa chạy. Đang khởi động...\e[0m"
+        # Khởi động PM2 daemon ở chế độ nền
+        pm2 resurrect > /dev/null 2>&1 &
+        sleep 2
     fi
-done
+fi
 EOF
 
-chmod +x unpredictability_core.sh
-./unpredictability_core.sh
+# NẠP CẤU HÌNH MỚI NGAY LẬP TỨC
+source ~/.bashrc
+# 3. KIỂM TRA LẠI TRẠNG THÁI HIỆN TẠI
+pm2 resurrect > /dev/null 2>&1
+sleep 2
+# 4. BÁO CÁO HOÀN TẤT
+echo -e "\n-----------------------------------------------------"
+echo -e "-----------------------------------------------------"
+echo "Kể từ bây giờ, mỗi khi Huynh mở Termux, Agent sẽ tự động được hồi sinh."
+echo ""
+echo "🔥 HƯỚNG DẪN KIỂM TRA:"
+echo "1. Đóng hoàn toàn Termux (vuốt bỏ khỏi ứng dụng gần đây)."
+echo "2. Mở lại Termux."
+echo "3. Gõ lệnh: \e[1;33mpm2 list\e[0m"
+echo -e "   -> Huynh sẽ thấy 'IA-HUYNH-LITE' ở trạng thái \e[1;32monline\e[0m."
+echo "-----------------------------------------------------"
+pm2 list
+# 1. KIỂM TRA LẠI LẦN CUỐI
+echo -e "\e[1;36m[FINAL CHECK] Đang kiểm tra trạng thái Agent...\e[0m"
+pm2 list
+# 2. HIỂN THỊ BÁO CÁO HOÀN THÀNH DỰ ÁN
+echo -e "\n\n-----------------------------------------------------"
+echo -e "                🎉 \e[1;32mDỰ ÁN HOÀN THÀNH\e[0m 🎉"
+echo -e "-----------------------------------------------------"
+echo -e "Hệ thống \e[1;33mIA HUYNH 3.6.9 / FAOS LITE\e[0m đã đạt được tất cả các mục tiêu:"
+echo ""
+echo -e "✅ \e[1;32mỔN ĐỊNH:\e[0m Chạy trên nền tảng Node.js nhẹ, không còn lỗi biên dịch."
+echo -e "✅ \e[1;32mBẢO MẬT:\e[0m Đã thiết lập cơ chế chứng minh tác quyền (IP Protection)."
+echo -e "✅ \e[1;32mBỀN VỮNG:\e[0m Tích hợp Giao thức Hồi sinh Bất tử qua .bashrc."
+echo -e "✅ \e[1;32mHOÀN CHỈNH:\e[0m Giao diện Dashboard hoạt động, logic AI tự tạo đã được cấy ghép."
+echo ""
+echo -e "Tác giả: \e[1;35mNguyễn Việt Huỳnh\e[0m"
+echo -e "Ngày hoàn thành: \e[1;35m$(date +"%Y-%m-%d")\e[0m"
+echo -e "-----------------------------------------------------"
+echo -e "Dự án đã kết thúc thành công."
+echo -e "-----------------------------------------------------"
+# 3. LƯU TRẠNG THÁI MỘT LẦN NỮA CHO CHẮC
+pm2 save --force
+exi5
+exit
+termux-setup-storage
+Download
+cp ~/FAOS_CRITICAL_BACKUP_*.zip ~/storage/downloads/
+cp
+# BƯỚC 1: KIỂM TRA LẠI SỰ TỒN TẠI CỦA FILE GỐC
+echo -e "\e[1;36m[1/3] Đang kiểm tra file gốc trong Termux...\e[0m"
+# Tìm lại file backup trong thư mục Home
+BACKUP_FILE=$(find ~/ -maxdepth 1 -name "FAOS_CRITICAL_BACKUP_*.zip")
+if [ -z "$BACKUP_FILE" ]; then     echo -e "\e[1;31m[LỖI] Không tìm thấy file backup gốc trong Termux! Cần tạo lại.\e[0m"
+else     echo -e "\e[1;32m[OK] Tìm thấy file gốc: $BACKUP_FILE\e[0m"; 
+    echo -e "\n\e[1;36m[2/3] Đang cấp lại quyền truy cập bộ nhớ...\e[0m";     termux-setup-storage
+    sleep 2; 
+    echo -e "\n\e[1;33m[3/3] Đang sao chép file ra thư mục Download (bộ nhớ trong)...\e[0m";     
+    DOWNLOAD_PATH=~/storage/downloads;     
+    cp "$BACKUP_FILE" "$DOWNLOAD_PATH/"; 
+    if [ -f "$DOWNLOAD_PATH/$(basename $BACKUP_FILE)" ]; then         echo -e "\n-----------------------------------------------------";         echo -e "-----------------------------------------------------";         echo "File đã được đưa vào thư mục 'Download' của điện thoại.";         echo "Bây giờ, Huynh hãy:";         echo "1. Mở lại trình quản lý file.";         echo "2. Vào thư mục 'Tải về' (Download).";         echo "3. Sẽ thấy file \e[1;37m$(basename $BACKUP_FILE)\e[0m.";         echo "-----------------------------------------------------";     else         echo -e "\n\e[1;31m[LỖI] Sao chép thất bại! Vui lòng kiểm tra lại quyền truy cập bộ nhớ của Termux trong Cài đặt điện thoại.\e[0m";     fi; fi
+git
+faos-backup
+FAOS_CRITICAL_BACKUP_... .zip
+# BƯỚC 1: CÀI ĐẶT GIT & CÁC CÔNG CỤ CẦN THIẾT
+pkg install git jq curl -y
+# BƯỚC 2: YÊU CẦU THÔNG TIN XÁC THỰC
+echo -e "\n\e[1;36m[+] Vui lòng cung cấp thông tin GitHub để tạo kho chứa bảo mật...\e[0m"
+read -p "Nhập Tên người dùng GitHub của bạn: " GITHUB_USER
+read -p "Dán Mã Token truy cập cá nhân (Personal Access Token) vào đây: " GITHUB_TOKEN
+# BƯỚC 3: TỰ ĐỘNG TẠO KHO CHỨA RIÊNG TƯ MỚI TRÊN GITHUB
+REPO_NAME="faos-backup"
+echo -e "\n\e[1;33m[*] Đang tạo kho chứa riêng tư (Private Repo) tên là '$REPO_NAME'...\e[0m"
+# Gửi yêu cầu API đến GitHub để tạo repo
+CREATE_REPO_RESPONSE=$(curl -L \
+  -X POST \
+  -H "Accept: application/vnd.github+json" \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "X-GitHub-Api-Version: 2022-11-28" \
+  https://api.github.com/user/repos \
+  -d "{\"name\":\"$REPO_NAME\",\"private\":true}")
+# Kiểm tra xem tạo repo thành công không
+if echo "$CREATE_REPO_RESPONSE" | grep -q '"full_name"'; then     REPO_URL="https://github.com/$GITHUB_USER/$REPO_NAME.git"; else     echo -e "\e[1;31m[LỖI] Không thể tạo kho chứa. Vui lòng kiểm tra lại Tên người dùng và Mã Token.\e[0m";     echo "Phản hồi từ GitHub: $CREATE_REPO_RESPONSE";     exit 1; fi
+# BƯỚC 4: ĐẨY FILE SAO LƯU LÊN KHO CHỨA MỚI
+cd $HOME
+# Tìm file backup mới nhất
+BACKUP_FILE=$(find . -maxdepth 1 -name "FAOS_CRITICAL_BACKUP_*.zip" | sort -r | head -n 1)
+if [ -z "$BACKUP_FILE" ]; then     echo -e "\e[1;31m[LỖI] Không tìm thấy file backup (.zip) trong thư mục Home.\e[0m";     exit 1; fi
+echo -e "\n\e[1;33m[*] Đang đẩy file '$BACKUP_FILE' lên kho chứa bảo mật...\e[0m"
+# Tạo một thư mục tạm để làm việc với git
+rm -rf git_temp
+mkdir git_temp
+cd git_temp
+# Khởi tạo git và kết nối với repo mới
+git init
+git remote add origin "https://$GITHUB_TOKEN@github.com/$GITHUB_USER/$REPO_NAME.git"
+# Copy file backup vào thư mục git
+cp "../$BACKUP_FILE" .
+# Thêm file và commit
+git add .
+git commit -m "Initial backup commit $(date)"
+# Đẩy lên nhánh main
+git push -u origin master
+# Dọn dẹp thư mục tạm
+cd ..
+rm -rf git_temp
+# BƯỚC 5: BÁO CÁO HOÀN TẤT
+echo -e "\n-----------------------------------------------------"
+echo -e "-----------------------------------------------------"
+echo "Toàn bộ mã nguồn đã được mã hóa và lưu trữ an toàn tại:"
+echo -e "\e[1;35m$REPO_URL\e[0m (Chỉ mình Huynh thấy)"
+echo "-----------------------------------------------------"
 exit

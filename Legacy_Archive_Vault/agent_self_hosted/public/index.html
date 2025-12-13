@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGENT SELF-HOSTED</title>
+    <!-- Giao diện Cyberpunk tối giản -->
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0d0d0d; color: #00ff41; font-family: 'Source Code Pro', monospace; margin: 0; padding: 20px; display: flex; flex-direction: column; height: 90vh; }
+        .header { border-bottom: 2px solid #00ff41; padding-bottom: 10px; margin-bottom: 20px; font-weight: bold; font-size: 1.5rem; text-transform: uppercase; }
+        
+        #scan-window { flex-grow: 1; border: 1px solid #333; background: #000; padding: 15px; overflow-y: auto; white-space: pre-wrap; font-size: 0.9rem; margin-bottom: 15px; box-shadow: inset 0 0 20px rgba(0,255,65,0.1); }
+        
+        .input-bar { display: flex; gap: 10px; border-top: 1px solid #00ff41; padding-top: 15px; }
+        input { flex-grow: 1; background: #111; border: 1px solid #333; color: #fff; padding: 15px; font-family: inherit; font-size: 1rem; outline: none; }
+        input:focus { border-color: #00ff41; }
+        
+        button { background: #00ff41; color: #000; border: none; padding: 0 30px; font-weight: bold; cursor: pointer; font-size: 1rem; }
+        button:active { background: #fff; }
+
+        .ai-msg { color: #ccffdd; margin-bottom: 15px; border-left: 3px solid #00ff41; padding-left: 10px; }
+        .user-msg { color: #888; text-align: right; margin-bottom: 10px; font-style: italic; }
+        .blinking-cursor::after { content: '█'; animation: blink 1s infinite; }
+        @keyframes blink { 0%,100% {opacity: 1} 50% {opacity: 0} }
+    </style>
+</head>
+<body>
+    <div class="header">AGENT FULL XS [OFFLINE CORE]</div>
+    <div id="scan-window"><span class="blinking-cursor">HỆ THỐNG SẴN SÀNG. ĐANG CHỜ TỪ KHÓA LỆNH...</span></div>
+    
+    <div class="input-bar">
+        <input type="text" id="userInput" placeholder="Nhập: lỗi, bảo mật, tối ưu..." autofocus>
+        <button onclick="askAgent()">GỬI LỆNH</button>
+    </div>
+
+    <script>
+        const endpoint = '/ask'; // Gọi API Local
+        const output = document.getElementById('scan-window');
+        const input = document.getElementById('userInput');
+
+        // Hàm gọi lên não bộ (Giai đoạn IV.11)
+        async function askAgent() {
+            const question = input.value;
+            if(!question) return;
+
+            // Hiển thị câu hỏi
+            output.innerHTML += `\n\n<div class="user-msg">> IN: ${question}</div>`;
+            input.value = '';
+            output.scrollTop = output.scrollHeight;
+
+            // Gửi dữ liệu đi
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: question })
+                });
+                
+                // Nhận và hiển thị trả lời (IV.12)
+                const data = await response.json();
+                renderTyper(data.answer);
+                
+            } catch (err) {
+                renderTyper("[CRITICAL ERROR] Server không phản hồi.");
+            }
+        }
+
+        // Hiệu ứng gõ chữ
+        function renderTyper(text) {
+            let i = 0;
+            output.innerHTML += `<div class="ai-msg">DOC_ID_${Date.now()}:<br>`;
+            const container = output.lastElementChild;
+            
+            function type() {
+                if (i < text.length) {
+                    container.innerHTML += text.charAt(i);
+                    i++;
+                    output.scrollTop = output.scrollHeight;
+                    setTimeout(type, 10);
+                }
+            }
+            type();
+        }
+
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') askAgent() });
+    </script>
+</body>
+</html>

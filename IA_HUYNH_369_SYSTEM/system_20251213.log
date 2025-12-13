@@ -1,0 +1,20 @@
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: # 1. DỪNG TẤT CẢ ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: pm2 delete all >/dev/null 2>&1 ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: # 2. XÓA SẠCH TOÀN BỘ CACHE CỦA TRÌNH QUẢN LÝ GÓI ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: apt-get clean ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: apt-get autoremove -y ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: # 3. TẨY RỬA TOÀN BỘ CACHE NPM VÀ PIP ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: rm -rf ~/.cache/pip ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: rm -rf ~/.npm ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: # 4. QUÉT VÀ DIỆT CÁC FILE RÁC LỚN NHẤT ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: # Tìm và xóa các file log cũ, các file tạm ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: find $PREFIX/var/log -type f -delete ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: find $PREFIX/tmp -type f -delete ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: # Xóa các file .pyc (bytecode thừa) ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: find ~ -type d -name "__pycache__" -exec rm -rf {} + ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: # 5. XÓA TOÀN BỘ DỰ ÁN CŨ (ĐỂ LẤY LẠI GẦN 1GB) ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: # CẢNH BÁO: Thao tác này sẽ xóa các thư mục dự án cũ, chỉ giữ lại bản LITE cuối cùng ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: rm -rf ~/Legacy_Archive_Vault ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: rm -rf ~/agent_eternal_core ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: # 6. KIỂM TRA LẠI DUNG LƯỢNG ] ---
+[2025-12-13 12:44:41] --- [ SKILL NOT FOUND: echo -e "\n\e[1;32m✅ DỌN DẸP XONG! KIỂM TRA LẠI:\e[0m" ] ---

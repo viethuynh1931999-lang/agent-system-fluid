@@ -1,0 +1,1 @@
+/data/data/com.termux/files/home/asa_faith_paradox.sh

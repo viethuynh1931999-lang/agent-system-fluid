@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGENT XS DASHBOARD</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+            overflow: hidden;
+            background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+        }
+        #container { max-width: 800px; margin: auto; border: 2px solid #0f0; padding: 10px; box-shadow: 0 0 20px #0f0; height: 90vh; display: flex; flex-direction: column; }
+        header { text-align: center; border-bottom: 1px dashed #0f0; padding-bottom: 10px; margin-bottom: 10px; }
+        h1 { margin: 0; text-shadow: 2px 2px #000; animation: glitch 1s linear infinite; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .card { border: 1px solid #005500; padding: 10px; background: #001100; }
+        .value { font-size: 2em; font-weight: bold; color: #fff; }
+        .label { font-size: 0.8em; color: #0f0; opacity: 0.7; }
+        #logs { flex-grow: 1; border: 1px solid #0f0; padding: 10px; overflow-y: auto; background: #000; font-size: 0.9em; }
+        .log-entry { margin-bottom: 5px; border-bottom: 1px solid #111; }
+        .timestamp { color: #0088ff; margin-right: 10px; }
+        
+        /* Hiệu ứng thanh tiến trình */
+        .bar-container { width: 100%; background: #111; height: 10px; margin-top: 5px; }
+        .bar { height: 100%; background: #0f0; width: 0%; transition: width 0.5s; }
+
+        @keyframes glitch {
+            2%, 64% { transform: translate(2px,0) skew(0deg); }
+            4%, 60% { transform: translate(-2px,0) skew(0deg); }
+            62% { transform: translate(0,0) skew(5deg); }
+        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #0f0; }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <header>
+            <h1>☠️ AGENT XS :: CORE MONITOR ☠️</h1>
+            <small>SYSTEM STATUS: ONLINE | SECURE CONNECTION</small>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <div class="label">CPU LOAD</div>
+                <div class="value" id="cpu-val">0%</div>
+                <div class="bar-container"><div class="bar" id="cpu-bar"></div></div>
+            </div>
+            <div class="card">
+                <div class="label">RAM USAGE</div>
+                <div class="value" id="ram-val">0%</div>
+                <div class="bar-container"><div class="bar" id="ram-bar"></div></div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 5px;">>_ SYSTEM LOGS & AI COMMUNICATION:</div>
+        <div id="logs"></div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const logsDiv = document.getElementById('logs');
+
+        socket.on('stats', (data) => {
+            // Cập nhật số liệu
+            document.getElementById('cpu-val').innerText = data.cpu + '%';
+            document.getElementById('cpu-bar').style.width = data.cpu + '%';
+            
+            document.getElementById('ram-val').innerText = data.ram + '%';
+            document.getElementById('ram-bar').style.width = data.ram + '%';
+
+            // Đổi màu nếu quá tải
+            const cpuColor = data.cpu > 80 ? '#f00' : '#0f0';
+            document.getElementById('cpu-bar').style.background = cpuColor;
+        });
+
+        socket.on('log', (data) => {
+            const div = document.createElement('div');
+            div.className = 'log-entry';
+            div.innerHTML = `<span class="timestamp">[${data.time}]</span> ${data.msg}`;
+            logsDiv.appendChild(div);
+            
+            // Tự động cuộn xuống dưới cùng
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+        });
+    </script>
+</body>
+</html>

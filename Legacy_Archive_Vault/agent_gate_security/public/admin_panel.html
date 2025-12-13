@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ADMIN CONTROL</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/socket.io/socket.io.js"></script>
+    <style>
+        body { background: #1a1a1a; color: #fff; font-family: sans-serif; padding: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 0.9em; }
+        th, td { border: 1px solid #555; padding: 8px; text-align: left; }
+        th { background: #333; }
+        .btn-ok { background: green; color: #fff; border: none; padding: 5px 10px; margin-right:5px; }
+        .btn-no { background: red; color: #fff; border: none; padding: 5px 10px; }
+        #alert-box { background: yellow; color: black; padding: 10px; display: none; font-weight: bold; position: fixed; top:0; left:0; width:100%; text-align:center;}
+    </style>
+</head>
+<body>
+    <div id="alert-box"></div>
+    <h1>ADMIN CONTROL</h1>
+    <h3>CHỜ DUYỆT (PENDING)</h3>
+    <table id="pending-table">
+        <thead><tr><th>User</th><th>Momo Code</th><th>Action</th></tr></thead>
+        <tbody id="list"></tbody>
+    </table>
+    <script>
+        const socket = io();
+        socket.on('admin_alert', (data) => {
+            const box = document.getElementById('alert-box');
+            box.style.display = 'block'; box.innerText = data.msg;
+            loadData(); setTimeout(()=>box.style.display='none', 5000);
+        });
+        async function loadData() {
+            const res = await fetch('/api/admin/pending');
+            const data = await res.json();
+            const list = document.getElementById('list');
+            list.innerHTML = '';
+            data.forEach(u => {
+                list.innerHTML += `<tr><td>${u.username}</td><td style="color:yellow">${u.momo_code || 'N/A'}</td><td><button class="btn-ok" onclick="act('${u.username}','APPROVE')">OK</button><button class="btn-no" onclick="act('${u.username}','DENY')">X</button></td></tr>`;
+            });
+        }
+        async function act(user, action) {
+            await fetch('/api/admin/approve', { method: 'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ username: user, action: action }) });
+            loadData();
+        }
+        loadData();
+    </script>
+</body>
+</html>

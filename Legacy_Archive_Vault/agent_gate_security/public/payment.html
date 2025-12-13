@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PAYMENT REQUIRED</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background: #050505; color: #ff0040; font-family: monospace; text-align: center; padding-top: 50px; }
+        .pay-box { border: 2px solid #ff0040; display: inline-block; padding: 20px; background: #110000; max-width: 90%; }
+        input { background: #000; border: 1px solid #ff0040; color: #fff; padding: 10px; width: 80%; margin-top: 10px; }
+        button { background: #ff0040; color: #fff; padding: 10px 20px; border: none; cursor: pointer; font-weight: bold; margin-top: 10px; width: 90%; }
+    </style>
+</head>
+<body>
+    <div class="pay-box">
+        <h1>⚠️ PAYMENT REQUIRED</h1>
+        <p>Tài khoản đã tạo nhưng chưa kích hoạt.</p>
+        <h2>20,000 VND</h2>
+        <p>MOMO STK: <b style="font-size:1.2em; color:#fff">0522405277</b></p>
+        <p>Nội dung: <b><span id="u-display"></span></b></p>
+        <hr style="border-color:#ff0040">
+        <p>Nhập mã giao dịch Momo:</p>
+        <input type="text" id="txn" placeholder="MÃ GIAO DỊCH">
+        <button onclick="submitPay()">XÁC NHẬN ĐÃ CHUYỂN</button>
+        <p id="status" style="color:#fff; margin-top:10px"></p>
+        <a href="/login.html" style="color:#888; display:block; margin-top:20px">Quay lại đăng nhập</a>
+    </div>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const username = urlParams.get('user');
+        document.getElementById('u-display').innerText = username || "USER";
+
+        async function submitPay() {
+            const txn = document.getElementById('txn').value;
+            if(!txn) return alert("Vui lòng nhập mã giao dịch!");
+            const res = await fetch('/submit-payment', { 
+                method:'POST', headers:{'Content-Type':'application/json'}, 
+                body:JSON.stringify({ username, txn_code: txn }) 
+            });
+            const json = await res.json();
+            if(json.success) document.getElementById('status').innerText = "✅ Đã gửi! Vui lòng chờ Admin duyệt.";
+            else document.getElementById('status').innerText = "❌ Lỗi: User không tồn tại.";
+        }
+    </script>
+</body>
+</html>
