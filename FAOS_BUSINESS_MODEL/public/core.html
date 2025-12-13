@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAOS ADMIN CORE</title>
+    <style>
+        body { font-family: 'Courier New', monospace; background: #0a0a0a; color: #00ff41; padding: 15px; margin: 0; }
+        .container { max-width: 800px; margin: auto; }
+        h1 { border-bottom: 2px solid #00ff41; padding-bottom: 5px; text-shadow: 0 0 10px #00ff41; }
+        .panel { background: #111; border: 1px solid #333; padding: 15px; margin-top: 20px; border-radius: 4px; }
+        button { background: #00ff41; color: #000; border: none; padding: 10px 15px; font-weight: bold; cursor: pointer; margin-right: 10px; }
+        pre { background: #000; padding: 10px; white-space: pre-wrap; word-wrap: break-word; border: 1px solid #555; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 FAOS ADMIN CONTROL PANEL</h1>
+        <div class="panel">
+            <h3>Test API Endpoints</h3>
+            <button onclick="testApi('LITE-USER-DEMO-KEY')">Test LITE Key</button>
+            <button onclick="testApi('PRO-BUSINESS-SECRET-KEY')">Test PRO Key</button>
+            <button onclick="testApi('WRONG_KEY')" style="background:#ff3333; color:#fff">Test WRONG Key</button>
+        </div>
+        <div class="panel">
+            <h3>API Response:</h3>
+            <pre id="response">Waiting for command...</pre>
+        </div>
+    </div>
+
+    <script>
+        async function testApi(key) {
+            const output = document.getElementById('response');
+            output.innerText = 'Sending request...';
+            try {
+                // Sử dụng fetch để gọi API, giống hệt Client Python
+                const res = await fetch('/api/system-status', {
+                    headers: { 'X-License-Key': key }
+                });
+                const data = await res.json();
+                
+                if (!res.ok) {
+                    output.style.color = '#ff3333';
+                    output.innerText = `Lỗi ${res.status}: ${data.error || 'Unauthorized'}`;
+                } else {
+                    output.style.color = '#00ff41';
+                    output.innerText = JSON.stringify(data, null, 2); // In JSON cho đẹp
+                }
+
+            } catch (err) {
+                output.style.color = '#ff3333';
+                output.innerText = 'Lỗi kết nối! Server có đang chạy không?';
+            }
+        }
+    </script>
+</body>
+</html>
